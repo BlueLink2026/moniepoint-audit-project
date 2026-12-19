@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-mp-navy: #0B1F3A;
+    --color-mp-navy-card: #0B2545;
+    --color-mp-blue: #0047AB;
+    --color-mp-blue-bright: #0052FF;
+    --color-mp-canvas: #F4F7FA;
+}
+
+@layer base {
+    html {
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--color-mp-canvas);
+        color: #0F172A;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+.mp-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Google Gemini-inspired Audit AI styling */
+.gemini-gradient-text {
+    background: linear-gradient(90deg, #0052FF 0%, #1D4ED8 42%, #4F46E5 78%, #0284C7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes geminiShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.gemini-shimmer {
+    background: linear-gradient(90deg, #EEF2F8 0%, #D6E4FF 35%, #E8EEFA 65%, #EEF2F8 100%);
+    background-size: 200% 100%;
+    animation: geminiShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes geminiSparkleRotate {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.08);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+.gemini-sparkle-thinking {
+    animation: geminiSparkleRotate 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.gemini-prose p {
+    margin-bottom: 0.625rem;
+    line-height: 1.65;
+}
+
+.gemini-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.gemini-prose ul {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.625rem;
+}
+
+.gemini-prose li {
+    margin-bottom: 0.375rem;
+    line-height: 1.6;
+}
+
+.gemini-prose li:last-child {
+    margin-bottom: 0;
+}
+
+.gemini-prose strong {
+    font-weight: 600;
+    color: #0B1F3A;
+}
+
+.gemini-prose h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #0B1F3A;
+    margin-top: 0.75rem;
+    margin-bottom: 0.375rem;
+}
