@@ -343,4 +343,88 @@ document.addEventListener('click', (event) => {
     }
 });
 
+Alpine.data('globalAuditSearch', () => ({
+    query: '',
+    suggestUrl: '/audit/search/suggest',
+    searchUrl: '/audit/search',
+    open: false,
+    loading: false,
+    error: '',
+    groups: [],
+    total: 0,
+    timer: null,
+    controller: null,
+
+    init() {
+        this.query = this.$el.dataset.initialQuery || '';
+        this.suggestUrl = this.$el.dataset.suggestUrl || '/audit/search/suggest';
+        this.searchUrl = this.$el.dataset.searchUrl || '/audit/search';
+    },
+
+    onInput() {
+        clearTimeout(this.timer);
+        const q = this.query.trim();
+        if (q.length < 2) {
+            if (this.controller) this.controller.abort();
+            this.groups = [];
+            this.total = 0;
+            this.loading = false;
+            this.error = '';
+            this.open = false;
+            return;
+        }
+        this.loading = true;
+        this.open = true;
+        this.timer = setTimeout(() => this.fetchSuggestions(), 320);
+    },
+
+    async fetchSuggestions() {
+        const q = this.query.trim();
+        if (q.length < 2) return;
+
+        if (this.controller) {
+            this.controller.abort();
+        }
+        this.controller = new AbortController();
+        this.loading = true;
+        this.error = '';
+
+        try {
+            const res = await fetch(`${this.suggestUrl}?q=${encodeURIComponent(q)}`, {
+                headers: { 'Accept': 'application/json' },
+                signal: this.controller.signal,
+            });
+            if (!res.ok) {
+                throw new Error('Search service temporarily unavailable.');
+            }
+            const data = await res.json();
+            this.groups = data.groups || [];
+            this.total = data.total || 0;
+        } catch (err) {
+            if (err && err.name === 'AbortError') {
+                return;
+            }
+            this.error = 'Unable to load instant matches. Press Enter for full search.';
+            this.groups = [];
+            this.total = 0;
+        } finally {
+            this.loading = false;
+        }
+    },
+
+    openRecord(item) {
+        this.open = false;
+        if (item.inspect && item.inspect.type && item.inspect.id && window.Alpine?.store('recordInspector')) {
+            window.Alpine.store('recordInspector').open(item.inspect.type, item.inspect.id, {}, false);
+        } else {
+            window.location.href = `${this.searchUrl}?q=${encodeURIComponent(this.query.trim())}`;
+        }
+    },
+
+    fullSearchHref() {
+        const q = this.query.trim();
+        return q ? `${this.searchUrl}?q=${encodeURIComponent(q)}` : this.searchUrl;
+    },
+}));
+
 Alpine.start();

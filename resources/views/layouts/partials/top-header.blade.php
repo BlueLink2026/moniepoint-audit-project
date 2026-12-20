@@ -21,53 +21,15 @@
         </div>
 
         {{-- Center: RedHotDealz Global Parameter Search Bar with Instant Lookup --}}
-        <div class="hidden lg:block flex-1 max-w-xl mx-2 relative"
-             x-data="{
-                 query: @js(request()->routeIs('audit.search') ? (string) request('q', '') : ''),
-                 open: false,
-                 loading: false,
-                 groups: [],
-                 total: 0,
-                 timer: null,
-                 async fetchSuggestions() {
-                     const q = this.query.trim();
-                     if (q.length < 2) {
-                         this.groups = [];
-                         this.total = 0;
-                         this.open = false;
-                         return;
-                     }
-                     this.loading = true;
-                     this.open = true;
-                     try {
-                         const res = await fetch(@js(route('audit.search.suggest')) + '?q=' + encodeURIComponent(q), {
-                             headers: { 'Accept': 'application/json' }
-                         });
-                         if (res.ok) {
-                             const data = await res.json();
-                             this.groups = data.groups || [];
-                             this.total = data.total || 0;
-                         }
-                     } catch (_) {}
-                     this.loading = false;
-                 },
-                 onInput() {
-                     clearTimeout(this.timer);
-                     this.timer = setTimeout(() => this.fetchSuggestions(), 240);
-                 },
-                 openRecord(item) {
-                     this.open = false;
-                     if (item.inspect && item.inspect.type && item.inspect.id && window.Alpine?.store('recordInspector')) {
-                         window.Alpine.store('recordInspector').open(item.inspect.type, item.inspect.id, {}, false);
-                     } else {
-                         window.location.href = @js(route('audit.search')) + '?q=' + encodeURIComponent(this.query.trim());
-                     }
-                 }
-             }"
+        <div class="hidden md:block flex-1 max-w-xl mx-2 relative"
+             x-data="globalAuditSearch"
+             data-initial-query="{{ request()->routeIs('audit.search') ? (string) request('q', '') : '' }}"
+             data-suggest-url="{{ route('audit.search.suggest') }}"
+             data-search-url="{{ route('audit.search') }}"
              @click.outside="open = false"
              @keydown.escape="open = false"
              @keydown.window="if ($event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) { $event.preventDefault(); $refs.globalSearchInput.focus(); }">
-            <form method="GET" action="{{ route('audit.search') }}" class="flex items-stretch rounded-lg overflow-hidden border border-[#E2DBD5] bg-[#F8F6F3] focus-within:border-[#B92622] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#B92622]/15 transition-all">
+            <form method="GET" action="{{ route('audit.search') }}" @submit="open = false" class="flex items-stretch rounded-lg overflow-hidden border border-[#E2DBD5] bg-[#F8F6F3] focus-within:border-[#B92622] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#B92622]/15 transition-all">
                 <label for="global-audit-search" class="sr-only">Search transactions, customers, findings, or parameters</label>
                 <input id="global-audit-search"
                        x-ref="globalSearchInput"
@@ -75,9 +37,9 @@
                        type="search"
                        x-model="query"
                        @input="onInput()"
-                       @focus="if (query.trim().length >= 2) open = true"
+                       @focus="if (query.trim().length >= 2) { open = true; if (groups.length === 0 && !loading) fetchSuggestions(); }"
                        autocomplete="off"
-                       placeholder="Search TXN, customer, finding, or country:Nigeria min:5000..."
+                       placeholder="Search TXN, customer, Nigeria Failed, Wallet, or min:5000..."
                        class="flex-1 min-w-0 bg-transparent px-3.5 py-2 text-[13px] text-[#221D1B] placeholder:text-stone-400 focus:outline-none">
                 <button type="submit"
                         class="inline-flex items-center gap-1.5 px-4 bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0">
@@ -99,7 +61,9 @@
                     Searching live audit warehouse...
                 </div>
 
-                <div x-show="!loading && groups.length === 0" class="px-4 py-4 text-xs text-stone-500">
+                <div x-show="!loading && error" class="px-4 py-3 text-xs text-rose-700 bg-rose-50" x-text="error"></div>
+
+                <div x-show="!loading && !error && groups.length === 0" class="px-4 py-4 text-xs text-stone-500">
                     No instant matches found. Press <strong>Enter</strong> to run a full parameter search.
                 </div>
 
@@ -108,7 +72,7 @@
                         <div class="p-2.5">
                             <div class="px-2 py-1 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-stone-500">
                                 <span x-text="group.label"></span>
-                                <span class="mp-tabular text-stone-400" x-text="`${group.total.toLocaleString()} total`"></span>
+                                <span class="mp-tabular text-stone-400" x-text="`Top ${group.items.length}`"></span>
                             </div>
                             <div class="mt-1 space-y-0.5">
                                 <template x-for="(item, idx) in group.items" :key="idx">
@@ -128,10 +92,10 @@
                 </div>
 
                 <div class="px-4 py-2.5 bg-[#FAF7F5] border-t border-[#E9E3DE] flex items-center justify-between text-xs">
-                    <span class="text-[11px] text-stone-500">Tip: try <code class="px-1 py-0.5 rounded bg-white border border-[#E9E3DE] text-[#221D1B]">country:Nigeria min:5000</code></span>
-                    <a :href="@js(route('audit.search')) + '?q=' + encodeURIComponent(query.trim())"
+                    <span class="text-[11px] text-stone-500">Try <code class="px-1 py-0.5 rounded bg-white border border-[#E9E3DE] text-[#221D1B]">Nigeria Failed</code> or <code class="px-1 py-0.5 rounded bg-white border border-[#E9E3DE] text-[#221D1B]">min:5000</code></span>
+                    <a :href="fullSearchHref()"
                        class="font-semibold text-[#B92622] hover:text-[#971E18]">
-                        Advanced search &rarr;
+                        View all results &rarr;
                     </a>
                 </div>
             </div>
@@ -305,6 +269,15 @@
                     </div>
                 </div>
             </div>
+
+            {{-- Mobile Search Shortcut --}}
+            <a href="{{ route('audit.search') }}"
+               class="md:hidden p-2 rounded-lg text-[#221D1B] hover:text-[#B92622] hover:bg-[#F6F1ED]"
+               aria-label="Global audit search">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+            </a>
 
             {{-- Mobile Nav Toggle --}}
             <button type="button"

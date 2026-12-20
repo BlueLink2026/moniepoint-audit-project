@@ -286,6 +286,16 @@
             </section>
         @endif
 
+        {{-- 1-Click Scope Pivot Tabs --}}
+        <div class="flex flex-wrap items-center gap-1.5">
+            @foreach ($options['scopes'] as $scopeKey => $scopeLabel)
+                <a href="{{ route('audit.search', array_merge(request()->query(), ['scope' => $scopeKey, 'page' => 1])) }}"
+                   class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors {{ $scope === $scopeKey ? 'bg-[#B92622] text-white shadow-2xs' : 'bg-white border border-[#E9E3DE] text-stone-600 hover:bg-[#FFF2F1] hover:text-[#B92622]' }}">
+                    {{ $scopeLabel }}
+                </a>
+            @endforeach
+        </div>
+
         {{-- Primary Results Table --}}
         <section class="rounded-2xl bg-white shadow-xs border border-[#E9E3DE] overflow-hidden">
             <div class="px-5 py-4 border-b border-[#F2ECE7] flex flex-wrap items-center justify-between gap-2">
