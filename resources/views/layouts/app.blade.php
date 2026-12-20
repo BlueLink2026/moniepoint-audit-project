@@ -55,6 +55,14 @@
 
         {{-- Main Page Canvas --}}
         <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+            <section aria-label="RedHotDealz activity" class="mb-5 bg-white rounded-xl border border-slate-200 px-4 py-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <strong class="text-sm text-slate-900">RedHotDealz · All time</strong>
+                    <span id="store-health" class="text-xs text-slate-500">Checking BigQuery…</span>
+                </div>
+                <div id="store-metrics" class="flex flex-wrap gap-x-8 gap-y-2"
+                     data-section="{{ explode('.', (string) request()->route()->getName())[0] }}"></div>
+            </section>
             @yield('content')
         </main>
 

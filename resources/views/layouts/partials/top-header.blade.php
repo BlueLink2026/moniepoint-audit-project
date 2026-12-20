@@ -22,6 +22,7 @@
 
         {{-- Right: Sync Status Pill, Currency Switcher, PII Toggle, User Profile --}}
         <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            @include('layouts.partials.storefront-bell')
             {{-- Data Source Status Pill + Force Refresh --}}
             <div class="hidden xl:inline-flex items-center gap-1.5">
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase border {{ $isLive ? 'bg-emerald-500/15 text-emerald-200 border-emerald-400/30' : 'bg-rose-500/20 text-rose-200 border-rose-400/35' }}">
