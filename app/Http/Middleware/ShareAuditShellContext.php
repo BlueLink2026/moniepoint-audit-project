@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\AuditDateFilter;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
@@ -55,6 +56,7 @@ class ShareAuditShellContext
         View::share('auditContext', [
             'currency' => $currencies[$currencyCode],
             'currencies' => $currencies,
+            'dateRange' => AuditDateFilter::context(),
             'piiMasked' => $piiMasked,
             'piiLocked' => $piiLocked,
             'dataMode' => $isBigQueryLive ? 'live' : 'offline',

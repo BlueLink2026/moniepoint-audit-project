@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AuditTrailService;
+use App\Support\AuditDateFilter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,6 +27,49 @@ class PreferenceController extends Controller
         if ($request->expectsJson()) {
             return response()->json([
                 'currency' => config('audit.currencies.'.$validated['currency']),
+            ]);
+        }
+
+        return back();
+    }
+
+    public function updateDateRange(Request $request): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'preset' => ['nullable', 'string', 'in:all,30d,90d,6m,ytd,2025,custom'],
+            'date_from' => ['nullable', 'date_format:Y-m-d'],
+            'date_to' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+
+        $preset = (string) ($validated['preset'] ?? '');
+
+        if ($preset !== '' && $preset !== 'custom') {
+            $bounds = AuditDateFilter::resolvePresetBounds($preset);
+            $from = $bounds['from'];
+            $to = $bounds['to'];
+        } else {
+            $from = $validated['date_from'] ?? null;
+            $to = $validated['date_to'] ?? null;
+
+            if ($from !== null && $to !== null && $from > $to) {
+                [$from, $to] = [$to, $from];
+            }
+
+            $preset = ($from === null && $to === null) ? 'all' : 'custom';
+        }
+
+        if ($from === null && $to === null) {
+            $request->session()->forget(['audit_date_from', 'audit_date_to']);
+            $request->session()->put('audit_date_preset', 'all');
+        } else {
+            $request->session()->put('audit_date_preset', $preset);
+            $request->session()->put('audit_date_from', $from);
+            $request->session()->put('audit_date_to', $to);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'dateRange' => AuditDateFilter::context(),
             ]);
         }
 

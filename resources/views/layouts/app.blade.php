@@ -27,6 +27,9 @@
         {{-- Crimson Red 8-Section Primary Navigation Bar --}}
         @include('layouts.partials.primary-nav')
 
+        {{-- Global Transaction & Dashboard Date Range Filter Bar --}}
+        @include('layouts.partials.date-filter-bar')
+
         {{-- Flash Feedback Bar --}}
         @if (session('status') || session('warning') || $errors->any())
             <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">

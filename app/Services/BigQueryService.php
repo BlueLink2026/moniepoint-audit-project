@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\BigQueryUnavailableException;
 use App\Exceptions\UnsafeSqlException;
+use App\Support\AuditDateFilter;
 use App\Support\EcommerceChannelMapper;
 use App\Support\CurrencyConverter;
 use Google\Cloud\BigQuery\BigQueryClient;
@@ -192,13 +193,15 @@ class BigQueryService
         bool $bypassCache = false,
     ): array {
         $this->assertReadOnlySql($sql);
+        $effectiveSql = AuditDateFilter::applyToBigQuerySql($sql, $this->dataset);
 
         $ttl = $cacheTtl ?? $this->defaultCacheTtl;
         $cacheKey = 'bq:query:v2:'.hash('sha256', json_encode([
             'project' => $this->projectId,
             'dataset' => $this->dataset,
-            'sql' => $sql,
+            'sql' => $effectiveSql,
             'parameters' => $parameters,
+            'date_range' => AuditDateFilter::cacheSegment(),
         ]));
 
         if (! $bypassCache && $ttl > 0 && Cache::has($cacheKey)) {
@@ -209,12 +212,12 @@ class BigQueryService
                 'source' => 'bigquery',
                 'cached' => true,
                 'row_count' => is_array($cachedRows) ? count($cachedRows) : 0,
-                'sql' => $sql,
+                'sql' => $effectiveSql,
             ];
         }
 
         $client = $this->client();
-        $queryConfig = $client->query($sql)->useLegacySql(false);
+        $queryConfig = $client->query($effectiveSql)->useLegacySql(false);
 
         if ($parameters !== []) {
             $queryConfig->parameters($parameters);
@@ -1342,6 +1345,7 @@ class BigQueryService
             'limit' => $limit,
             'orderBy' => $orderBy,
             'direction' => $direction,
+            'date_range' => AuditDateFilter::cacheSegment(),
         ]));
 
         if (! $bypassCache && $ttl > 0 && Cache::has($cacheKey)) {
@@ -1357,6 +1361,7 @@ class BigQueryService
         }
 
         $builder = DB::table($localTable);
+        AuditDateFilter::applyToLocalQueryBuilder($builder, $bqTable);
         foreach ($filters as $column => $value) {
             if (EcommerceChannelMapper::isChannelColumn($column) && is_string($value)) {
                 $builder->whereIn($column, EcommerceChannelMapper::toRawCandidates($value));

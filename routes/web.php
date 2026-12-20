@@ -9,6 +9,7 @@ use App\Http\Controllers\ExecutiveOverviewController;
 use App\Http\Controllers\FraudMonitoringController;
 use App\Http\Controllers\GeminiAiController;
 use App\Http\Controllers\GeographyCxController;
+use App\Http\Controllers\GlobalSearchController;
 use App\Http\Controllers\ModulePageController;
 use App\Http\Controllers\OperationalPerformanceController;
 use App\Http\Controllers\PreferenceController;
@@ -34,8 +35,12 @@ Route::middleware(['auth', 'role:admin,auditor,viewer'])->group(function (): voi
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('/preferences/currency', [PreferenceController::class, 'updateCurrency'])->name('preferences.currency');
+    Route::post('/preferences/date-range', [PreferenceController::class, 'updateDateRange'])->name('preferences.date-range');
     Route::post('/preferences/pii-masking', [PreferenceController::class, 'togglePiiMasking'])->name('preferences.pii');
     Route::post('/audit/inspect-record', [RecordInspectionController::class, 'inspect'])->name('audit.inspect-record');
+    Route::get('/audit/search', [GlobalSearchController::class, 'index'])->name('audit.search');
+    Route::get('/audit/search/suggest', [GlobalSearchController::class, 'suggest'])->name('audit.search.suggest');
+    Route::get('/audit/search/export', [GlobalSearchController::class, 'export'])->name('audit.search.export');
 
     // 1. Executive Overview (Milestone A)
     Route::prefix('overview')->name('overview.')->group(function (): void {
