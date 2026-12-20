@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\AuditTrailEvent;
 use App\Models\RiskAuditPlan;
 use App\Support\CurrencyConverter;
+use App\Support\EcommerceChannelMapper;
 use App\Support\PiiMasker;
 use Throwable;
 
@@ -891,12 +892,13 @@ class RecordInspectionService
     {
         $period = (string) ($context['period_month'] ?? '');
         $country = (string) ($context['country'] ?? '');
-        $channel = (string) ($context['channel'] ?? '');
+        $channel = EcommerceChannelMapper::toDisplay((string) ($context['channel'] ?? ''));
+        $rawChannels = EcommerceChannelMapper::toRawCandidates($channel);
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                "SELECT transaction_id, transaction_date, customer_id, product, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status = 'Success' AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel = @ch ORDER BY (expected_fee_usd - actual_fee_usd) DESC, amount_usd DESC LIMIT 15",
-                ['pm' => $period, 'co' => $country, 'ch' => $channel],
+                "SELECT transaction_id, transaction_date, customer_id, product, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status = 'Success' AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel IN UNNEST(@channels) ORDER BY (expected_fee_usd - actual_fee_usd) DESC, amount_usd DESC LIMIT 15",
+                ['pm' => $period, 'co' => $country, 'channels' => $rawChannels],
             )
             : [];
 
@@ -949,13 +951,14 @@ class RecordInspectionService
     {
         $period = (string) ($context['period_month'] ?? '');
         $country = (string) ($context['country'] ?? '');
-        $channel = (string) ($context['channel'] ?? '');
+        $channel = EcommerceChannelMapper::toDisplay((string) ($context['channel'] ?? ''));
+        $rawChannels = EcommerceChannelMapper::toRawCandidates($channel);
         $product = (string) ($context['product'] ?? '');
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                "SELECT transaction_id, transaction_date, customer_id, customer_segment, amount_usd, status, settlement_partner FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status IN ('Failed', 'Pending') AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel = @ch ORDER BY amount_usd DESC LIMIT 15",
-                ['pm' => $period, 'co' => $country, 'ch' => $channel],
+                "SELECT transaction_id, transaction_date, customer_id, customer_segment, amount_usd, status, settlement_partner FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status IN ('Failed', 'Pending') AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel IN UNNEST(@channels) ORDER BY amount_usd DESC LIMIT 15",
+                ['pm' => $period, 'co' => $country, 'channels' => $rawChannels],
             )
             : [];
 
@@ -1005,13 +1008,14 @@ class RecordInspectionService
     private function inspectFeeReconCorridor(array $context): array
     {
         $partner = (string) ($context['settlement_partner'] ?? '');
-        $channel = (string) ($context['channel'] ?? '');
+        $channel = EcommerceChannelMapper::toDisplay((string) ($context['channel'] ?? ''));
+        $rawChannels = EcommerceChannelMapper::toRawCandidates($channel);
         $country = (string) ($context['country'] ?? '');
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                "SELECT transaction_id, transaction_date, customer_id, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status = 'Success' AND settlement_partner = @p AND channel = @ch AND country = @co AND ABS(expected_fee_usd - actual_fee_usd) > 0.01 ORDER BY ABS(expected_fee_usd - actual_fee_usd) DESC LIMIT 15",
-                ['p' => $partner, 'ch' => $channel, 'co' => $country],
+                "SELECT transaction_id, transaction_date, customer_id, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status = 'Success' AND settlement_partner = @p AND channel IN UNNEST(@channels) AND country = @co AND ABS(expected_fee_usd - actual_fee_usd) > 0.01 ORDER BY ABS(expected_fee_usd - actual_fee_usd) DESC LIMIT 15",
+                ['p' => $partner, 'channels' => $rawChannels, 'co' => $country],
             )
             : [];
 
@@ -1060,13 +1064,14 @@ class RecordInspectionService
     {
         $country = (string) ($context['country'] ?? '');
         $state = (string) ($context['state_region'] ?? '');
-        $channel = (string) ($context['channel'] ?? '');
+        $channel = EcommerceChannelMapper::toDisplay((string) ($context['channel'] ?? ''));
+        $rawChannels = EcommerceChannelMapper::toRawCandidates($channel);
         $cur = (string) ($context['currency'] ?? '');
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                'SELECT transaction_id, transaction_date, customer_id, product, amount_original, currency, amount_usd, status FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE country = @co AND channel = @ch ORDER BY amount_usd DESC LIMIT 15',
-                ['co' => $country, 'ch' => $channel],
+                'SELECT transaction_id, transaction_date, customer_id, product, amount_original, currency, amount_usd, status FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE country = @co AND channel IN UNNEST(@channels) ORDER BY amount_usd DESC LIMIT 15',
+                ['co' => $country, 'channels' => $rawChannels],
             )
             : [];
 
@@ -1218,12 +1223,13 @@ class RecordInspectionService
     private function inspectCostCorridor(array $context): array
     {
         $country = (string) ($context['country'] ?? '');
-        $channel = (string) ($context['channel'] ?? '');
+        $channel = EcommerceChannelMapper::toDisplay((string) ($context['channel'] ?? ''));
+        $rawChannels = EcommerceChannelMapper::toRawCandidates($channel);
 
         $monthly = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                'SELECT period_month, txn_count, gross_revenue_usd, processing_cost_usd, infra_cost_usd, total_cost_usd, net_margin_usd FROM '.$this->bigQuery->qualifiedTable('cost_to_serve_analysis').' WHERE country = @co AND channel = @ch ORDER BY period_month DESC LIMIT 12',
-                ['co' => $country, 'ch' => $channel],
+                'SELECT period_month, txn_count, gross_revenue_usd, processing_cost_usd, infra_cost_usd, total_cost_usd, net_margin_usd FROM '.$this->bigQuery->qualifiedTable('cost_to_serve_analysis').' WHERE country = @co AND channel IN UNNEST(@channels) ORDER BY period_month DESC LIMIT 12',
+                ['co' => $country, 'channels' => $rawChannels],
             )
             : [];
 

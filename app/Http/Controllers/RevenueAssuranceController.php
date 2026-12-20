@@ -41,7 +41,7 @@ class RevenueAssuranceController extends Controller
     {
         $data = $this->revenueService->getRevenueSummaryData($request->only(['country', 'channel', 'currency']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_revenue_summary_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_revenue_summary_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -96,7 +96,7 @@ class RevenueAssuranceController extends Controller
     {
         $data = $this->revenueService->getOverchargingData($request->only(['country', 'channel', 'refund_status', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_fee_overcharging_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_fee_overcharging_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -176,7 +176,7 @@ class RevenueAssuranceController extends Controller
     {
         $data = $this->revenueService->getRecoveryData($request->only(['country', 'channel', 'recovery_status', 'owner', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_revenue_recoveries_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_revenue_recoveries_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -231,7 +231,7 @@ class RevenueAssuranceController extends Controller
     {
         $data = $this->revenueService->getFeeLeakageData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_fee_leakage_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_fee_leakage_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -289,7 +289,7 @@ class RevenueAssuranceController extends Controller
     {
         $data = $this->revenueService->getCostToServeData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_cost_to_serve_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_cost_to_serve_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');

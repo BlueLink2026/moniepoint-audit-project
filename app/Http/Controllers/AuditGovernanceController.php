@@ -68,7 +68,7 @@ class AuditGovernanceController extends Controller
         $safeMode = in_array($mode, ['open', 'overdue', 'evidence'], true) ? $mode : 'open';
         $data = $this->governanceService->getFindingsViewData($safeMode, $request->only(['domain', 'severity', 'status', 'owner', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = "moniepoint_audit_{$safeMode}_findings_".now()->format('Y-m-d').'.csv';
+        $filename = "redhotdealz_audit_{$safeMode}_findings_".now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -176,7 +176,7 @@ class AuditGovernanceController extends Controller
     public function exportAccessReviews(Request $request): StreamedResponse
     {
         $data = $this->governanceService->getAccessReviewsData($request->only(['system_name', 'decision', 'campaign_quarter', 'privileged', 'search']));
-        $filename = 'moniepoint_access_reviews_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_access_reviews_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data): void {
             $handle = fopen('php://output', 'w');
@@ -240,7 +240,7 @@ class AuditGovernanceController extends Controller
     public function exportDataGovernance(Request $request): StreamedResponse
     {
         $data = $this->governanceService->getDataGovernanceData($request->only(['domain', 'pii_classification', 'compliance_status', 'search']));
-        $filename = 'moniepoint_data_governance_catalog_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_data_governance_catalog_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data): void {
             $handle = fopen('php://output', 'w');

@@ -26,7 +26,7 @@ class MilestoneOneShellTest extends TestCase
         $response = $this->get(route('login'));
 
         $response->assertOk();
-        $response->assertSee('Moniepoint');
+        $response->assertSee('RedHotDealz');
         $response->assertSee('Continuous audit');
         $response->assertSee('accounts.google.com/gsi/client', false);
         $response->assertDontSee('Instant Demo Access');
@@ -120,7 +120,7 @@ class MilestoneOneShellTest extends TestCase
             $response = $this->actingAs($admin)->get(route($routeName));
 
             $response->assertOk();
-            $response->assertSee('Moniepoint');
+            $response->assertSee('RedHotDealz');
             $response->assertSee('Continuous audit');
             $response->assertSee('Ask Audit AI');
             $response->assertSee('Executive Overview');

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\BigQueryUnavailableException;
 use App\Exceptions\UnsafeSqlException;
+use App\Support\EcommerceChannelMapper;
 use App\Support\CurrencyConverter;
 use Google\Cloud\BigQuery\BigQueryClient;
 use Illuminate\Support\Facades\Cache;
@@ -193,7 +194,7 @@ class BigQueryService
         $this->assertReadOnlySql($sql);
 
         $ttl = $cacheTtl ?? $this->defaultCacheTtl;
-        $cacheKey = 'bq:query:'.hash('sha256', json_encode([
+        $cacheKey = 'bq:query:v2:'.hash('sha256', json_encode([
             'project' => $this->projectId,
             'dataset' => $this->dataset,
             'sql' => $sql,
@@ -304,8 +305,13 @@ class BigQueryService
             $params = [];
             foreach ($cleanFilters as $col => $val) {
                 $paramKey = 'p_'.$col;
-                $whereParts[] = sprintf('`%s` = @%s', $col, $paramKey);
-                $params[$paramKey] = $val;
+                if (EcommerceChannelMapper::isChannelColumn($col) && is_string($val)) {
+                    $whereParts[] = sprintf('`%s` IN UNNEST(@%s)', $col, $paramKey);
+                    $params[$paramKey] = EcommerceChannelMapper::toRawCandidates($val);
+                } else {
+                    $whereParts[] = sprintf('`%s` = @%s', $col, $paramKey);
+                    $params[$paramKey] = $val;
+                }
             }
 
             $liveOrderBy = $this->resolveBigQueryOrderBy($bqTable, $orderBy);
@@ -409,7 +415,7 @@ class BigQueryService
         }, $localSql) ?? $localSql;
 
         $rawRows = DB::select($localSql, $bindings);
-        $rows = array_map(fn (object $row): array => (array) $row, $rawRows);
+        $rows = array_map(fn (object $row): array => EcommerceChannelMapper::normalizeRow((array) $row), $rawRows);
 
         return [
             'rows' => $rows,
@@ -1330,7 +1336,7 @@ class BigQueryService
         }
 
         $ttl = $cacheTtl ?? $this->defaultCacheTtl;
-        $cacheKey = 'bq:local:'.hash('sha256', json_encode([
+        $cacheKey = 'bq:local:v2:'.hash('sha256', json_encode([
             'table' => $localTable,
             'filters' => $filters,
             'limit' => $limit,
@@ -1352,7 +1358,11 @@ class BigQueryService
 
         $builder = DB::table($localTable);
         foreach ($filters as $column => $value) {
-            $builder->where($column, $value);
+            if (EcommerceChannelMapper::isChannelColumn($column) && is_string($value)) {
+                $builder->whereIn($column, EcommerceChannelMapper::toRawCandidates($value));
+            } else {
+                $builder->where($column, $value);
+            }
         }
         if ($orderBy !== null) {
             $builder->orderBy($orderBy, $direction);
@@ -1592,7 +1602,7 @@ class BigQueryService
         $state = (string) ($row['state_region'] ?? $row['state'] ?? 'National');
         $txns = (int) ($row['txn_count'] ?? 0);
         $vol = (float) ($row['volume_usd'] ?? $row['total_amount_usd'] ?? 0);
-        $channel = (string) ($row['channel'] ?? 'POS Terminal');
+        $channel = EcommerceChannelMapper::toDisplay((string) ($row['channel'] ?? 'Express Checkout'));
 
         $isoMap = [
             'United States' => 'US',
@@ -1654,7 +1664,7 @@ class BigQueryService
             }
         }
 
-        return $clean;
+        return EcommerceChannelMapper::normalizeRow($clean);
     }
 
     private function resolveKeyFilePath(string $rawPath): string

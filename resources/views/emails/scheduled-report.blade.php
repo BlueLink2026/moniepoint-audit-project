@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <title>{{ $report->name }}</title>
 </head>
-<body style="margin:0;padding:24px;background-color:#F4F7FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
+<body style="margin:0;padding:24px;background-color:#F7F7F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
     <div style="max-width:680px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0;">
-        <div style="background:#0B1F3A;color:#FFFFFF;padding:24px 28px;">
-            <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#93C5FD;">
-                Moniepoint Continuous Audit
+        <div style="background:#221D1B;color:#FFFFFF;padding:24px 28px;">
+            <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#F8BBB5;">
+                RedHotDealz Continuous Audit
             </div>
             <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;color:#FFFFFF;">
                 {{ $report->name }}
@@ -45,7 +45,7 @@
                 </div>
                 <table style="width:100%;border-collapse:collapse;font-size:11px;">
                     <thead>
-                        <tr style="background:#0047AB;color:#FFFFFF;">
+                        <tr style="background:#B92622;color:#FFFFFF;">
                             @foreach ($columns as $col)
                                 <th style="padding:7px 8px;text-align:left;font-weight:600;">{{ $col }}</th>
                             @endforeach
@@ -64,7 +64,7 @@
             @endif
 
             <p style="margin:20px 0 0;font-size:12px;color:#64748B;">
-                Generated automatically by Moniepoint Continuous Audit Platform. Delivery recorded in the Tamper-Evident Audit Trail.
+                Generated automatically by RedHotDealz Continuous Audit Platform. Delivery recorded in the Tamper-Evident Audit Trail.
             </p>
         </div>
     </div>

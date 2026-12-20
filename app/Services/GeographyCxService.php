@@ -32,7 +32,7 @@ class GeographyCxService
             $code = (string) ($row['country_code'] ?? '');
             $state = (string) ($row['state_region'] ?? 'National');
             $currency = (string) ($row['currency'] ?? 'USD');
-            $channel = (string) ($row['channel'] ?? 'POS Terminal');
+            $channel = (string) ($row['channel'] ?? 'Online Card');
             $txns = (int) ($row['txn_count'] ?? 0);
             $vol = (float) ($row['volume_usd'] ?? 0);
             $failPct = (float) ($row['failure_rate_pct'] ?? 0);
@@ -166,7 +166,7 @@ class GeographyCxService
                 'active_markets' => count($countries),
                 'active_currencies' => count($currencies),
                 'top_market' => $countries[0]['country'] ?? 'United States',
-                'highest_failure_channel' => $channelsGlobal[0]['channel'] ?? 'POS Terminal',
+                'highest_failure_channel' => $channelsGlobal[0]['channel'] ?? 'Online Card',
                 'highest_failure_rate_pct' => $channelsGlobal[0]['failure_rate_pct'] ?? 0.0,
             ],
         ];

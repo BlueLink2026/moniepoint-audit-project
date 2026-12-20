@@ -11,9 +11,12 @@
     <div class="space-y-6" x-data="{ category: 'all', search: '' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                 Control Priorities &amp; Assurance Register
             </h1>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Consolidates prioritized audit control checks, completed assurance reviews, and overdue remediation actions into a single executive action queue.</p>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('overview.exposure') }}"
@@ -21,7 +24,7 @@
                     &larr; Overview
                 </a>
                 <a href="{{ route('overview.priorities.export') }}"
-                   class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                   class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -29,19 +32,19 @@
 
         {{-- Summary Cards --}}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
-                <div class="text-xs font-semibold uppercase tracking-wider text-sky-200">Critical Findings</div>
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Critical Findings</div>
                 <div class="mt-2 text-3xl font-bold mp-tabular">{{ number_format($summary['critical_findings']) }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Overdue Actions</div>
-                <div class="mt-2 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($summary['overdue_actions']) }}</div>
+                <div class="mt-2 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($summary['overdue_actions']) }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Completed Checks</div>
-                <div class="mt-2 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($summary['completed_checks']) }}</div>
+                <div class="mt-2 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($summary['completed_checks']) }}</div>
             </div>
         </div>
 
@@ -52,14 +55,14 @@
                     <input type="text"
                            x-model="search"
                            placeholder="Filter by control, domain, or ID..."
-                           class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0047AB] focus:outline-none">
+                           class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#B92622] focus:outline-none">
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
                     @foreach (['all' => 'All', 'critical' => 'Critical', 'overdue' => 'Overdue', 'completed' => 'Completed'] as $key => $label)
                         <button type="button"
                                 @click="category = '{{ $key }}'"
-                                :class="category === '{{ $key }}' ? 'bg-white text-[#0B1F3A] shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+                                :class="category === '{{ $key }}' ? 'bg-white text-[#221D1B] shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
                                 class="px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
                             {{ $label }}
                         </button>
@@ -99,10 +102,10 @@
                                     {{ $item['domain'] }}
                                 </td>
                                 <td class="px-6 py-4">
-                                    <div class="font-semibold text-[#0B1F3A]">{{ $item['title'] }}</div>
+                                    <div class="font-semibold text-[#221D1B]">{{ $item['title'] }}</div>
                                     <div class="text-xs text-slate-500 mt-0.5">{{ $item['detail'] }}</div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right font-bold text-[#0B1F3A] mp-tabular">
+                                <td class="px-6 py-4 whitespace-nowrap text-right font-bold text-[#221D1B] mp-tabular">
                                     {{ number_format($item['count']) }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right font-semibold text-slate-800 mp-tabular">
@@ -110,7 +113,7 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right">
                                     <a href="{{ route($item['route']) }}"
-                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F4F7FA] hover:bg-[#0047AB] text-[#0047AB] hover:text-white text-xs font-semibold transition-colors">
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F7F7F7] hover:bg-[#B92622] text-[#B92622] hover:text-white text-xs font-semibold transition-colors">
                                         <span>{{ $item['cta'] }}</span>
                                         <span aria-hidden="true">&rarr;</span>
                                     </a>

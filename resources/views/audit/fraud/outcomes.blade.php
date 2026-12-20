@@ -15,16 +15,19 @@
     <div class="space-y-6">
         {{-- Header & Sub-Navigation --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Alert Outcomes
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('fraud.alerts') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Suspicious Activity</a>
-                    <a href="{{ route('fraud.risk-score') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Risk Score</a>
-                    <a href="{{ route('fraud.velocity') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Transaction Patterns</a>
-                    <a href="{{ route('fraud.outcomes') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Alert Outcomes</a>
+                    <a href="{{ route('fraud.alerts') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Suspicious Activity</a>
+                    <a href="{{ route('fraud.risk-score') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Risk Score</a>
+                    <a href="{{ route('fraud.velocity') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Transaction Patterns</a>
+                    <a href="{{ route('fraud.outcomes') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Alert Outcomes</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Measures investigation resolution performance across fraud rules, showing confirmed fraud rates, AML escalations, false positives, and open triage backlogs.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -34,7 +37,7 @@
                 </a>
                 <button type="button"
                         @click="$store.auditShell.openAiDrawer('Evaluate fraud detection alert precision and identify which typologies in fraud_alerts carry the highest exposure.')"
-                        class="inline-flex items-center px-3.5 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                        class="inline-flex items-center px-3.5 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
                     AI Brief
                 </button>
             </div>
@@ -42,8 +45,8 @@
 
         {{-- KPI Cards --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
-                <div class="text-xs font-semibold uppercase tracking-wider text-sky-200">Total Monitored Alerts</div>
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Total Monitored Alerts</div>
                 <div class="mt-3 text-3xl font-bold tracking-tight mp-tabular">
                     {{ number_format($kpis['total_alerts']) }}
                 </div>
@@ -60,13 +63,13 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Escalated to AML</div>
-                <div class="mt-3 text-3xl font-bold text-[#0047AB] mp-tabular">{{ number_format($kpis['escalated_aml_count']) }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#B92622] mp-tabular">{{ number_format($kpis['escalated_aml_count']) }}</div>
                 <div class="mt-2 text-xs text-slate-500 mp-tabular">Volume: {{ $currency->format($kpis['escalated_aml_usd'], null, true) }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">False Positive Rate</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($kpis['false_positive_rate_pct'], 1) }}%</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($kpis['false_positive_rate_pct'], 1) }}%</div>
                 <div class="mt-2 text-xs text-slate-500 mp-tabular">Alert accuracy: {{ number_format($kpis['precision_rate_pct'], 1) }}%</div>
             </div>
         </section>
@@ -75,7 +78,7 @@
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                    <h2 class="text-sm font-bold text-[#0B1F3A]">Alert Disposition Funnel</h2>
+                    <h2 class="text-sm font-bold text-[#221D1B]">Alert Disposition Funnel</h2>
                     <span class="text-xs text-slate-400">Fraud Case Log</span>
                 </div>
                 <div class="mt-4 h-64">
@@ -85,7 +88,7 @@
 
             <div class="lg:col-span-6 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                    <h2 class="text-sm font-bold text-[#0B1F3A]">Outcomes by Detection Typology</h2>
+                    <h2 class="text-sm font-bold text-[#221D1B]">Outcomes by Detection Typology</h2>
                     <span class="text-xs text-slate-500">Rule effectiveness</span>
                 </div>
                 <div class="mt-4 h-64">
@@ -97,21 +100,21 @@
         {{-- Filter & Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <form method="GET" action="{{ route('fraud.outcomes') }}" class="p-5 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <select name="triage_status" class="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs text-slate-700 focus:border-[#0052FF] focus:bg-white focus:outline-none">
+                <select name="triage_status" class="rounded-xl border border-slate-200 bg-[#F7F7F7] px-3 py-2 text-xs text-slate-700 focus:border-[#B92622] focus:bg-white focus:outline-none">
                     <option value="all">All Outcomes</option>
                     @foreach ($options['statuses'] as $st)
                         <option value="{{ $st }}" @selected($filters['triage_status'] === $st)>{{ $st }}</option>
                     @endforeach
                 </select>
 
-                <select name="alert_type" class="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs text-slate-700 focus:border-[#0052FF] focus:bg-white focus:outline-none">
+                <select name="alert_type" class="rounded-xl border border-slate-200 bg-[#F7F7F7] px-3 py-2 text-xs text-slate-700 focus:border-[#B92622] focus:bg-white focus:outline-none">
                     <option value="all">All Typologies</option>
                     @foreach ($options['typologies'] as $typ)
                         <option value="{{ $typ }}" @selected($filters['alert_type'] === $typ)>{{ $typ }}</option>
                     @endforeach
                 </select>
 
-                <select name="country" class="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs text-slate-700 focus:border-[#0052FF] focus:bg-white focus:outline-none">
+                <select name="country" class="rounded-xl border border-slate-200 bg-[#F7F7F7] px-3 py-2 text-xs text-slate-700 focus:border-[#B92622] focus:bg-white focus:outline-none">
                     <option value="all">All Countries</option>
                     @foreach ($options['countries'] as $c)
                         <option value="{{ $c }}" @selected($filters['country'] === $c)>{{ $c }}</option>
@@ -119,7 +122,7 @@
                 </select>
 
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="flex-1 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer">
+                    <button type="submit" class="flex-1 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer">
                         Apply
                     </button>
                     <a href="{{ route('fraud.outcomes') }}" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
@@ -130,7 +133,7 @@
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-100 text-left text-xs">
-                    <thead class="bg-[#F4F7FA] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <thead class="bg-[#F7F7F7] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
                             <th class="px-5 py-3.5">Alert ID</th>
                             <th class="px-5 py-3.5">Date</th>
@@ -148,7 +151,7 @@
                                 $status = (string) ($row['triage_status'] ?? 'New');
                                 $badgeClass = match ($status) {
                                     'Confirmed Fraud' => 'bg-rose-50 text-rose-700 border-rose-200',
-                                    'Escalated to AML' => 'bg-blue-50 text-blue-700 border-blue-200',
+                                    'Escalated to AML' => 'bg-[#FFF2F1] text-[#B92622] border-[#F3D5D2]',
                                     'False Positive' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
                                     'Investigating' => 'bg-amber-50 text-amber-800 border-amber-200',
                                     default => 'bg-slate-100 text-slate-700 border-slate-200',
@@ -156,13 +159,13 @@
                             @endphp
                             <tr data-inspect-type="fraud"
                                 data-inspect-id="{{ $row['alert_id'] ?? '' }}"
-                                class="cursor-pointer hover:bg-blue-50/45 transition-colors">
-                                <td class="px-5 py-3 font-mono font-semibold text-[#0B1F3A] whitespace-nowrap">{{ $row['alert_id'] ?? '' }}</td>
+                                class="cursor-pointer hover:bg-[#FFF2F1]/45 transition-colors">
+                                <td class="px-5 py-3 font-mono font-semibold text-[#221D1B] whitespace-nowrap">{{ $row['alert_id'] ?? '' }}</td>
                                 <td class="px-5 py-3 text-slate-600 mp-tabular whitespace-nowrap">{{ $row['alert_date'] ?? '' }}</td>
                                 <td class="px-5 py-3 font-mono text-slate-700 whitespace-nowrap">{{ $pii->maskIdentifier((string) ($row['customer_id'] ?? '')) }}</td>
                                 <td class="px-5 py-3 text-slate-700 whitespace-nowrap">{{ $row['country'] ?? '' }}</td>
-                                <td class="px-5 py-3 font-medium text-[#0047AB] whitespace-nowrap">{{ $row['alert_type'] ?? '' }}</td>
-                                <td class="px-5 py-3 text-right font-semibold text-[#0B1F3A] mp-tabular">{{ $currency->format((float) ($row['amount_usd'] ?? 0)) }}</td>
+                                <td class="px-5 py-3 font-medium text-[#B92622] whitespace-nowrap">{{ $row['alert_type'] ?? '' }}</td>
+                                <td class="px-5 py-3 text-right font-semibold text-[#221D1B] mp-tabular">{{ $currency->format((float) ($row['amount_usd'] ?? 0)) }}</td>
                                 <td class="px-5 py-3 text-right font-bold mp-tabular">{{ (int) ($row['risk_score'] ?? 0) }}</td>
                                 <td class="px-5 py-3 whitespace-nowrap">
                                     @if ($canTriage && ! empty($row['alert_id']))
@@ -214,7 +217,7 @@
                         datasets: [{
                             label: 'Alert Count',
                             data: charts.funnel_counts,
-                            backgroundColor: ['#64748B', '#D97706', '#0052FF', '#E11D48', '#10B981'],
+                            backgroundColor: ['#64748B', '#D97706', '#B92622', '#E11D48', '#10B981'],
                             borderRadius: 6,
                             maxBarThickness: 42,
                         }],
@@ -239,7 +242,7 @@
                         labels: charts.rule_labels,
                         datasets: [
                             { label: 'Open / Triage', data: charts.rule_open, backgroundColor: '#94A3B8', borderRadius: 4 },
-                            { label: 'Escalated AML', data: charts.rule_escalated, backgroundColor: '#0052FF', borderRadius: 4 },
+                            { label: 'Escalated AML', data: charts.rule_escalated, backgroundColor: '#B92622', borderRadius: 4 },
                             { label: 'Confirmed Fraud', data: charts.rule_confirmed, backgroundColor: '#E11D48', borderRadius: 4 },
                             { label: 'False Positive', data: charts.rule_fp, backgroundColor: '#10B981', borderRadius: 4 },
                         ],

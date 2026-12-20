@@ -46,10 +46,10 @@ class AuditTrailService
                 'id' => $eventUuid,
                 'event_timestamp' => $occurredAt->toIso8601String(),
                 'event_type' => $this->mapChronicleEventType($category),
-                'vendor_name' => 'Moniepoint',
-                'product_name' => 'Moniepoint Continuous Audit',
+                'vendor_name' => 'RedHotDealz',
+                'product_name' => 'RedHotDealz Continuous Audit',
                 'product_event_type' => $action,
-                'log_type' => 'MONIEPOINT_CONTINUOUS_AUDIT',
+                'log_type' => 'REDHOTDEALZ_CONTINUOUS_AUDIT',
             ],
             'principal' => [
                 'user' => [
@@ -104,7 +104,7 @@ class AuditTrailService
             'occurred_at' => $occurredAt,
             'user_id' => $user?->getKey(),
             'user_name' => $user?->name ?? 'System',
-            'user_email' => $user?->email ?? 'system@moniepoint.audit',
+            'user_email' => $user?->email ?? 'system@redhotdealz.com',
             'user_role' => $user?->role?->value ?? 'system',
             'ip_address' => $ipAddress,
             'category' => strtoupper($category),

@@ -21,24 +21,24 @@ class DatabaseSeeder extends Seeder
     {
         $users = [
             [
-                'name' => 'Amina Adeyemi',
-                'email' => 'admin@moniepoint.audit',
+                'name' => 'Admin RedHotDealz',
+                'email' => 'admin@redhotdealz.audit',
                 'password' => Hash::make('AuditAdmin!2026'),
                 'role' => UserRole::Admin,
                 'department' => 'Chief Audit Office',
                 'is_active' => true,
             ],
             [
-                'name' => 'Daniel Okafor',
-                'email' => 'auditor@moniepoint.audit',
+                'name' => 'Auditor RedHotDealz',
+                'email' => 'auditor@redhotdealz.audit',
                 'password' => Hash::make('AuditLead!2026'),
                 'role' => UserRole::Auditor,
                 'department' => 'Continuous Assurance & Forensics',
                 'is_active' => true,
             ],
             [
-                'name' => 'Claire Whitfield',
-                'email' => 'viewer@moniepoint.audit',
+                'name' => 'Viewer RedHotDealz',
+                'email' => 'viewer@redhotdealz.audit',
                 'password' => Hash::make('AuditView!2026'),
                 'role' => UserRole::Viewer,
                 'department' => 'Board Risk Committee',
@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
         }
 
         if (Schema::hasTable('scheduled_audit_reports')) {
-            $admin = User::where('email', 'admin@moniepoint.audit')->first();
+            $admin = User::where('email', 'admin@redhotdealz.audit')->first();
 
             $defaultReports = [
                 [
@@ -63,7 +63,7 @@ class DatabaseSeeder extends Seeder
                     'frequency' => 'daily',
                     'schedule_time' => '07:30',
                     'day_of_week' => null,
-                    'recipients' => ['treasury.ops@moniepoint.audit', 'audit.lead@moniepoint.audit'],
+                    'recipients' => ['treasury.ops@redhotdealz.audit', 'audit.lead@redhotdealz.audit'],
                     'currency' => 'USD',
                     'mask_pii' => true,
                     'is_active' => true,
@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
                     'frequency' => 'weekly',
                     'schedule_time' => '08:00',
                     'day_of_week' => 'Monday',
-                    'recipients' => ['revenue.assurance@moniepoint.audit', 'cfo.office@moniepoint.audit'],
+                    'recipients' => ['revenue.assurance@redhotdealz.audit', 'cfo.office@redhotdealz.audit'],
                     'currency' => 'NGN',
                     'mask_pii' => true,
                     'is_active' => true,
@@ -87,7 +87,7 @@ class DatabaseSeeder extends Seeder
                     'frequency' => 'weekly',
                     'schedule_time' => '09:00',
                     'day_of_week' => 'Friday',
-                    'recipients' => ['board.risk@moniepoint.audit', 'chief.audit@moniepoint.audit'],
+                    'recipients' => ['board.risk@redhotdealz.audit', 'chief.audit@redhotdealz.audit'],
                     'currency' => 'GBP',
                     'mask_pii' => true,
                     'is_active' => true,

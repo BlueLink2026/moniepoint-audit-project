@@ -12,9 +12,12 @@
     <div class="space-y-6" x-data="{ showCreateModal: false, frequency: 'daily' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                 BigQuery Scheduled Reports
             </h1>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Configures automated daily or weekly audit extracts delivered by email as CSV attachments with configurable currency formatting and PII masking.</p>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2">
                 <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
@@ -23,7 +26,7 @@
                 @if ($canManage)
                     <button type="button"
                             @click="showCreateModal = true"
-                            class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                            class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
                         + New Schedule
                     </button>
                 @endif
@@ -32,14 +35,14 @@
 
         {{-- Summary KPIs --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
-                <div class="text-xs font-semibold uppercase tracking-wider text-sky-200">Active Schedules</div>
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Active Schedules</div>
                 <div class="mt-3 text-3xl font-bold mp-tabular">{{ $activeCount }} / {{ $reports->count() }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Recipients</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ $totalRecipients }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ $totalRecipients }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
@@ -49,7 +52,7 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">CLI Command</div>
-                <div class="mt-3 font-mono text-xs font-semibold text-[#0047AB] bg-[#F4F7FA] rounded-lg px-2.5 py-1.5 border border-slate-200/80">
+                <div class="mt-3 font-mono text-xs font-semibold text-[#B92622] bg-[#F7F7F7] rounded-lg px-2.5 py-1.5 border border-slate-200/80">
                     audit:run-scheduled-reports
                 </div>
             </div>
@@ -58,7 +61,7 @@
         {{-- Scheduled Reports Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Report Schedules</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Report Schedules</h2>
             </div>
 
             @if ($reports->isEmpty())
@@ -86,8 +89,8 @@
                             @foreach ($reports as $report)
                                 <tr class="hover:bg-slate-50/80 transition-colors">
                                     <td class="px-5 py-4">
-                                        <div class="font-semibold text-[#0B1F3A]">{{ $report->name }}</div>
-                                        <div class="font-mono text-[11px] text-[#0047AB] mt-0.5">{{ $report->target_view }}</div>
+                                        <div class="font-semibold text-[#221D1B]">{{ $report->name }}</div>
+                                        <div class="font-mono text-[11px] text-[#B92622] mt-0.5">{{ $report->target_view }}</div>
                                     </td>
                                     <td class="px-5 py-4 whitespace-nowrap text-xs text-slate-700 font-medium">
                                         {{ $report->scheduleSummary() }}
@@ -125,7 +128,7 @@
                                             <div class="inline-flex items-center gap-1.5">
                                                 <form method="POST" action="{{ route('audit.reports.run-now', $report) }}">
                                                     @csrf
-                                                    <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-[#0052FF] hover:bg-[#0047AB] text-white text-[11px] font-semibold transition-colors cursor-pointer">
+                                                    <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-[#B92622] hover:bg-[#971E18] text-white text-[11px] font-semibold transition-colors cursor-pointer">
                                                         Run &amp; Send Now
                                                     </button>
                                                 </form>
@@ -156,9 +159,9 @@
 
         {{-- Create Schedule Modal --}}
         @if ($canManage)
-            <div x-show="showCreateModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F3A]/45 backdrop-blur-[1px]">
+            <div x-show="showCreateModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221D1B]/45 backdrop-blur-[1px]">
                 <div @click.outside="showCreateModal = false" class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-                    <div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between">
+                    <div class="bg-[#221D1B] text-white px-6 py-4 flex items-center justify-between">
                         <h2 class="text-base font-bold">New Scheduled Audit Report</h2>
                         <button type="button" @click="showCreateModal = false" class="text-slate-300 hover:text-white cursor-pointer">&times;</button>
                     </div>
@@ -166,7 +169,7 @@
                         @csrf
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Report Title</label>
-                            <input type="text" name="name" required placeholder="e.g. Daily Fraud & Structuring Executive Brief" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#0047AB] focus:outline-none">
+                            <input type="text" name="name" required placeholder="e.g. Daily Fraud & Structuring Executive Brief" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#B92622] focus:outline-none">
                         </div>
 
                         <div>
@@ -202,7 +205,7 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Recipient Emails (comma or newline separated)</label>
-                            <textarea name="recipients_raw" rows="2" required placeholder="audit.committee@moniepoint.audit, treasury@moniepoint.audit" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#0047AB] focus:outline-none"></textarea>
+                            <textarea name="recipients_raw" rows="2" required placeholder="audit.committee@RedHotDealz.audit, treasury@RedHotDealz.audit" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#B92622] focus:outline-none"></textarea>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 items-center">
@@ -215,14 +218,14 @@
                                 </select>
                             </div>
                             <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 mt-5 cursor-pointer">
-                                <input type="checkbox" name="mask_pii" value="1" checked class="rounded border-slate-300 text-[#0047AB]">
+                                <input type="checkbox" name="mask_pii" value="1" checked class="rounded border-slate-300 text-[#B92622]">
                                 <span>Enforce PII Masking in CSV</span>
                             </label>
                         </div>
 
                         <div class="flex justify-end gap-2 pt-2">
                             <button type="button" @click="showCreateModal = false" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold cursor-pointer">Save Schedule</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold cursor-pointer">Save Schedule</button>
                         </div>
                     </form>
                 </div>

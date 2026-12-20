@@ -50,7 +50,7 @@ class ExecutiveOverviewController extends Controller
         ];
         $data = $this->overviewService->getCriticalFindingsData($filters);
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_critical_findings_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_critical_findings_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -116,7 +116,7 @@ class ExecutiveOverviewController extends Controller
             'search' => (string) $request->query('search', ''),
         ];
         $data = $this->overviewService->getControlHealthData($filters);
-        $filename = 'moniepoint_control_health_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_control_health_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data): void {
             $handle = fopen('php://output', 'w');
@@ -177,7 +177,7 @@ class ExecutiveOverviewController extends Controller
             is_string($entity) ? $entity : null,
         );
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_executive_trends_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_executive_trends_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -242,7 +242,7 @@ class ExecutiveOverviewController extends Controller
     {
         $overview = $this->overviewService->getOverviewData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_control_priorities_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_control_priorities_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($overview, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -286,7 +286,7 @@ class ExecutiveOverviewController extends Controller
         );
         $currencyMeta = $this->currency->meta();
         $slug = strtolower((string) preg_replace('/[^a-zA-Z0-9]+/', '_', $data['selected_entity']));
-        $filename = "moniepoint_regulatory_ratios_{$slug}_".now()->format('Y-m-d').'.csv';
+        $filename = "redhotdealz_regulatory_ratios_{$slug}_".now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');

@@ -12,16 +12,19 @@
     <div class="space-y-6" x-data="{ selectedPartner: @js($initialPartner) }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Partner Settlement Breaks
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('reconciliation.aging') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Aging</a>
-                    <a href="{{ route('reconciliation.breaks') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Unmatched</a>
-                    <a href="{{ route('reconciliation.differences') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Differences</a>
-                    <a href="{{ route('reconciliation.fee-recon') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Fee Recon</a>
+                    <a href="{{ route('reconciliation.aging') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Aging</a>
+                    <a href="{{ route('reconciliation.breaks') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Unmatched</a>
+                    <a href="{{ route('reconciliation.differences') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Differences</a>
+                    <a href="{{ route('reconciliation.fee-recon') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Fee Recon</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Lists individual unsettled and unmatched payment transactions alongside clearing partners, amounts, and days outstanding for operational follow-up and clearance.</p>
             </div>
 
             <div class="flex items-center gap-2">
@@ -30,7 +33,7 @@
                     &larr; Aging
                 </a>
                 <a href="{{ route('reconciliation.aging.export') }}"
-                   class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                   class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -41,15 +44,15 @@
             @foreach ($data['partners'] as $partner)
                 <button type="button"
                         @click="selectedPartner = selectedPartner === @js($partner['partner']) ? 'all' : @js($partner['partner'])"
-                        :class="selectedPartner === @js($partner['partner']) ? 'ring-2 ring-[#0052FF] border-[#0052FF]' : 'border-slate-100 hover:border-[#0047AB]/40'"
+                        :class="selectedPartner === @js($partner['partner']) ? 'ring-2 ring-[#B92622] border-[#B92622]' : 'border-slate-100 hover:border-[#B92622]/40'"
                         class="text-left rounded-2xl bg-white p-5 shadow-sm border transition-all cursor-pointer">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-bold text-[#0B1F3A]">{{ $partner['partner'] }}</span>
+                        <span class="text-sm font-bold text-[#221D1B]">{{ $partner['partner'] }}</span>
                         <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 mp-tabular">
                             {{ number_format($partner['share_pct'], 1) }}%
                         </span>
                     </div>
-                    <div class="mt-3 text-2xl font-bold text-[#0B1F3A] mp-tabular">
+                    <div class="mt-3 text-2xl font-bold text-[#221D1B] mp-tabular">
                         {{ $currency->format($partner['total_usd'], null, true) }}
                     </div>
                     <div class="mt-2 flex items-center justify-between text-xs">
@@ -62,7 +65,7 @@
 
         {{-- Break Reason Attribution Chart --}}
         <section class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-            <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Break Exposure by Root Cause ({{ $currencyMeta['code'] }})</h2>
+            <h2 class="text-sm font-bold text-[#221D1B] mb-3">Break Exposure by Root Cause ({{ $currencyMeta['code'] }})</h2>
             <div class="relative h-64">
                 <canvas id="chart-break-reasons"></canvas>
             </div>
@@ -71,7 +74,7 @@
         {{-- Filtered Partner Breaks Ledger --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Partner Break Ledger</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Partner Break Ledger</h2>
                 <button type="button"
                         x-show="selectedPartner !== 'all'"
                         @click="selectedPartner = 'all'"
@@ -98,8 +101,8 @@
                             <tr x-show="selectedPartner === 'all' || selectedPartner === @js($row['settlement_partner'] ?? '')"
                                 data-inspect-type="recon"
                                 data-inspect-id="{{ $row['recon_id'] ?? '' }}"
-                                class="cursor-pointer hover:bg-blue-50/45 transition-colors">
-                                <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs font-semibold text-[#0B1F3A]">
+                                class="cursor-pointer hover:bg-[#FFF2F1]/45 transition-colors">
+                                <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs font-semibold text-[#221D1B]">
                                     {{ $row['recon_id'] ?? '' }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap font-semibold text-slate-800">
@@ -116,7 +119,7 @@
                                         {{ $row['aging_bucket'] ?? '' }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-[#0B1F3A]">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-[#221D1B]">
                                     {{ $currency->format($row['amount_usd'] ?? 0) }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap text-right text-xs font-semibold text-slate-700">
@@ -159,7 +162,7 @@
                     datasets: [{
                         label: 'Exposure',
                         data: values,
-                        backgroundColor: '#0047AB',
+                        backgroundColor: '#B92622',
                         borderRadius: 6,
                     }],
                 },
@@ -170,7 +173,7 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: '#0B1F3A',
+                            backgroundColor: '#221D1B',
                             callbacks: { label: (c) => `Exposure: ${formatVal(c.parsed.x)}` },
                         },
                     },

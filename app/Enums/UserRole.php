@@ -29,9 +29,9 @@ enum UserRole: string
     public function badgeClasses(): string
     {
         return match ($this) {
-            self::Admin => 'bg-blue-50 text-blue-700 border-blue-200',
+            self::Admin => 'bg-[#FFF2F1] text-[#B92622] border-[#F3D5D2]',
             self::Auditor => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            self::Viewer => 'bg-slate-100 text-slate-700 border-slate-200',
+            self::Viewer => 'bg-[#F6F1ED] text-[#221D1B] border-[#E9E3DE]',
         };
     }
 

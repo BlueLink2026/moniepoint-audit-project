@@ -108,7 +108,7 @@ class MilestoneSixAuditAiTrailTest extends TestCase
         $this->actingAs($viewer)
             ->get(route('audit.ai'))
             ->assertOk()
-            ->assertSee('Moniepoint Audit AI')
+            ->assertSee('RedHotDealz Audit AI')
             ->assertSee('What would you like to audit today?')
             ->assertDontSee('Connected BigQuery Schema (12 Tables)');
 
@@ -195,7 +195,7 @@ class MilestoneSixAuditAiTrailTest extends TestCase
         $ndjson = $this->actingAs($admin)->get(route('audit.trail.export'));
         $ndjson->assertOk();
         $content = $ndjson->streamedContent();
-        $this->assertStringContainsString('MONIEPOINT_CONTINUOUS_AUDIT', $content);
+        $this->assertStringContainsString('REDHOTDEALZ_CONTINUOUS_AUDIT', $content);
         $this->assertStringContainsString('event_hash', $content);
 
         // Verify chain integrity passes before tampering

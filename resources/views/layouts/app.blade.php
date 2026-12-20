@@ -4,26 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#B92622">
 
-    <title>@yield('title', 'Continuous Audit') | Moniepoint</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/moniepoint-mark.svg') }}">
+    <title>@yield('title', 'Continuous Audit') | RedHotDealz</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/redhotdealz-favicon.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-full bg-[#F4F7FA] text-slate-900 antialiased selection:bg-[#0052FF]/15 selection:text-[#0B1F3A]"
+<body class="min-h-full bg-[#F7F7F7] text-[#221D1B] antialiased selection:bg-[#B92622]/15 selection:text-[#221D1B]"
       x-data
       @keydown.escape.window="$store.auditShell.closeAiDrawer(); $store.recordInspector.close()">
 
     <div class="min-h-screen flex flex-col">
-        {{-- Deep Navy Top Brand Header --}}
+        {{-- Crisp White RedHotDealz Brand Header --}}
         @include('layouts.partials.top-header')
 
-        {{-- Royal Blue 8-Section Primary Navigation Bar --}}
+        {{-- Crimson Red 8-Section Primary Navigation Bar --}}
         @include('layouts.partials.primary-nav')
 
         {{-- Flash Feedback Bar --}}
@@ -59,10 +60,10 @@
         </main>
 
         {{-- Minimal Footer --}}
-        <footer class="border-t border-slate-200/70 bg-white/60 mt-auto">
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs text-slate-500">
-                <span class="font-medium text-slate-600">Moniepoint Continuous Audit</span>
-                <span class="text-slate-500">Internal Audit &amp; Assurance Workbench</span>
+        <footer class="border-t border-[#E9E3DE] bg-white mt-auto">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs text-stone-500">
+                <span class="font-semibold text-[#221D1B]">Red<span class="text-[#B92622]">Hot</span>Dealz Continuous Audit</span>
+                <span class="text-stone-500">Internal Audit &amp; Assurance Workbench</span>
             </div>
         </footer>
     </div>

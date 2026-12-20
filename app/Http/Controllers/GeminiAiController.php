@@ -108,7 +108,7 @@ class GeminiAiController extends Controller
         $cached = $this->geminiAudit->getCachedExport($token);
         abort_if($cached === null, 404, 'Export link has expired. Ask the question again to generate a fresh CSV.');
 
-        $filename = 'moniepoint_audit_ai_export_'.now()->format('Y-m-d_His').'.csv';
+        $filename = 'redhotdealz_audit_ai_export_'.now()->format('Y-m-d_His').'.csv';
 
         return response()->streamDownload(function () use ($cached): void {
             $handle = fopen('php://output', 'w');

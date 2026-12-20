@@ -85,7 +85,7 @@ class ScheduledReportService
         $columns = $formattedRows !== [] ? array_keys($formattedRows[0]) : [];
         $csv = $this->toCsv($columns, $formattedRows);
         $slug = Str::slug($report->name, '_');
-        $filename = "moniepoint_{$slug}_".now()->format('Y-m-d_His').'.csv';
+        $filename = "redhotdealz_{$slug}_".now()->format('Y-m-d_His').'.csv';
 
         try {
             Mail::to($recipients)->send(new ScheduledAuditReportMail(

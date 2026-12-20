@@ -14,16 +14,19 @@
     <div class="space-y-6" x-data="{ search: '', typology: 'all', triage: 'all' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Fraud Monitoring &amp; Alerts
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('fraud.alerts') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Suspicious Activity</a>
-                    <a href="{{ route('fraud.risk-score') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Risk Score</a>
-                    <a href="{{ route('fraud.velocity') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Transaction Patterns</a>
-                    <a href="{{ route('fraud.outcomes') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Alert Outcomes</a>
+                    <a href="{{ route('fraud.alerts') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Suspicious Activity</a>
+                    <a href="{{ route('fraud.risk-score') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Risk Score</a>
+                    <a href="{{ route('fraud.velocity') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Transaction Patterns</a>
+                    <a href="{{ route('fraud.outcomes') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Alert Outcomes</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Surfaces real-time suspicious activity and AML alerts across late-night high-value transfers, rapid velocity bursts, and sub-threshold structuring for investigator triage.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -32,7 +35,7 @@
                     Velocity &amp; Structuring &rarr;
                 </a>
                 <a href="{{ route('fraud.alerts.export') }}"
-                   class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                   class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -40,10 +43,10 @@
 
         {{-- Hero KPI Row --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Flagged Exposure</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-sky-100 mp-tabular">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Flagged Exposure</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-[#F9E8E4] mp-tabular">
                         {{ number_format($kpis['open_alerts']) }} open
                     </span>
                 </div>
@@ -55,11 +58,11 @@
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Late-Night High-Value</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-[#0B1F3A] mp-tabular">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-[#221D1B] mp-tabular">
                         Risk {{ $kpis['late_night']['avg_risk'] }}
                     </span>
                 </div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ number_format($kpis['late_night']['count']) }}
                 </div>
                 <div class="mt-1 text-xs font-medium text-slate-500 mp-tabular">
@@ -70,11 +73,11 @@
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rapid Velocity</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-[#0047AB] mp-tabular">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#FFF2F1] text-[#B92622] mp-tabular">
                         Risk {{ $kpis['rapid_velocity']['avg_risk'] }}
                     </span>
                 </div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ number_format($kpis['rapid_velocity']['count']) }}
                 </div>
                 <div class="mt-1 text-xs font-medium text-slate-500 mp-tabular">
@@ -89,7 +92,7 @@
                         Risk {{ $kpis['structuring']['avg_risk'] }}
                     </span>
                 </div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ number_format($kpis['structuring']['count']) }}
                 </div>
                 <div class="mt-1 text-xs font-medium text-slate-500 mp-tabular">
@@ -101,14 +104,14 @@
         {{-- Charts --}}
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-8 rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Risk Score vs. Amount ({{ $currencyMeta['code'] }})</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Risk Score vs. Amount ({{ $currencyMeta['code'] }})</h2>
                 <div class="relative h-72">
                     <canvas id="chart-fraud-scatter"></canvas>
                 </div>
             </div>
 
             <div class="lg:col-span-4 rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Triage Status</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Triage Status</h2>
                 <div class="relative h-72">
                     <canvas id="chart-fraud-status"></canvas>
                 </div>
@@ -118,22 +121,22 @@
         {{-- Interactive Alert Triage Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Alert Triage Queue</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Alert Triage Queue</h2>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <input type="text"
                            x-model="search"
                            placeholder="Search alert ID, customer, country..."
-                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#0047AB] focus:outline-none">
+                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#B92622] focus:outline-none">
 
-                    <select x-model="typology" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="typology" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Typologies</option>
                         @foreach ($data['filters']['typologies'] as $type)
                             <option value="{{ $type }}">{{ $type }}</option>
                         @endforeach
                     </select>
 
-                    <select x-model="triage" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="triage" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Statuses</option>
                         @foreach ($data['filters']['statuses'] as $st)
                             <option value="{{ $st }}">{{ $st }}</option>
@@ -170,9 +173,9 @@
                             <tr x-show="(typology === 'all' || typology === @js($type)) && (triage === 'all' || triage === @js($st)) && (@js($searchKey).includes(search.toLowerCase()))"
                                 data-inspect-type="fraud"
                                 data-inspect-id="{{ $alertId }}"
-                                class="cursor-pointer hover:bg-blue-50/45 transition-colors">
+                                class="cursor-pointer hover:bg-[#FFF2F1]/45 transition-colors">
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="font-mono text-xs font-semibold text-[#0B1F3A]">{{ $alertId }}</div>
+                                    <div class="font-mono text-xs font-semibold text-[#221D1B]">{{ $alertId }}</div>
                                     <div class="text-[11px] text-slate-400">{{ $row['alert_date'] ?? '' }} at {{ sprintf('%02d:00', (int) ($row['transaction_hour'] ?? 0)) }} UTC</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
@@ -180,12 +183,12 @@
                                     <div class="text-[11px] text-slate-500">{{ $row['country'] ?? '' }} / {{ $row['channel'] ?? '' }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold {{ $type === 'Sub-$10k Structuring' ? 'bg-rose-50 text-rose-700 border border-rose-200' : ($type === 'Rapid Velocity' ? 'bg-blue-50 text-[#0047AB] border border-blue-200' : 'bg-slate-100 text-[#0B1F3A] border border-slate-200') }}">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold {{ $type === 'Sub-$10k Structuring' ? 'bg-rose-50 text-rose-700 border border-rose-200' : ($type === 'Rapid Velocity' ? 'bg-[#FFF2F1] text-[#B92622] border border-[#F3D5D2]' : 'bg-slate-100 text-[#221D1B] border border-slate-200') }}">
                                         {{ $type }}
                                     </span>
                                     <div class="text-[11px] text-slate-400 mt-0.5">{{ $row['velocity_count'] ?? 1 }} transactions in window</div>
                                 </td>
-                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-[#0B1F3A]">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-[#221D1B]">
                                     {{ $currency->format($row['amount_usd'] ?? 0) }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap text-center">
@@ -286,7 +289,7 @@
                         plugins: {
                             legend: { position: 'bottom', labels: { font: { size: 11, weight: '600' }, color: '#475569' } },
                             tooltip: {
-                                backgroundColor: '#0B1F3A',
+                                backgroundColor: '#221D1B',
                                 callbacks: {
                                     label: (c) => {
                                         const pt = c.raw;
@@ -321,7 +324,7 @@
                         labels: statusLabels,
                         datasets: [{
                             data: statusCounts,
-                            backgroundColor: ['#0052FF', '#F59E0B', '#DC2626', '#10B981', '#0B2545'],
+                            backgroundColor: ['#B92622', '#F59E0B', '#DC2626', '#10B981', '#2B1919'],
                             borderWidth: 2,
                             borderColor: '#FFFFFF',
                         }],

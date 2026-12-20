@@ -94,7 +94,7 @@ class ExecutiveOverviewService
         foreach ($feeRows as $row) {
             $shortfall = $this->numericValue($row, ['shortfall_usd', 'fee_shortfall_usd', 'leakage_usd', 'leakage_amount_usd']);
             $status = strtolower($this->stringValue($row, ['status'], 'open'));
-            $channel = $this->stringValue($row, ['channel', 'payment_channel'], 'POS Terminal');
+            $channel = $this->stringValue($row, ['channel', 'payment_channel'], 'Online Card');
 
             $totalLeakageUsd += $shortfall;
             if (! in_array($status, ['resolved', 'closed'], true)) {
@@ -103,7 +103,7 @@ class ExecutiveOverviewService
             $channelLeakage[$channel] = ($channelLeakage[$channel] ?? 0.0) + $shortfall;
         }
         arsort($channelLeakage);
-        $topLeakageChannel = array_key_first($channelLeakage) ?? 'POS Terminal';
+        $topLeakageChannel = array_key_first($channelLeakage) ?? 'Online Card';
 
         // 3. Fraud Alerts
         $totalFraudCount = count($fraudRows);

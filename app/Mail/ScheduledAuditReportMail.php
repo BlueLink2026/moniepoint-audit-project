@@ -31,7 +31,7 @@ class ScheduledAuditReportMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "[Moniepoint Continuous Audit] {$this->report->name}",
+            subject: "[RedHotDealz Continuous Audit] {$this->report->name}",
         );
     }
 

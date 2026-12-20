@@ -58,7 +58,7 @@ class FraudMonitoringController extends Controller
     {
         $data = $this->fraudService->getFraudData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_fraud_alerts_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_fraud_alerts_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -113,7 +113,7 @@ class FraudMonitoringController extends Controller
     {
         $data = $this->fraudService->getRiskScoreData($request->only(['risk_band', 'country', 'channel', 'customer_segment', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_fraud_risk_scores_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_fraud_risk_scores_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');

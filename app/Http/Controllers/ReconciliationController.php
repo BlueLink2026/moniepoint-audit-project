@@ -64,7 +64,7 @@ class ReconciliationController extends Controller
     {
         $data = $this->reconService->getReconciliationData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_reconciliation_aging_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_reconciliation_aging_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -133,7 +133,7 @@ class ReconciliationController extends Controller
     {
         $data = $this->reconService->getSettlementDifferencesData($request->only(['partner', 'variance_type', 'status', 'country', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_settlement_differences_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_settlement_differences_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -189,7 +189,7 @@ class ReconciliationController extends Controller
     {
         $data = $this->reconService->getFeeReconciliationData($request->only(['partner', 'channel', 'country']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_fee_reconciliation_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_fee_reconciliation_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');

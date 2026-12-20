@@ -82,7 +82,7 @@ class ComplianceKycController extends Controller
     {
         $data = $this->complianceService->getKycExceptionsData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_kyc_exceptions_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_kyc_exceptions_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -130,7 +130,7 @@ class ComplianceKycController extends Controller
     {
         $data = $this->complianceService->getGlDoaData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_gl_doa_exceptions_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_gl_doa_exceptions_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -209,7 +209,7 @@ class ComplianceKycController extends Controller
     public function exportCardExpiration(Request $request): StreamedResponse
     {
         $data = $this->complianceService->getCardExpirationData($request->only(['expiry_bucket', 'card_scheme', 'country', 'card_status', 'search']));
-        $filename = 'moniepoint_card_expiration_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_card_expiration_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data): void {
             $handle = fopen('php://output', 'w');
@@ -281,7 +281,7 @@ class ComplianceKycController extends Controller
     {
         $data = $this->complianceService->getCardUsageExceptionsData($request->only(['exception_type', 'severity', 'status', 'country', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_card_usage_exceptions_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_card_usage_exceptions_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');

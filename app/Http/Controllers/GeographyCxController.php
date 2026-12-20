@@ -37,7 +37,7 @@ class GeographyCxController extends Controller
     {
         $data = $this->geoService->getGeographyCxData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_geography_cx_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_geography_cx_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -88,7 +88,7 @@ class GeographyCxController extends Controller
     {
         $data = $this->geoService->getCustomerBehaviourData($request->only(['country', 'customer_segment', 'primary_channel', 'search']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_customer_behaviour_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_customer_behaviour_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');

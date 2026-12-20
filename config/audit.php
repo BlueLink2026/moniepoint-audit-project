@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'platform_name' => env('APP_NAME', 'Moniepoint Continuous Audit'),
+    'platform_name' => env('APP_NAME', 'RedHotDealz Continuous Audit'),
 
     'bigquery' => [
         'project_id' => env('GCP_PROJECT_ID'),

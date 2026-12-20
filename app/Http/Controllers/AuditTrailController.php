@@ -43,7 +43,7 @@ class AuditTrailController extends Controller
     public function exportChronicleJson(): StreamedResponse
     {
         $events = AuditTrailEvent::query()->orderByDesc('id')->limit(500)->get();
-        $filename = 'moniepoint_chronicle_udm_audit_trail_'.now()->format('Y-m-d_His').'.ndjson';
+        $filename = 'redhotdealz_chronicle_udm_audit_trail_'.now()->format('Y-m-d_His').'.ndjson';
 
         return response()->streamDownload(function () use ($events): void {
             foreach ($events as $event) {

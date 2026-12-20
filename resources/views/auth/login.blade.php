@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Sign In | Moniepoint Continuous Audit</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/moniepoint-mark.svg') }}">
+    <title>Sign In | RedHotDealz Continuous Audit</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/redhotdealz-favicon.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -17,48 +17,48 @@
         <script src="https://accounts.google.com/gsi/client" async defer></script>
     @endif
 </head>
-<body class="min-h-full bg-[#F4F7FA] text-slate-900 antialiased">
+<body class="min-h-full bg-[#F7F7F7] text-[#221D1B] antialiased">
     <div class="min-h-screen grid lg:grid-cols-12">
         {{-- Left Brand Panel --}}
-        <div class="lg:col-span-5 bg-[#0B1F3A] text-white p-8 sm:p-12 flex flex-col justify-between">
+        <div class="lg:col-span-5 rhd-hero-surface text-white p-8 sm:p-12 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-3">
-                    <img src="{{ asset('images/moniepoint-logo-white.svg') }}"
-                         alt="Moniepoint"
-                         class="h-9 w-auto shrink-0 select-none">
+                    <span class="rhd-wordmark text-[28px] text-white select-none shrink-0">
+                        Red<span class="text-[#FF5A52]">Hot</span>Dealz
+                    </span>
                     <span class="text-white/25 font-light text-xl leading-none">/</span>
-                    <span class="text-sm font-medium text-slate-200">Continuous audit</span>
+                    <span class="text-sm font-medium text-[#F4DFD9]">Continuous audit</span>
                 </div>
 
                 <div class="mt-14 max-w-sm">
                     <h1 class="text-3xl font-bold tracking-tight leading-tight text-white">
-                        Continuous audit across global payment rails.
+                        Continuous audit across global commerce &amp; payment rails.
                     </h1>
                 </div>
 
                 <div class="mt-10 grid grid-cols-2 gap-4 max-w-sm">
-                    <div class="rounded-xl bg-[#0B2545] border border-white/10 p-4">
-                        <div class="text-xs text-slate-300">Modules</div>
-                        <div class="mt-1 text-xl font-bold text-white mp-tabular">17 Live</div>
+                    <div class="rounded-xl bg-white/8 border border-white/12 p-4">
+                        <div class="text-xs text-[#F4DFD9]">Audit Modules</div>
+                        <div class="mt-1 text-xl font-bold text-white mp-tabular">41 Live</div>
                     </div>
-                    <div class="rounded-xl bg-[#0B2545] border border-white/10 p-4">
-                        <div class="text-xs text-slate-300">Access</div>
+                    <div class="rounded-xl bg-white/8 border border-white/12 p-4">
+                        <div class="text-xs text-[#F4DFD9]">Access</div>
                         <div class="mt-1 text-xl font-bold text-white">SSO &amp; RBAC</div>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-10 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                <span>Moniepoint Audit Governance</span>
-                <span class="font-mono text-slate-300">{{ config('audit.bigquery.dataset', 'audit_data') }}</span>
+            <div class="mt-10 pt-6 border-t border-white/12 flex items-center justify-between text-xs text-[#E8DBD5]">
+                <span>RedHotDealz Audit Governance</span>
+                <span class="font-mono text-[#F4DFD9]">{{ config('audit.bigquery.dataset', 'audit_data') }}</span>
             </div>
         </div>
 
         {{-- Right Auth Panel --}}
         <div class="lg:col-span-7 flex items-center justify-center p-6 sm:p-12">
             <div class="w-full max-w-md">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-8">
-                    <h2 class="text-xl font-bold text-[#0B1F3A] tracking-tight">Sign in</h2>
+                <div class="bg-white rounded-2xl shadow-xs border border-[#E9E3DE] p-8">
+                    <h2 class="text-xl font-bold text-[#221D1B] tracking-tight">Sign in</h2>
 
                     @if ($errors->any())
                         <div class="mt-4 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-800 space-y-1">
@@ -145,37 +145,37 @@
                     <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
                         @csrf
                         <div>
-                            <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Work Email</label>
+                            <label for="email" class="block text-xs font-semibold text-[#221D1B] mb-1.5">Work Email</label>
                             <input id="email"
                                    name="email"
                                    type="email"
                                    value="{{ old('email') }}"
                                    required
                                    autocomplete="email"
-                                   placeholder="name@moniepoint.audit"
-                                   class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0047AB] focus:ring-2 focus:ring-[#0047AB]/15 focus:outline-none">
+                                   placeholder="name@redhotdealz.com"
+                                   class="w-full rounded-xl border border-[#E9E3DE] bg-[#F8F6F3] focus:bg-white px-3.5 py-2.5 text-sm text-[#221D1B] placeholder:text-stone-400 focus:border-[#B92622] focus:ring-2 focus:ring-[#B92622]/15 focus:outline-none">
                         </div>
 
                         <div>
-                            <label for="password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                            <label for="password" class="block text-xs font-semibold text-[#221D1B] mb-1.5">Password</label>
                             <input id="password"
                                    name="password"
                                    type="password"
                                    required
                                    autocomplete="current-password"
                                    placeholder="Enter your password"
-                                   class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0047AB] focus:ring-2 focus:ring-[#0047AB]/15 focus:outline-none">
+                                   class="w-full rounded-xl border border-[#E9E3DE] bg-[#F8F6F3] focus:bg-white px-3.5 py-2.5 text-sm text-[#221D1B] placeholder:text-stone-400 focus:border-[#B92622] focus:ring-2 focus:ring-[#B92622]/15 focus:outline-none">
                         </div>
 
                         <div class="flex items-center justify-between">
-                            <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-                                <input type="checkbox" name="remember" value="1" class="rounded border-slate-300 text-[#0047AB] focus:ring-[#0047AB]">
+                            <label class="inline-flex items-center gap-2 text-xs text-stone-600 cursor-pointer">
+                                <input type="checkbox" name="remember" value="1" class="rounded border-stone-300 text-[#B92622] focus:ring-[#B92622]">
                                 <span>Keep session active</span>
                             </label>
                         </div>
 
                         <button type="submit"
-                                class="w-full py-2.5 px-4 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer">
+                                class="w-full py-2.5 px-4 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer">
                             Sign in
                         </button>
                     </form>

@@ -13,17 +13,20 @@
     <div class="space-y-6" x-data="{ search: '', channel: 'all', sourceCurrency: 'all', status: 'all' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Fee Leakage Exceptions
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('revenue.expected') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Expected</a>
-                    <a href="{{ route('revenue.actual') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Actual</a>
-                    <a href="{{ route('revenue.fee-leakage') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Undercharging</a>
-                    <a href="{{ route('revenue.overcharging') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Overcharging</a>
-                    <a href="{{ route('revenue.recovery') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Recovery</a>
+                    <a href="{{ route('revenue.expected') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Expected</a>
+                    <a href="{{ route('revenue.actual') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Actual</a>
+                    <a href="{{ route('revenue.fee-leakage') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Undercharging</a>
+                    <a href="{{ route('revenue.overcharging') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Overcharging</a>
+                    <a href="{{ route('revenue.recovery') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Recovery</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Identifies transactions where actual fees charged fell below contracted fee schedules without a valid concession, quantifying recoverable revenue shortfalls by channel and currency.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -32,7 +35,7 @@
                     Cost-to-Serve &rarr;
                 </a>
                 <a href="{{ route('revenue.fee-leakage.export') }}"
-                   class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                   class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -40,10 +43,10 @@
 
         {{-- Hero KPI Row --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Total Shortfall</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-sky-100 mp-tabular">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Total Shortfall</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-[#F9E8E4] mp-tabular">
                         {{ number_format($kpis['total_exceptions']) }} cases
                     </span>
                 </div>
@@ -54,24 +57,24 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Fee Capture Rate</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ number_format($kpis['fee_capture_rate_pct'], 1) }}%
                 </div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Avg Shortfall</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ $currency->format($kpis['avg_shortfall_usd']) }}
                 </div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Top Driver</div>
-                <div class="mt-3 text-sm font-bold text-[#0B1F3A] truncate">
+                <div class="mt-3 text-sm font-bold text-[#221D1B] truncate">
                     {{ $kpis['top_rule'] }}
                 </div>
-                <div class="mt-1 text-xs font-semibold text-[#0047AB] mp-tabular">
+                <div class="mt-1 text-xs font-semibold text-[#B92622] mp-tabular">
                     {{ $currency->format($kpis['top_rule_usd'], null, true) }}
                 </div>
             </div>
@@ -80,14 +83,14 @@
         {{-- Charts Row --}}
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Leakage by Channel ({{ $currencyMeta['code'] }})</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Leakage by Channel ({{ $currencyMeta['code'] }})</h2>
                 <div class="relative h-64">
                     <canvas id="chart-leakage-channel"></canvas>
                 </div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Leakage by Currency ({{ $currencyMeta['code'] }})</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Leakage by Currency ({{ $currencyMeta['code'] }})</h2>
                 <div class="relative h-64">
                     <canvas id="chart-leakage-currency"></canvas>
                 </div>
@@ -97,29 +100,29 @@
         {{-- Evidence Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Exceptions Ledger</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Exceptions Ledger</h2>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <input type="text"
                            x-model="search"
                            placeholder="Search ID, rule, country..."
-                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#0047AB] focus:outline-none">
+                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#B92622] focus:outline-none">
 
-                    <select x-model="channel" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="channel" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Channels</option>
                         @foreach ($data['filters']['channels'] as $ch)
                             <option value="{{ $ch }}">{{ $ch }}</option>
                         @endforeach
                     </select>
 
-                    <select x-model="sourceCurrency" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="sourceCurrency" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Currencies</option>
                         @foreach ($data['filters']['currencies'] as $cur)
                             <option value="{{ $cur }}">{{ $cur }}</option>
                         @endforeach
                     </select>
 
-                    <select x-model="status" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="status" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Statuses</option>
                         @foreach ($data['filters']['statuses'] as $st)
                             <option value="{{ $st }}">{{ $st }}</option>
@@ -152,9 +155,9 @@
                             <tr x-show="(channel === 'all' || channel === @js($row['channel'] ?? '')) && (sourceCurrency === 'all' || sourceCurrency === @js($row['currency'] ?? '')) && (status === 'all' || status === @js($st)) && (@js($searchKey).includes(search.toLowerCase()))"
                                 data-inspect-type="fee_leakage"
                                 data-inspect-id="{{ $row['transaction_id'] ?? $row['exception_id'] ?? '' }}"
-                                class="cursor-pointer hover:bg-blue-50/45 transition-colors">
+                                class="cursor-pointer hover:bg-[#FFF2F1]/45 transition-colors">
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="font-mono text-xs font-semibold text-[#0B1F3A]">{{ $row['exception_id'] ?? '' }}</div>
+                                    <div class="font-mono text-xs font-semibold text-[#221D1B]">{{ $row['exception_id'] ?? '' }}</div>
                                     <div class="text-[11px] text-slate-400">{{ $row['exception_date'] ?? '' }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs text-slate-700">
@@ -217,7 +220,7 @@
                         datasets: [{
                             label: 'Fee Shortfall',
                             data: channelData.values_usd.map((v) => Number((v * fxRate).toFixed(2))),
-                            backgroundColor: '#0047AB',
+                            backgroundColor: '#B92622',
                             borderRadius: 6,
                         }],
                     },
@@ -228,7 +231,7 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: '#0B1F3A',
+                                backgroundColor: '#221D1B',
                                 callbacks: { label: (c) => `Shortfall: ${formatVal(c.parsed.x)}` },
                             },
                         },
@@ -249,7 +252,7 @@
                         datasets: [{
                             label: 'Fee Shortfall',
                             data: currencyData.values_usd.map((v) => Number((v * fxRate).toFixed(2))),
-                            backgroundColor: ['#0B2545', '#0047AB', '#0052FF', '#2563EB', '#3B82F6', '#60A5FA', '#93C5FD'],
+                            backgroundColor: ['#2B1919', '#B92622', '#B92622', '#B92622', '#D44842', '#E58A84', '#F2B8B3'],
                             borderRadius: 6,
                         }],
                     },
@@ -259,7 +262,7 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: '#0B1F3A',
+                                backgroundColor: '#221D1B',
                                 callbacks: { label: (c) => `Shortfall: ${formatVal(c.parsed.y)}` },
                             },
                         },

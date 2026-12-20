@@ -38,7 +38,7 @@ class OperationalPerformanceController extends Controller
     {
         $data = $this->opsService->getChannelUptimeData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_channel_uptime_incidents_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_channel_uptime_incidents_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -90,7 +90,7 @@ class OperationalPerformanceController extends Controller
     {
         $data = $this->opsService->getPeopleRewardData();
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_people_payroll_review_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_people_payroll_review_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -150,7 +150,7 @@ class OperationalPerformanceController extends Controller
     {
         $data = $this->opsService->getFailureRatesData($request->only(['country', 'channel', 'customer_segment', 'product']));
         $currencyMeta = $this->currency->meta();
-        $filename = 'moniepoint_channel_failure_rates_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_channel_failure_rates_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data, $currencyMeta): void {
             $handle = fopen('php://output', 'w');
@@ -204,7 +204,7 @@ class OperationalPerformanceController extends Controller
     public function exportProcessingDelays(Request $request): StreamedResponse
     {
         $data = $this->opsService->getProcessingDelaysData($request->only(['country', 'channel', 'partner', 'status']));
-        $filename = 'moniepoint_processing_delays_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_processing_delays_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data): void {
             $handle = fopen('php://output', 'w');
@@ -258,7 +258,7 @@ class OperationalPerformanceController extends Controller
     public function exportDataFreshness(Request $request): StreamedResponse
     {
         $data = $this->opsService->getDataFreshnessData($request->only(['table_type', 'freshness_status', 'search']));
-        $filename = 'moniepoint_bigquery_data_freshness_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_bigquery_data_freshness_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($data): void {
             $handle = fopen('php://output', 'w');

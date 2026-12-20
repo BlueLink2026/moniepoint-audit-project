@@ -18,7 +18,7 @@
             $isActive = $current === $tab['route'] || ($tab['route'] === 'audit.people-rewards' && $current === 'operations.people');
         @endphp
         <a href="{{ route($tab['route']) }}"
-           class="px-2.5 py-1.5 rounded-lg transition-colors {{ $isActive ? 'bg-[#0047AB] text-white' : 'text-slate-600 hover:text-[#0B1F3A]' }}">
+           class="px-2.5 py-1.5 rounded-lg transition-colors {{ $isActive ? 'bg-[#B92622] text-white' : 'text-slate-600 hover:text-[#221D1B]' }}">
             {{ $tab['label'] }}
         </a>
     @endforeach

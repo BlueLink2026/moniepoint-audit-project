@@ -16,8 +16,8 @@
          x-transition:leave="ease-in duration-150"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         @click="$store.recordInspector.close()"
-         class="fixed inset-0 bg-[#0B1F3A]/60 backdrop-blur-[2px]"></div>
+          @click="$store.recordInspector.close()"
+          class="fixed inset-0 bg-[#221D1B]/60 backdrop-blur-[2px]"></div>
 
     {{-- Modal Container --}}
     <div x-show="$store.recordInspector.isOpen"
@@ -27,20 +27,20 @@
          x-transition:leave="ease-in duration-150"
          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
          x-transition:leave-end="opacity-0 translate-y-2 scale-[0.98]"
-         class="relative z-10 w-full max-w-4xl max-h-[88vh] rounded-2xl bg-white shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+         class="relative z-10 w-full max-w-4xl max-h-[88vh] rounded-2xl bg-white shadow-2xl border border-[#E9E3DE] flex flex-col overflow-hidden">
 
-        {{-- Deep Navy Executive Header --}}
-        <div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-start justify-between gap-4 shrink-0">
+        {{-- Deep Espresso-Maroon Executive Header --}}
+        <div class="rhd-hero-surface text-white px-6 py-4 flex items-start justify-between gap-4 shrink-0">
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <template x-if="$store.recordInspector.history.length > 0">
                         <button type="button"
                                 @click="$store.recordInspector.goBack()"
-                                class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-sky-200 transition-colors cursor-pointer">
+                                class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-[#F4DFD9] transition-colors cursor-pointer">
                             &larr; Back
                         </button>
                     </template>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-200"
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#F4DFD9]"
                           x-text="$store.recordInspector.data?.category || 'Audit Record Details'"></span>
                     <template x-if="$store.recordInspector.data?.badge">
                         <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border"
@@ -48,7 +48,7 @@
                                   'bg-rose-500/20 text-rose-100 border-rose-400/35': $store.recordInspector.data.badge.tone === 'danger',
                                   'bg-amber-500/20 text-amber-100 border-amber-400/35': $store.recordInspector.data.badge.tone === 'warning',
                                   'bg-emerald-500/20 text-emerald-100 border-emerald-400/35': $store.recordInspector.data.badge.tone === 'success',
-                                  'bg-sky-500/20 text-sky-100 border-sky-400/35': $store.recordInspector.data.badge.tone === 'info'
+                                  'bg-sky-500/20 text-[#F9E8E4] border-sky-400/35': $store.recordInspector.data.badge.tone === 'info'
                               }"
                               x-text="$store.recordInspector.data.badge.label"></span>
                     </template>
@@ -72,7 +72,7 @@
         </div>
 
         {{-- Body --}}
-        <div class="flex-1 overflow-y-auto p-6 space-y-6 bg-[#F4F7FA]">
+        <div class="flex-1 overflow-y-auto p-6 space-y-6 bg-[#F7F7F7]">
             {{-- Loading Skeleton --}}
             <template x-if="$store.recordInspector.loading">
                 <div class="space-y-4">
@@ -119,11 +119,11 @@
                 <div class="space-y-5">
                     {{-- Optional Customer Pivot Action --}}
                     <template x-if="$store.recordInspector.data.pivot">
-                        <div class="flex items-center justify-between rounded-xl bg-blue-50/80 border border-blue-200/80 px-4 py-3">
-                            <span class="text-xs font-medium text-[#0B1F3A]">Linked customer profile available with full transaction history.</span>
+                        <div class="flex items-center justify-between rounded-xl bg-[#FFF2F1] border border-[#F3D5D2] px-4 py-3">
+                            <span class="text-xs font-medium text-[#221D1B]">Linked customer profile available with full transaction history.</span>
                             <button type="button"
                                     @click="$store.recordInspector.open($store.recordInspector.data.pivot.type, $store.recordInspector.data.pivot.id, {}, true)"
-                                    class="px-3 py-1.5 rounded-lg bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold transition-colors cursor-pointer"
+                                    class="px-3 py-1.5 rounded-lg bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold transition-colors cursor-pointer"
                                     x-text="$store.recordInspector.data.pivot.label"></button>
                         </div>
                     </template>
@@ -132,24 +132,24 @@
                     <template x-if="$store.recordInspector.data.kpis && $store.recordInspector.data.kpis.length > 0">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <template x-for="(kpi, idx) in $store.recordInspector.data.kpis" :key="idx">
-                                <div class="rounded-xl bg-white border border-slate-200/80 p-4 shadow-2xs">
-                                    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500" x-text="kpi.label"></div>
-                                    <div class="mt-1.5 text-lg font-bold text-[#0B1F3A] mp-tabular truncate" x-text="kpi.value"></div>
+                                <div class="rounded-xl bg-white border border-[#E9E3DE] p-4 shadow-2xs">
+                                    <div class="text-[11px] font-semibold uppercase tracking-wide text-stone-500" x-text="kpi.label"></div>
+                                    <div class="mt-1.5 text-lg font-bold text-[#221D1B] mp-tabular truncate" x-text="kpi.value"></div>
                                 </div>
                             </template>
                         </div>
                     </template>
 
                     {{-- Key-Value Audit Attributes --}}
-                    <div class="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-2xs">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-3 border-b border-slate-100">
+                    <div class="rounded-2xl bg-white border border-[#E9E3DE] p-5 shadow-2xs">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 pb-3 border-b border-[#F2ECE7]">
                             Audit Profile &amp; Attributes
                         </h4>
                         <dl class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
                             <template x-for="[label, value] in Object.entries($store.recordInspector.data.details || {})" :key="label">
-                                <div class="flex flex-col py-1.5 border-b border-slate-50">
-                                    <dt class="text-[11px] font-medium text-slate-500" x-text="label"></dt>
-                                    <dd class="mt-0.5 font-semibold text-[#0B1F3A] break-words" x-text="value || 'Not Recorded'"></dd>
+                                <div class="flex flex-col py-1.5 border-b border-[#F8F5F2]">
+                                    <dt class="text-[11px] font-medium text-stone-500" x-text="label"></dt>
+                                    <dd class="mt-0.5 font-semibold text-[#221D1B] break-words" x-text="value || 'Not Recorded'"></dd>
                                 </div>
                             </template>
                         </dl>
@@ -157,30 +157,30 @@
 
                     {{-- Related Live Transactions / Linked Evidence --}}
                     <template x-if="$store.recordInspector.data.related && $store.recordInspector.data.related.rows && $store.recordInspector.data.related.rows.length > 0">
-                        <div class="rounded-2xl bg-white border border-slate-200/80 shadow-2xs overflow-hidden">
-                            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
-                                <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A]"
+                        <div class="rounded-2xl bg-white border border-[#E9E3DE] shadow-2xs overflow-hidden">
+                            <div class="px-5 py-3.5 border-b border-[#F2ECE7] flex items-center justify-between">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-[#221D1B]"
                                     x-text="$store.recordInspector.data.related.title"></h4>
-                                <span class="text-[11px] font-medium text-slate-500 mp-tabular"
+                                <span class="text-[11px] font-medium text-stone-500 mp-tabular"
                                       x-text="`${$store.recordInspector.data.related.rows.length} records`"></span>
                             </div>
 
                             <div class="overflow-x-auto max-h-64">
-                                <table class="min-w-full divide-y divide-slate-100 text-left text-xs">
-                                    <thead class="bg-[#F4F7FA] text-[10px] font-semibold uppercase tracking-wider text-slate-500 sticky top-0">
+                                <table class="min-w-full divide-y divide-[#F2ECE7] text-left text-xs">
+                                    <thead class="bg-[#F6F1ED] text-[10px] font-semibold uppercase tracking-wider text-stone-600 sticky top-0">
                                         <tr>
                                             <template x-for="(col, cIdx) in $store.recordInspector.data.related.columns" :key="cIdx">
                                                 <th class="px-4 py-2.5 whitespace-nowrap" x-text="col"></th>
                                             </template>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-slate-100 bg-white">
+                                    <tbody class="divide-y divide-[#F2ECE7] bg-white">
                                         <template x-for="(r, rIdx) in $store.recordInspector.data.related.rows" :key="rIdx">
                                             <tr @click="if (r.inspect) { $store.recordInspector.open(r.inspect.type, r.inspect.id, r.inspect.context || {}, true); }"
-                                                :class="r.inspect ? 'cursor-pointer hover:bg-blue-50/50 transition-colors' : 'hover:bg-slate-50'">
+                                                :class="r.inspect ? 'cursor-pointer hover:bg-[#FFF2F1]/70 transition-colors' : 'hover:bg-[#F6F1ED]/50'">
                                                 <template x-for="(cell, cellIdx) in r.cells" :key="cellIdx">
                                                     <td class="px-4 py-2.5 whitespace-nowrap"
-                                                        :class="cellIdx === 1 && r.inspect ? 'font-mono font-semibold text-[#0047AB]' : 'text-slate-700 mp-tabular'"
+                                                        :class="cellIdx === 1 && r.inspect ? 'font-mono font-semibold text-[#B92622]' : 'text-stone-700 mp-tabular'"
                                                         x-text="cell"></td>
                                                 </template>
                                             </tr>
@@ -191,20 +191,20 @@
 
                             {{-- Pagination Controls when paginated --}}
                             <template x-if="$store.recordInspector.data.pagination && $store.recordInspector.data.pagination.total_pages > 1">
-                                <div class="px-5 py-3 bg-[#F4F7FA] border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
-                                    <span class="text-slate-600 mp-tabular"
+                                <div class="px-5 py-3 bg-[#F6F1ED] border-t border-[#E9E3DE] flex items-center justify-between gap-3 text-xs">
+                                    <span class="text-stone-600 mp-tabular"
                                           x-text="`Page ${$store.recordInspector.data.pagination.page} of ${$store.recordInspector.data.pagination.total_pages} (${$store.recordInspector.data.pagination.total.toLocaleString()} total)`"></span>
                                     <div class="flex items-center gap-2">
                                         <button type="button"
                                                 :disabled="$store.recordInspector.data.pagination.page <= 1 || $store.recordInspector.loading"
                                                 @click="$store.recordInspector.goToPage($store.recordInspector.data.pagination.page - 1)"
-                                                class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer">
+                                                class="px-3 py-1.5 rounded-lg border border-[#E9E3DE] bg-white hover:bg-[#FFF2F1] disabled:opacity-40 text-xs font-semibold text-[#221D1B] cursor-pointer">
                                             &larr; Previous
                                         </button>
                                         <button type="button"
                                                 :disabled="$store.recordInspector.data.pagination.page >= $store.recordInspector.data.pagination.total_pages || $store.recordInspector.loading"
                                                 @click="$store.recordInspector.goToPage($store.recordInspector.data.pagination.page + 1)"
-                                                class="px-3 py-1.5 rounded-lg bg-[#0047AB] hover:bg-[#0052FF] disabled:opacity-40 text-xs font-semibold text-white cursor-pointer">
+                                                class="px-3 py-1.5 rounded-lg bg-[#B92622] hover:bg-[#971E18] disabled:opacity-40 text-xs font-semibold text-white cursor-pointer">
                                             Next &rarr;
                                         </button>
                                     </div>
@@ -217,19 +217,19 @@
         </div>
 
         {{-- Footer Actions --}}
-        <div class="bg-white border-t border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-            <span class="text-[11px] text-slate-500">Live data verified directly from the audit warehouse</span>
+        <div class="bg-white border-t border-[#E9E3DE] px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <span class="text-[11px] text-stone-500">Live data verified directly from the audit warehouse</span>
             <div class="flex items-center gap-2">
                 <template x-if="$store.recordInspector.data?.ai_prompt">
                     <button type="button"
                             @click="const p = $store.recordInspector.data.ai_prompt; $store.recordInspector.close(); $store.auditShell.openAiDrawer(p);"
-                            class="px-3.5 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold transition-colors cursor-pointer">
+                            class="px-3.5 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold transition-colors cursor-pointer">
                         Ask Audit AI About This Record
                     </button>
                 </template>
                 <button type="button"
                         @click="$store.recordInspector.close()"
-                        class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer">
+                        class="px-3.5 py-2 rounded-xl border border-[#E9E3DE] bg-white hover:bg-[#F6F1ED] text-xs font-semibold text-[#221D1B] transition-colors cursor-pointer">
                     Close
                 </button>
             </div>

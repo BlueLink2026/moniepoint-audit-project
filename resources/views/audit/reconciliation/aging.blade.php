@@ -14,16 +14,19 @@
     <div class="space-y-6" x-data="{ search: '', bucket: @js($initialBucket), partner: 'all', status: 'all' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Reconciliation Aging (3 / 7 / 14+ Days)
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('reconciliation.aging') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Aging</a>
-                    <a href="{{ route('reconciliation.breaks') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Unmatched</a>
-                    <a href="{{ route('reconciliation.differences') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Differences</a>
-                    <a href="{{ route('reconciliation.fee-recon') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Fee Recon</a>
+                    <a href="{{ route('reconciliation.aging') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Aging</a>
+                    <a href="{{ route('reconciliation.breaks') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Unmatched</a>
+                    <a href="{{ route('reconciliation.differences') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Differences</a>
+                    <a href="{{ route('reconciliation.fee-recon') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Fee Recon</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Breaks down unreconciled payment exposure across 0 to 2, 3 to 6, 7 to 13, and 14+ day aging buckets by clearing partner to drive timely escalation.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -32,7 +35,7 @@
                     Partner Breaks &rarr;
                 </a>
                 <a href="{{ route('reconciliation.aging.export') }}"
-                   class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                   class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -40,10 +43,10 @@
 
         {{-- Hero KPI Row --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Total Unreconciled</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-sky-100 mp-tabular">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Total Unreconciled</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-[#F9E8E4] mp-tabular">
                         {{ number_format($kpis['total_items']) }} items
                     </span>
                 </div>
@@ -71,14 +74,14 @@
                         {{ number_format($kpis['aged_7_13_count']) }}
                     </span>
                 </div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ $currency->format($kpis['aged_7_13_usd'], null, true) }}
                 </div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Avg Age</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ number_format($kpis['avg_days_unmatched'], 1) }} days
                 </div>
             </div>
@@ -87,12 +90,12 @@
         {{-- Stacked Bar Chart by Settlement Partner --}}
         <section class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Aging by Settlement Partner ({{ $currencyMeta['code'] }})</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Aging by Settlement Partner ({{ $currencyMeta['code'] }})</h2>
                 <div class="flex flex-wrap items-center gap-1.5">
                     @foreach (['all' => 'All', '0-2 Days' => '0-2d', '3-6 Days' => '3-6d', '7-13 Days' => '7-13d', '14+ Days' => '14+d'] as $bVal => $bLabel)
                         <button type="button"
                                 @click="bucket = '{{ $bVal }}'"
-                                :class="bucket === '{{ $bVal }}' ? 'bg-[#0047AB] text-white' : 'bg-[#F4F7FA] text-slate-700 hover:bg-slate-200/80'"
+                                :class="bucket === '{{ $bVal }}' ? 'bg-[#B92622] text-white' : 'bg-[#F7F7F7] text-slate-700 hover:bg-slate-200/80'"
                                 class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
                             {{ $bLabel }}
                         </button>
@@ -107,22 +110,22 @@
         {{-- Escalation Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Escalation Queue</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Escalation Queue</h2>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <input type="text"
                            x-model="search"
                            placeholder="Search recon ID, customer, reason..."
-                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#0047AB] focus:outline-none">
+                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#B92622] focus:outline-none">
 
-                    <select x-model="partner" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="partner" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Partners</option>
                         @foreach ($data['filters']['partners'] as $partnerName)
                             <option value="{{ $partnerName }}">{{ $partnerName }}</option>
                         @endforeach
                     </select>
 
-                    <select x-model="status" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="status" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Statuses</option>
                         @foreach ($data['filters']['statuses'] as $st)
                             <option value="{{ $st }}">{{ $st }}</option>
@@ -160,13 +163,13 @@
                             <tr x-show="(bucket === 'all' || bucket === @js($rowBucket)) && (partner === 'all' || partner === @js($rowPartner)) && (status === 'all' || status === @js($st)) && (@js($searchKey).includes(search.toLowerCase()))"
                                 data-inspect-type="recon"
                                 data-inspect-id="{{ $reconId }}"
-                                class="cursor-pointer {{ $rowBucket === '14+ Days' ? 'bg-rose-50/40 hover:bg-rose-50/80' : 'hover:bg-blue-50/45' }} transition-colors">
+                                class="cursor-pointer {{ $rowBucket === '14+ Days' ? 'bg-rose-50/40 hover:bg-rose-50/80' : 'hover:bg-[#FFF2F1]/45' }} transition-colors">
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="font-mono text-xs font-semibold text-[#0B1F3A]">{{ $reconId }}</div>
+                                    <div class="font-mono text-xs font-semibold text-[#221D1B]">{{ $reconId }}</div>
                                     <div class="text-[11px] text-slate-400">{{ $row['value_date'] ?? '' }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="font-semibold text-[#0B1F3A]">{{ $rowPartner }}</div>
+                                    <div class="font-semibold text-[#221D1B]">{{ $rowPartner }}</div>
                                     <div class="text-[11px] text-slate-500">{{ $row['country'] ?? '' }} / {{ $row['channel'] ?? '' }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap font-mono text-xs text-slate-700">
@@ -176,11 +179,11 @@
                                     {{ $row['break_reason'] ?? '' }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap text-center">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold {{ $rowBucket === '14+ Days' ? 'bg-rose-600 text-white' : ($rowBucket === '7-13 Days' ? 'bg-amber-100 text-amber-900' : 'bg-blue-50 text-[#0047AB]') }}">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold {{ $rowBucket === '14+ Days' ? 'bg-rose-600 text-white' : ($rowBucket === '7-13 Days' ? 'bg-amber-100 text-amber-900' : 'bg-[#FFF2F1] text-[#B92622]') }}">
                                         {{ (int) ($row['days_unmatched'] ?? 0) }}d
                                     </span>
                                 </td>
-                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-[#0B1F3A]">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold text-[#221D1B]">
                                     {{ $currency->format($row['amount_usd'] ?? 0) }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
@@ -247,9 +250,9 @@
                     labels,
                     datasets: [
                         { label: '0-2 Days', data: scale(stacked['0-2 Days']), backgroundColor: '#7DD3FC', borderRadius: 3 },
-                        { label: '3-6 Days', data: scale(stacked['3-6 Days']), backgroundColor: '#0052FF', borderRadius: 3 },
-                        { label: '7-13 Days', data: scale(stacked['7-13 Days']), backgroundColor: '#0047AB', borderRadius: 3 },
-                        { label: '14+ Days', data: scale(stacked['14+ Days']), backgroundColor: '#0B2545', borderRadius: 4 },
+                        { label: '3-6 Days', data: scale(stacked['3-6 Days']), backgroundColor: '#B92622', borderRadius: 3 },
+                        { label: '7-13 Days', data: scale(stacked['7-13 Days']), backgroundColor: '#B92622', borderRadius: 3 },
+                        { label: '14+ Days', data: scale(stacked['14+ Days']), backgroundColor: '#2B1919', borderRadius: 4 },
                     ],
                 },
                 options: {
@@ -259,7 +262,7 @@
                     plugins: {
                         legend: { position: 'bottom', labels: { font: { size: 11, weight: '600' }, color: '#334155' } },
                         tooltip: {
-                            backgroundColor: '#0B1F3A',
+                            backgroundColor: '#221D1B',
                             callbacks: { label: (c) => `${c.dataset.label}: ${formatVal(c.parsed.y)}` },
                         },
                     },

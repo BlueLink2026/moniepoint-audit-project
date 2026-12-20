@@ -14,15 +14,18 @@
     <div class="space-y-6" x-data="{ search: '', docStatus: 'all', country: 'all', tier: 'all' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                 KYC &amp; AML Exceptions
             </h1>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Consolidates customer due diligence breaches across Tier 1 limit overruns, expired IDs, and missing verification files for regulatory compliance oversight.</p>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('compliance.gl-doa') }}" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">
                     GL &amp; DOA &rarr;
                 </a>
-                <a href="{{ route('compliance.kyc.export') }}" class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                <a href="{{ route('compliance.kyc.export') }}" class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -30,10 +33,10 @@
 
         {{-- Hero KPI Row --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Tier 1 &gt; $1,000</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-sky-100 mp-tabular">{{ $kpis['open_breaches'] }} open</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Tier 1 &gt; $1,000</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-[#F9E8E4] mp-tabular">{{ $kpis['open_breaches'] }} open</span>
                 </div>
                 <div class="mt-3 text-3xl font-bold mp-tabular">{{ number_format($kpis['tier1_over_1000']) }}</div>
                 <div class="mt-1 text-xs text-slate-300 mp-tabular">{{ $currency->format($kpis['total_exposure_usd'], null, true) }} total flow</div>
@@ -46,26 +49,26 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Expired_Doc</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($kpis['expired_doc_count']) }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($kpis['expired_doc_count']) }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Breaches</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($kpis['total_breaches']) }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($kpis['total_breaches']) }}</div>
             </div>
         </section>
 
         {{-- Charts --}}
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Exceptions by Document Status</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Exceptions by Document Status</h2>
                 <div class="relative h-64">
                     <canvas id="chart-kyc-doc"></canvas>
                 </div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Breach Exposure by Country ({{ $currencyMeta['code'] }})</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Breach Exposure by Country ({{ $currencyMeta['code'] }})</h2>
                 <div class="relative h-64">
                     <canvas id="chart-kyc-country"></canvas>
                 </div>
@@ -75,22 +78,22 @@
         {{-- Evidence Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">KYC Breach Register</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">KYC Breach Register</h2>
 
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <input type="text" x-model="search" placeholder="Search breach ID, customer, country..." class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs focus:border-[#0047AB] focus:outline-none">
-                    <select x-model="docStatus" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <input type="text" x-model="search" placeholder="Search breach ID, customer, country..." class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs focus:border-[#B92622] focus:outline-none">
+                    <select x-model="docStatus" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Doc Statuses</option>
                         @foreach ($data['filters']['doc_statuses'] as $doc)
                             <option value="{{ $doc }}">{{ $doc }}</option>
                         @endforeach
                     </select>
-                    <select x-model="tier" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="tier" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Tiers</option>
                         <option value="Tier 1">Tier 1</option>
                         <option value="Tier 2">Tier 2</option>
                     </select>
-                    <select x-model="country" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="country" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Countries</option>
                         @foreach ($data['filters']['countries'] as $ctry)
                             <option value="{{ $ctry }}">{{ $ctry }}</option>
@@ -127,9 +130,9 @@
                             <tr x-show="(docStatus === 'all' || docStatus === @js($doc)) && (tier === 'all' || tier === @js($row['kyc_tier'] ?? '')) && (country === 'all' || country === @js($row['country'] ?? '')) && (@js($searchKey).includes(search.toLowerCase()))"
                                 data-inspect-type="kyc"
                                 data-inspect-id="{{ $id }}"
-                                class="cursor-pointer hover:bg-blue-50/45 transition-colors">
+                                class="cursor-pointer hover:bg-[#FFF2F1]/45 transition-colors">
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="font-mono text-xs font-semibold text-[#0B1F3A]">{{ $id }}</div>
+                                    <div class="font-mono text-xs font-semibold text-[#221D1B]">{{ $id }}</div>
                                     <div class="text-[11px] text-slate-400">{{ $row['breach_date'] ?? '' }} / {{ $row['country'] ?? '' }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
@@ -137,7 +140,7 @@
                                     <div class="text-[11px] text-slate-500">{{ $maskedEmail }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="text-xs font-semibold text-[#0B1F3A]">{{ $row['kyc_tier'] ?? '' }}</div>
+                                    <div class="text-xs font-semibold text-[#221D1B]">{{ $row['kyc_tier'] ?? '' }}</div>
                                     <span class="inline-flex mt-0.5 px-2 py-0.5 rounded text-[11px] font-semibold {{ in_array($doc, ['Missing_ID', 'Sanctions_Review'], true) ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-amber-50 text-amber-800 border border-amber-200' }}">
                                         {{ str_replace('_', ' ', $doc) }}
                                     </span>
@@ -199,7 +202,7 @@
                         labels: @json($data['charts']['doc_labels']),
                         datasets: [{
                             data: @json($data['charts']['doc_counts']),
-                            backgroundColor: ['#DC2626', '#F59E0B', '#0047AB', '#0B2545'],
+                            backgroundColor: ['#DC2626', '#F59E0B', '#B92622', '#2B1919'],
                             borderWidth: 2,
                             borderColor: '#FFFFFF',
                         }],
@@ -223,7 +226,7 @@
                         datasets: [{
                             label: 'Breached Flow',
                             data: @json($data['charts']['country_usd']).map((v) => Number((v * fxRate).toFixed(2))),
-                            backgroundColor: '#0047AB',
+                            backgroundColor: '#B92622',
                             borderRadius: 6,
                         }],
                     },

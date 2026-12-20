@@ -20,18 +20,21 @@
     <div class="space-y-6" x-data="{ breachesOnly: false, searchMonth: '' }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Financial &amp; Regulatory Ratios
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('operations.uptime') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Uptime</a>
-                    <a href="{{ route('operations.failure-rates') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Failure Rates</a>
-                    <a href="{{ route('operations.processing-delays') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Delays</a>
-                    <a href="{{ route('operations.cost-to-serve') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Cost to Serve</a>
-                    <a href="{{ route('operations.ratios') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Ratios</a>
-                    <a href="{{ route('operations.data-freshness') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Data Freshness</a>
+                    <a href="{{ route('operations.uptime') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Uptime</a>
+                    <a href="{{ route('operations.failure-rates') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Failure Rates</a>
+                    <a href="{{ route('operations.processing-delays') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Delays</a>
+                    <a href="{{ route('operations.cost-to-serve') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Cost to Serve</a>
+                    <a href="{{ route('operations.ratios') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Ratios</a>
+                    <a href="{{ route('operations.data-freshness') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Data Freshness</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Tracks 24-month Capital Adequacy (CAR), Liquidity, Non-Performing Loan (NPL), and Cost-to-Income ratios against regulatory thresholds to flag early compliance breaches.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -39,7 +42,7 @@
                     {{ $ratios['breach_months_count'] }} Breach Months (24M)
                 </span>
                 <a href="{{ route('overview.ratios.export', ['entity' => $selectedEntity]) }}"
-                   class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                   class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -50,7 +53,7 @@
             <span class="px-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Entity</span>
             @foreach ($ratios['entities'] as $entityName)
                 <a href="{{ route('overview.ratios', ['entity' => $entityName]) }}"
-                   class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors {{ $selectedEntity === $entityName ? 'bg-[#0B2545] text-white shadow-xs' : 'bg-[#F4F7FA] text-slate-700 hover:bg-slate-200/70' }}">
+                   class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors {{ $selectedEntity === $entityName ? 'bg-[#2B1919] text-white shadow-xs' : 'bg-[#F7F7F7] text-slate-700 hover:bg-slate-200/70' }}">
                     {{ $entityName }}
                 </a>
             @endforeach
@@ -105,9 +108,9 @@
 
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 @foreach ($kpiCards as $card)
-                    <div class="rounded-2xl p-5 shadow-sm border {{ $card['navy'] ? 'bg-[#0B2545] text-white border-[#143763]' : ($card['breach'] ? 'bg-white border-rose-200 ring-1 ring-rose-100' : 'bg-white border-slate-100') }}">
+                    <div class="rounded-2xl p-5 shadow-sm border {{ $card['navy'] ? 'bg-[#2B1919] text-white border-[#492322]' : ($card['breach'] ? 'bg-white border-rose-200 ring-1 ring-rose-100' : 'bg-white border-slate-100') }}">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-semibold {{ $card['navy'] ? 'text-sky-200' : 'text-slate-500' }}">
+                            <span class="text-xs font-semibold {{ $card['navy'] ? 'text-[#F4DFD9]' : 'text-slate-500' }}">
                                 {{ $card['title'] }}
                             </span>
                             <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide {{ $card['breach'] ? 'bg-rose-600 text-white' : ($card['navy'] ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200') }}">
@@ -116,7 +119,7 @@
                         </div>
 
                         <div class="mt-3 flex items-baseline gap-2.5">
-                            <span class="text-3xl font-bold tracking-tight mp-tabular {{ $card['navy'] ? 'text-white' : 'text-[#0B1F3A]' }}">
+                            <span class="text-3xl font-bold tracking-tight mp-tabular {{ $card['navy'] ? 'text-white' : 'text-[#221D1B]' }}">
                                 {{ number_format($card['value'], 2) }}%
                             </span>
                             @if ($card['delta'] !== null)
@@ -150,7 +153,7 @@
             ] as $chartSpec)
                 <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                     <div class="flex items-center justify-between gap-2 mb-3">
-                        <h2 class="text-sm font-bold text-[#0B1F3A]">{{ $chartSpec['title'] }}</h2>
+                        <h2 class="text-sm font-bold text-[#221D1B]">{{ $chartSpec['title'] }}</h2>
                         <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 mp-tabular">
                             {{ $chartSpec['badge'] }}
                         </span>
@@ -165,13 +168,13 @@
         {{-- 24-Month Regulatory Ratio Ledger Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">24-Month Ledger ({{ $selectedEntity }})</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">24-Month Ledger ({{ $selectedEntity }})</h2>
 
                 <div class="flex flex-wrap items-center gap-3">
                     <input type="text"
                            x-model="searchMonth"
                            placeholder="Search month (e.g. 2026-08)..."
-                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0047AB] focus:outline-none">
+                           class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#B92622] focus:outline-none">
 
                     <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
                         <input type="checkbox" x-model="breachesOnly" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
@@ -203,8 +206,8 @@
                                 data-inspect-type="ratio_period"
                                 data-inspect-id="{{ $row['period_month'] }}"
                                 data-inspect-context="{{ json_encode(['period_month' => $row['period_month'], 'entity_region' => $selectedEntity]) }}"
-                                class="cursor-pointer {{ $anyBreach ? 'bg-rose-50/40 hover:bg-rose-50/80' : 'hover:bg-blue-50/45' }} transition-colors">
-                                <td class="px-5 py-3.5 whitespace-nowrap font-mono font-semibold text-[#0B1F3A]">
+                                class="cursor-pointer {{ $anyBreach ? 'bg-rose-50/40 hover:bg-rose-50/80' : 'hover:bg-[#FFF2F1]/45' }} transition-colors">
+                                <td class="px-5 py-3.5 whitespace-nowrap font-mono font-semibold text-[#221D1B]">
                                     {{ $row['period_month'] }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold {{ $row['car_breach'] ? 'text-rose-700' : 'text-slate-800' }}">
@@ -269,14 +272,14 @@
                             {
                                 label: label,
                                 data: values,
-                                borderColor: '#0047AB',
+                                borderColor: '#B92622',
                                 backgroundColor: gradient,
                                 borderWidth: 2.5,
                                 fill: true,
                                 tension: 0.28,
                                 pointRadius: breaches.map((isBreach) => (isBreach ? 5 : 2.5)),
                                 pointHoverRadius: 6,
-                                pointBackgroundColor: breaches.map((isBreach) => (isBreach ? '#DC2626' : '#0047AB')),
+                                pointBackgroundColor: breaches.map((isBreach) => (isBreach ? '#DC2626' : '#B92622')),
                                 pointBorderColor: '#FFFFFF',
                                 pointBorderWidth: 1.5,
                             },
@@ -311,7 +314,7 @@
                                 },
                             },
                             tooltip: {
-                                backgroundColor: '#0B1F3A',
+                                backgroundColor: '#221D1B',
                                 titleColor: '#F8FAFC',
                                 bodyColor: '#E2E8F0',
                                 padding: 10,

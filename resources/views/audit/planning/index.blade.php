@@ -18,9 +18,12 @@
 
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                 Risk-Based Audit Planning Matrix
             </h1>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Scores business units by inherent risk and control effectiveness to prioritize annual audit cycles, assign lead auditors, and track remediation deadlines.</p>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('audit.planning.export') }}" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">
@@ -29,7 +32,7 @@
                 @if ($canEdit)
                     <button type="button"
                             @click="showCreateModal = true"
-                            class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                            class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
                         + Add Unit
                     </button>
                 @endif
@@ -38,9 +41,9 @@
 
         {{-- KPI Cards --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Business Units</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Business Units</span>
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-500/25 text-rose-100 border border-rose-400/30 mp-tabular">{{ $kpis['high_risk'] }} High</span>
                 </div>
                 <div class="mt-3 text-3xl font-bold mp-tabular">{{ $kpis['total_units'] }}</div>
@@ -53,18 +56,18 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Open Findings</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($kpis['open_findings']) }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($kpis['open_findings']) }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Medium / Low Risk</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ $kpis['medium_risk'] }} / {{ $kpis['low_risk'] }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ $kpis['medium_risk'] }} / {{ $kpis['low_risk'] }}</div>
             </div>
         </section>
 
         {{-- Risk Matrix Scatter Visualization --}}
         <section class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-            <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Inherent Risk vs. Control Effectiveness</h2>
+            <h2 class="text-sm font-bold text-[#221D1B] mb-3">Inherent Risk vs. Control Effectiveness</h2>
             <div class="relative h-72">
                 <canvas id="chart-audit-risk-matrix"></canvas>
             </div>
@@ -73,17 +76,17 @@
         {{-- Interactive CRUD Matrix Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Audit Universe</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Audit Universe</h2>
 
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <input type="text" x-model="search" placeholder="Search unit, auditor, region..." class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs focus:border-[#0047AB] focus:outline-none">
-                    <select x-model="ratingFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <input type="text" x-model="search" placeholder="Search unit, auditor, region..." class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs focus:border-[#B92622] focus:outline-none">
+                    <select x-model="ratingFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Risk Ratings</option>
                         <option value="High">High Risk</option>
                         <option value="Medium">Medium Risk</option>
                         <option value="Low">Low Risk</option>
                     </select>
-                    <select x-model="statusFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="statusFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Statuses</option>
                         @foreach ($statuses as $st)
                             <option value="{{ $st }}">{{ $st }}</option>
@@ -133,9 +136,9 @@
                             <tr x-show="(ratingFilter === 'all' || ratingFilter === @js($plan->risk_rating)) && (statusFilter === 'all' || statusFilter === @js($plan->cycle_status)) && (@js($searchKey).includes(search.toLowerCase()))"
                                 data-inspect-type="audit_plan"
                                 data-inspect-id="{{ $plan->id }}"
-                                class="cursor-pointer {{ $isOverdue ? 'bg-rose-50/35 hover:bg-rose-50/75' : 'hover:bg-blue-50/45' }} transition-colors">
+                                class="cursor-pointer {{ $isOverdue ? 'bg-rose-50/35 hover:bg-rose-50/75' : 'hover:bg-[#FFF2F1]/45' }} transition-colors">
                                 <td class="px-5 py-3.5">
-                                    <div class="font-semibold text-[#0B1F3A]">{{ $plan->business_unit }}</div>
+                                    <div class="font-semibold text-[#221D1B]">{{ $plan->business_unit }}</div>
                                     <div class="font-mono text-[11px] text-slate-400">{{ $plan->plan_id }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
@@ -152,11 +155,11 @@
                                     {{ $plan->assigned_auditor }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold {{ $plan->cycle_status === 'Completed' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : ($plan->cycle_status === 'Remediation' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-[#0047AB] border border-blue-200') }}">
+                                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold {{ $plan->cycle_status === 'Completed' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : ($plan->cycle_status === 'Remediation' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#FFF2F1] text-[#B92622] border border-[#F3D5D2]') }}">
                                         {{ $plan->cycle_status }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-3.5 whitespace-nowrap text-center font-bold text-[#0B1F3A]">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-center font-bold text-[#221D1B]">
                                     {{ $plan->open_findings }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap text-xs {{ $isOverdue ? 'font-bold text-rose-700' : 'text-slate-600' }}">
@@ -170,7 +173,7 @@
                                         <div class="inline-flex items-center gap-1.5">
                                             <button type="button"
                                                     @click="editingPlan = @js($planPayload)"
-                                                    class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-[#0047AB] text-slate-700 hover:text-white transition-colors cursor-pointer">
+                                                    class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-[#B92622] text-slate-700 hover:text-white transition-colors cursor-pointer">
                                                 Edit
                                             </button>
                                             <form method="POST" action="{{ route('audit.planning.destroy', $plan) }}" onsubmit="return confirm('Delete this audit plan?')">
@@ -192,9 +195,9 @@
 
         {{-- Create Modal --}}
         @if ($canEdit)
-            <div x-show="showCreateModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F3A]/45 backdrop-blur-[1px]">
+            <div x-show="showCreateModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221D1B]/45 backdrop-blur-[1px]">
                 <div @click.outside="showCreateModal = false" class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-                    <div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between">
+                    <div class="bg-[#221D1B] text-white px-6 py-4 flex items-center justify-between">
                         <h2 class="text-base font-bold">Add Business Unit Audit Plan</h2>
                         <button type="button" @click="showCreateModal = false" class="text-slate-300 hover:text-white cursor-pointer">&times;</button>
                     </div>
@@ -202,7 +205,7 @@
                         @csrf
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Business Unit</label>
-                            <input type="text" name="business_unit" required placeholder="e.g. Stablecoin Treasury Settlement" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#0047AB] focus:outline-none">
+                            <input type="text" name="business_unit" required placeholder="e.g. Stablecoin Treasury Settlement" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#B92622] focus:outline-none">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
@@ -256,17 +259,17 @@
                         </div>
                         <div class="flex justify-end gap-2 pt-2">
                             <button type="button" @click="showCreateModal = false" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
-                            <button type="submit" class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold cursor-pointer">Save Audit Plan</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold cursor-pointer">Save Audit Plan</button>
                         </div>
                     </form>
                 </div>
             </div>
 
             {{-- Edit Modal --}}
-            <div x-show="editingPlan !== null" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F3A]/45 backdrop-blur-[1px]">
+            <div x-show="editingPlan !== null" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221D1B]/45 backdrop-blur-[1px]">
                 <template x-if="editingPlan">
                     <div @click.outside="editingPlan = null" class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-                        <div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between">
+                        <div class="bg-[#221D1B] text-white px-6 py-4 flex items-center justify-between">
                             <h2 class="text-base font-bold" x-text="`Edit ${editingPlan.plan_id}`"></h2>
                             <button type="button" @click="editingPlan = null" class="text-slate-300 hover:text-white cursor-pointer">&times;</button>
                         </div>
@@ -329,7 +332,7 @@
                             </div>
                             <div class="flex justify-end gap-2 pt-2">
                                 <button type="button" @click="editingPlan = null" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
-                                <button type="submit" class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold cursor-pointer">Update Plan</button>
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold cursor-pointer">Update Plan</button>
                             </div>
                         </form>
                     </div>
@@ -364,7 +367,7 @@
                     plugins: {
                         legend: { position: 'bottom', labels: { font: { size: 11, weight: '600' } } },
                         tooltip: {
-                            backgroundColor: '#0B1F3A',
+                            backgroundColor: '#221D1B',
                             callbacks: {
                                 label: (c) => `${c.raw.unit} (Inherent: ${c.raw.x}, Controls: ${c.raw.y}, Residual: ${c.raw.residual})`,
                             },

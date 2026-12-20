@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\RiskAuditPlan;
 use App\Services\AuditTrailService;
 use App\Services\BigQueryService;
+use App\Support\EcommerceChannelMapper;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,7 +34,11 @@ class AuditPlanningController extends Controller
         $plans = RiskAuditPlan::query()
             ->orderByDesc('residual_risk_score')
             ->orderBy('remediation_deadline')
-            ->get();
+            ->get()
+            ->each(function (RiskAuditPlan $plan): void {
+                $plan->business_unit = EcommerceChannelMapper::normalizeText($plan->business_unit);
+                $plan->scope_notes = EcommerceChannelMapper::normalizeText($plan->scope_notes);
+            });
 
         $today = CarbonImmutable::now()->format('Y-m-d');
         $highRiskCount = $plans->where('risk_rating', 'High')->count();
@@ -182,7 +187,7 @@ class AuditPlanningController extends Controller
     public function export(): StreamedResponse
     {
         $plans = RiskAuditPlan::query()->orderByDesc('residual_risk_score')->get();
-        $filename = 'moniepoint_risk_audit_plans_'.now()->format('Y-m-d').'.csv';
+        $filename = 'redhotdealz_risk_audit_plans_'.now()->format('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($plans): void {
             $handle = fopen('php://output', 'w');
@@ -209,7 +214,7 @@ class AuditPlanningController extends Controller
             foreach ($plans as $plan) {
                 fputcsv($handle, [
                     $plan->plan_id,
-                    $plan->business_unit,
+                    EcommerceChannelMapper::normalizeText($plan->business_unit),
                     $plan->region,
                     $plan->audit_cycle,
                     $plan->inherent_risk_score,
@@ -220,7 +225,7 @@ class AuditPlanningController extends Controller
                     $plan->cycle_status,
                     $plan->open_findings,
                     $plan->remediation_deadline,
-                    $plan->scope_notes,
+                    EcommerceChannelMapper::normalizeText($plan->scope_notes),
                 ]);
             }
 

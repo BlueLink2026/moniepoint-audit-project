@@ -11,15 +11,18 @@
     <div class="space-y-6" x-data="{ search: '', category: 'all', department: 'all', anomaliesOnly: true }">
         {{-- Header --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                 People &amp; Reward Review
             </h1>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Audits payroll records and staff governance controls to flag ghost worker indicators, unauthorized salary spikes, and overdue mandatory compliance training.</p>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('operations.uptime') }}" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">
                     &larr; Channel Uptime
                 </a>
-                <a href="{{ route('operations.people.export') }}" class="px-4 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors">
+                <a href="{{ route('operations.people.export') }}" class="px-4 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors">
                     Export CSV
                 </a>
             </div>
@@ -29,10 +32,10 @@
 
         {{-- Hero KPI Row --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Flagged Payroll</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-sky-100 mp-tabular">{{ $kpis['total_reviewed'] }} staff</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Flagged Payroll</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white/10 text-[#F9E8E4] mp-tabular">{{ $kpis['total_reviewed'] }} staff</span>
                 </div>
                 <div class="mt-3 text-3xl font-bold mp-tabular">{{ $currency->format($kpis['flagged_payroll_usd'], null, true) }}</div>
             </div>
@@ -44,7 +47,7 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">Unauthorized Salary Spikes</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($kpis['salary_spikes']) }}</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($kpis['salary_spikes']) }}</div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
@@ -52,21 +55,21 @@
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Training Completion</span>
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 mp-tabular">{{ $kpis['overdue_training'] }} overdue</span>
                 </div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">{{ number_format($kpis['avg_training_pct'], 1) }}%</div>
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">{{ number_format($kpis['avg_training_pct'], 1) }}%</div>
             </div>
         </section>
 
         {{-- Charts --}}
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Training Completion by Department (%)</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Training Completion by Department (%)</h2>
                 <div class="relative h-64">
                     <canvas id="chart-hr-training"></canvas>
                 </div>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
-                <h2 class="text-sm font-bold text-[#0B1F3A] mb-3">Findings Breakdown</h2>
+                <h2 class="text-sm font-bold text-[#221D1B] mb-3">Findings Breakdown</h2>
                 <div class="relative h-64">
                     <canvas id="chart-hr-categories"></canvas>
                 </div>
@@ -76,17 +79,17 @@
         {{-- Payroll Audit Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Payroll Audit Ledger</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Payroll Audit Ledger</h2>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <input type="text" x-model="search" placeholder="Search employee, dept, country..." class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs focus:border-[#0047AB] focus:outline-none">
-                    <select x-model="category" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <input type="text" x-model="search" placeholder="Search employee, dept, country..." class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3 py-1.5 text-xs focus:border-[#B92622] focus:outline-none">
+                    <select x-model="category" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Categories</option>
                         @foreach ($data['filters']['categories'] as $cat)
                             <option value="{{ $cat }}">{{ $cat }}</option>
                         @endforeach
                     </select>
-                    <select x-model="department" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#0047AB] focus:outline-none">
+                    <select x-model="department" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-[#B92622] focus:outline-none">
                         <option value="all">All Departments</option>
                         @foreach ($data['filters']['departments'] as $dept)
                             <option value="{{ $dept }}">{{ $dept }}</option>
@@ -125,9 +128,9 @@
                             <tr x-show="(!anomaliesOnly || {{ $isAnomaly ? 'true' : 'false' }}) && (category === 'all' || category === @js($cat)) && (department === 'all' || department === @js($row['department'] ?? '')) && (@js($searchKey).includes(search.toLowerCase()))"
                                 data-inspect-type="payroll"
                                 data-inspect-id="{{ $row['review_id'] ?? '' }}"
-                                class="cursor-pointer {{ $sev === 'Critical' ? 'bg-rose-50/45 hover:bg-rose-50/80' : 'hover:bg-blue-50/45' }} transition-colors">
+                                class="cursor-pointer {{ $sev === 'Critical' ? 'bg-rose-50/45 hover:bg-rose-50/80' : 'hover:bg-[#FFF2F1]/45' }} transition-colors">
                                 <td class="px-5 py-3.5 whitespace-nowrap">
-                                    <div class="font-semibold text-[#0B1F3A]">{{ $maskedName }}</div>
+                                    <div class="font-semibold text-[#221D1B]">{{ $maskedName }}</div>
                                     <div class="font-mono text-[11px] text-slate-400">{{ $maskedEmpId }} / {{ $row['review_month'] ?? '' }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
@@ -139,7 +142,7 @@
                                         {{ $cat }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-[#0B1F3A]">
+                                <td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-[#221D1B]">
                                     {{ $currency->format($row['base_salary_usd'] ?? 0) }}
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap text-right font-bold {{ ((float) ($row['salary_variance_pct'] ?? 0)) >= 20 ? 'text-rose-700' : 'text-slate-600' }}">
@@ -177,7 +180,7 @@
                         datasets: [{
                             label: 'Completion %',
                             data: values,
-                            backgroundColor: values.map((v) => (v < 80 ? '#DC2626' : '#0047AB')),
+                            backgroundColor: values.map((v) => (v < 80 ? '#DC2626' : '#B92622')),
                             borderRadius: 6,
                         }],
                     },
@@ -202,7 +205,7 @@
                         labels: @json($data['charts']['category_labels']),
                         datasets: [{
                             data: @json($data['charts']['category_counts']),
-                            backgroundColor: ['#0047AB', '#F59E0B', '#DC2626', '#0B2545', '#EF4444', '#10B981'],
+                            backgroundColor: ['#B92622', '#F59E0B', '#DC2626', '#2B1919', '#EF4444', '#10B981'],
                             borderWidth: 2,
                             borderColor: '#FFFFFF',
                         }],

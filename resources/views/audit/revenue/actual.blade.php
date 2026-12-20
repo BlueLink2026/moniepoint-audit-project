@@ -14,17 +14,20 @@
     <div class="space-y-6">
         {{-- Header & Sub-Navigation --}}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0B1F3A]">
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-tight text-[#221D1B]">
                     Actual Revenue
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('revenue.expected') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Expected</a>
-                    <a href="{{ route('revenue.actual') }}" class="px-3 py-1.5 rounded-lg bg-[#0047AB] text-white">Actual</a>
-                    <a href="{{ route('revenue.fee-leakage') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Undercharging</a>
-                    <a href="{{ route('revenue.overcharging') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Overcharging</a>
-                    <a href="{{ route('revenue.recovery') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#0B1F3A]">Recovery</a>
+                    <a href="{{ route('revenue.expected') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Expected</a>
+                    <a href="{{ route('revenue.actual') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Actual</a>
+                    <a href="{{ route('revenue.fee-leakage') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Undercharging</a>
+                    <a href="{{ route('revenue.overcharging') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Overcharging</a>
+                    <a href="{{ route('revenue.recovery') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Recovery</a>
                 </div>
+            </div>
+                <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Displays realized fee income collected across channels, products, and currencies, comparing billed revenue against expected performance and concession waivers.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -34,7 +37,7 @@
                 </a>
                 <button type="button"
                         @click="$store.auditShell.openAiDrawer('Compare actual collected fees against expected fees in revenue_summary_monthly and separate valid concessions from unauthorized leakage.')"
-                        class="inline-flex items-center px-3.5 py-2 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                        class="inline-flex items-center px-3.5 py-2 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
                     AI Brief
                 </button>
             </div>
@@ -42,8 +45,8 @@
 
         {{-- KPI Cards --}}
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="rounded-2xl bg-[#0B2545] text-white p-5 shadow-sm border border-[#143763]">
-                <div class="text-xs font-semibold uppercase tracking-wider text-sky-200">Actual Collected Fees</div>
+            <div class="rounded-2xl bg-[#2B1919] text-white p-5 shadow-sm border border-[#492322]">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#F4DFD9]">Actual Collected Fees</div>
                 <div class="mt-3 text-3xl font-bold tracking-tight mp-tabular">
                     {{ $currency->format($kpis['total_actual_usd'], null, true) }}
                 </div>
@@ -54,7 +57,7 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Approved Concessions</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ $currency->format($kpis['total_concessions_usd'], null, true) }}
                 </div>
                 <div class="mt-2 text-xs text-slate-500">Authorized fee waivers</div>
@@ -63,7 +66,7 @@
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Unauthorized Leakage</span>
-                    <a href="{{ route('revenue.fee-leakage') }}" class="text-[11px] font-semibold text-[#0047AB] hover:underline">Inspect &rarr;</a>
+                    <a href="{{ route('revenue.fee-leakage') }}" class="text-[11px] font-semibold text-[#B92622] hover:underline">Inspect &rarr;</a>
                 </div>
                 <div class="mt-3 text-3xl font-bold text-rose-700 mp-tabular">
                     {{ $currency->format($kpis['total_leakage_usd'], null, true) }}
@@ -73,7 +76,7 @@
 
             <div class="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Net Fee Variance</div>
-                <div class="mt-3 text-3xl font-bold text-[#0B1F3A] mp-tabular">
+                <div class="mt-3 text-3xl font-bold text-[#221D1B] mp-tabular">
                     {{ $currency->format($kpis['total_variance_usd'], null, true) }}
                 </div>
                 <div class="mt-2 text-xs text-slate-500">Actual minus contracted expected</div>
@@ -82,21 +85,21 @@
 
         {{-- Filters --}}
         <form method="GET" action="{{ route('revenue.actual') }}" class="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <select name="country" class="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs text-slate-700 focus:border-[#0052FF] focus:bg-white focus:outline-none">
+            <select name="country" class="rounded-xl border border-slate-200 bg-[#F7F7F7] px-3 py-2 text-xs text-slate-700 focus:border-[#B92622] focus:bg-white focus:outline-none">
                 <option value="all">All Countries</option>
                 @foreach ($options['countries'] as $c)
                     <option value="{{ $c }}" @selected($filters['country'] === $c)>{{ $c }}</option>
                 @endforeach
             </select>
 
-            <select name="channel" class="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs text-slate-700 focus:border-[#0052FF] focus:bg-white focus:outline-none">
+            <select name="channel" class="rounded-xl border border-slate-200 bg-[#F7F7F7] px-3 py-2 text-xs text-slate-700 focus:border-[#B92622] focus:bg-white focus:outline-none">
                 <option value="all">All Channels</option>
                 @foreach ($options['channels'] as $ch)
                     <option value="{{ $ch }}" @selected($filters['channel'] === $ch)>{{ $ch }}</option>
                 @endforeach
             </select>
 
-            <select name="currency" class="rounded-xl border border-slate-200 bg-[#F4F7FA] px-3 py-2 text-xs text-slate-700 focus:border-[#0052FF] focus:bg-white focus:outline-none">
+            <select name="currency" class="rounded-xl border border-slate-200 bg-[#F7F7F7] px-3 py-2 text-xs text-slate-700 focus:border-[#B92622] focus:bg-white focus:outline-none">
                 <option value="all">All Source Currencies</option>
                 @foreach ($options['currencies'] as $cur)
                     <option value="{{ $cur }}" @selected($filters['currency'] === $cur)>{{ $cur }}</option>
@@ -104,7 +107,7 @@
             </select>
 
             <div class="flex items-center gap-2">
-                <button type="submit" class="flex-1 rounded-xl bg-[#0047AB] hover:bg-[#0052FF] text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer">
+                <button type="submit" class="flex-1 rounded-xl bg-[#B92622] hover:bg-[#971E18] text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer">
                     Apply
                 </button>
                 <a href="{{ route('revenue.actual') }}" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
@@ -117,7 +120,7 @@
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-7 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                    <h2 class="text-sm font-bold text-[#0B1F3A]">Actual vs. Expected Revenue &amp; Concessions ({{ $currencyMeta['code'] }})</h2>
+                    <h2 class="text-sm font-bold text-[#221D1B]">Actual vs. Expected Revenue &amp; Concessions ({{ $currencyMeta['code'] }})</h2>
                     <span class="text-xs text-slate-400">Fee Collection Schedule</span>
                 </div>
                 <div class="mt-4 h-64">
@@ -127,7 +130,7 @@
 
             <div class="lg:col-span-5 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
                 <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                    <h2 class="text-sm font-bold text-[#0B1F3A]">Fee Capture Rate by Channel (%)</h2>
+                    <h2 class="text-sm font-bold text-[#221D1B]">Fee Capture Rate by Channel (%)</h2>
                     <span class="text-xs text-slate-500">Target 100%</span>
                 </div>
                 <div class="mt-4 h-64">
@@ -139,13 +142,13 @@
         {{-- Table --}}
         <section class="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Actual Revenue Collection Ledger</h2>
+                <h2 class="text-sm font-bold text-[#221D1B]">Actual Revenue Collection Ledger</h2>
                 <span class="text-xs text-slate-500 mp-tabular">Showing {{ count($rows) }} rows</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-100 text-left text-xs">
-                    <thead class="bg-[#F4F7FA] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <thead class="bg-[#F7F7F7] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
                             <th class="px-5 py-3.5">Period</th>
                             <th class="px-5 py-3.5">Country</th>
@@ -162,12 +165,12 @@
                             <tr data-inspect-type="revenue_period"
                                 data-inspect-id="{{ $row['period_month'] ?? '' }}"
                                 data-inspect-context="{{ json_encode(['period_month' => $row['period_month'] ?? '', 'country' => $row['country'] ?? '', 'channel' => $row['channel'] ?? '']) }}"
-                                class="cursor-pointer hover:bg-blue-50/45 transition-colors">
-                                <td class="px-5 py-3 font-mono font-semibold text-[#0B1F3A]">{{ $row['period_month'] ?? '' }}</td>
+                                class="cursor-pointer hover:bg-[#FFF2F1]/45 transition-colors">
+                                <td class="px-5 py-3 font-mono font-semibold text-[#221D1B]">{{ $row['period_month'] ?? '' }}</td>
                                 <td class="px-5 py-3 text-slate-700">{{ $row['country'] ?? '' }}</td>
-                                <td class="px-5 py-3 font-medium text-[#0047AB]">{{ $row['channel'] ?? '' }}</td>
+                                <td class="px-5 py-3 font-medium text-[#B92622]">{{ $row['channel'] ?? '' }}</td>
                                 <td class="px-5 py-3 text-right text-slate-600 mp-tabular">{{ $currency->format((float) ($row['expected_revenue_usd'] ?? 0)) }}</td>
-                                <td class="px-5 py-3 text-right font-semibold text-[#0B1F3A] mp-tabular">{{ $currency->format((float) ($row['actual_revenue_usd'] ?? 0)) }}</td>
+                                <td class="px-5 py-3 text-right font-semibold text-[#221D1B] mp-tabular">{{ $currency->format((float) ($row['actual_revenue_usd'] ?? 0)) }}</td>
                                 <td class="px-5 py-3 text-right text-amber-700 mp-tabular">{{ $currency->format((float) ($row['concession_waived_usd'] ?? 0)) }}</td>
                                 <td class="px-5 py-3 text-right font-semibold {{ ((float) ($row['unauthorized_leakage_usd'] ?? 0)) > 0 ? 'text-rose-700' : 'text-slate-500' }} mp-tabular">
                                     {{ $currency->format((float) ($row['unauthorized_leakage_usd'] ?? 0)) }}
@@ -209,7 +212,7 @@
                             {
                                 label: 'Actual Collected',
                                 data: charts.monthly.actual_usd.map(v => Number((v * rate).toFixed(2))),
-                                backgroundColor: '#0052FF',
+                                backgroundColor: '#B92622',
                                 borderRadius: 4,
                             },
                             {
@@ -251,7 +254,7 @@
                         datasets: [{
                             label: 'Capture Rate %',
                             data: charts.by_channel.capture_pct,
-                            backgroundColor: '#0047AB',
+                            backgroundColor: '#B92622',
                             borderRadius: 6,
                             maxBarThickness: 34,
                         }],

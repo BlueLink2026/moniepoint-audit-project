@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Exceptions\UnsafeSqlException;
 use App\Models\User;
 use App\Support\CurrencyConverter;
+use App\Support\EcommerceChannelMapper;
 use App\Support\PiiMasker;
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\Request;
@@ -97,7 +98,7 @@ class GeminiAuditService
 
             return [
                 'prompt' => $cleanPrompt,
-                'summary' => $summary,
+                'summary' => EcommerceChannelMapper::normalizeText($summary),
                 'rationale' => (string) ($plan['rationale'] ?? 'Audit guidance and platform assistance.'),
                 'sql' => '',
                 'ai_engine' => $aiMode,
@@ -110,14 +111,14 @@ class GeminiAuditService
                 'duration_ms' => $durationMs,
                 'export_token' => null,
                 'export_url' => null,
-                'follow_ups' => $followUps,
+                'follow_ups' => array_map(fn (string $f): string => EcommerceChannelMapper::normalizeText($f), $followUps),
                 'pii_masked' => $this->piiMasker->isMasked(),
                 'currency' => $this->currency->meta()['code'],
             ];
         }
 
         $sql = trim((string) ($plan['sql'] ?? ''));
-        $rationale = (string) ($plan['rationale'] ?? 'Read-only analytical check across Moniepoint continuous audit records.');
+        $rationale = (string) ($plan['rationale'] ?? 'Read-only analytical check across RedHotDealz continuous audit records.');
         $responseStyle = (string) ($plan['response_style'] ?? 'brief');
 
         // 2. Strictly enforce read-only SELECT / WITH SQL before execution
@@ -201,7 +202,7 @@ class GeminiAuditService
 
         return [
             'prompt' => $cleanPrompt,
-            'summary' => $summary,
+            'summary' => EcommerceChannelMapper::normalizeText($summary),
             'rationale' => $rationale,
             'sql' => $sql,
             'ai_engine' => $aiMode,
@@ -214,7 +215,7 @@ class GeminiAuditService
             'duration_ms' => $durationMs,
             'export_token' => $exportToken,
             'export_url' => route('audit.ai.export', $exportToken),
-            'follow_ups' => $followUps,
+            'follow_ups' => array_map(fn (string $f): string => EcommerceChannelMapper::normalizeText($f), $followUps),
             'pii_masked' => $this->piiMasker->isMasked(),
             'currency' => $this->currency->meta()['code'],
         ];
@@ -255,10 +256,10 @@ class GeminiAuditService
             : '3. Use ANSI-compatible SQL functions (SUM, COUNT, AVG, MIN, MAX, ROUND, GROUP BY, ORDER BY, LIMIT) that run cleanly in SQLite and BigQuery.';
 
         $systemInstruction = implode("\n", [
-            'You are Moniepoint Audit AI, a senior internal audit assistant built into the Moniepoint Continuous Audit Platform.',
+            'You are RedHotDealz Audit AI, a senior internal audit assistant built into the RedHotDealz Continuous Audit Platform.',
             'You help internal auditors investigate live financial/audit records, inspect specific transactions or customers, draft remediation plans, and understand how to use every section of the platform.',
             '',
-            'MONIEPOINT CONTINUOUS AUDIT PLATFORM KNOWLEDGE GUIDE:',
+            'REDHOTDEALZ CONTINUOUS AUDIT PLATFORM KNOWLEDGE GUIDE:',
             '- Navigation Sections (8 sections, 41 live pages, all powered by Google BigQuery):',
             '  1. Executive Overview: Financial Exposure, Critical Findings, Control Health, Trends.',
             '  2. Revenue Assurance: Expected Revenue, Actual Revenue, Undercharging (fee leakage), Overcharging, Recovery (auditors can update recovery statuses).',
@@ -293,6 +294,11 @@ class GeminiAuditService
             "- Geographic exposure & currency mix: `{$dataset}.geography_currency_summary`.",
             "- Open findings, overdue actions, closure evidence: `{$dataset}.audit_findings_register` (IDs like FND-2026-001).",
             "- Audit plans, control scripts, access reviews, people & rewards, data freshness/governance: `{$dataset}.risk_audit_plans`, `{$dataset}.audit_control_scripts`, `{$dataset}.access_reviews`, `{$dataset}.hr_payroll_review`, `{$dataset}.data_freshness_monitor`, `{$dataset}.data_governance_catalog`.",
+            '',
+            'E-COMMERCE PAYMENT METHOD MAPPING (CRITICAL):',
+            '- This is an e-commerce audit platform. Auditors refer to payment methods as: "Online Card", "Buy Now Pay Later", "Digital Wallet", "Express Checkout", "Recurring Billing", "Web Checkout", "Mobile App", "International Checkout", and "Instant Pay API".',
+            '- When writing WHERE clauses on `channel` in BigQuery SQL, map those e-commerce names to the underlying stored values: "Online Card" -> (\'Card/POS\', \'Card Acquiring\'), "Buy Now Pay Later" -> (\'Bank Transfer\'), "Digital Wallet" -> (\'ATM\'), "Express Checkout" -> (\'POS Terminal\'), "Recurring Billing" -> (\'API/Direct Debit\'), "International Checkout" -> (\'Cross-Border Wire\'), "Instant Pay API" -> (\'Open Banking API\').',
+            '- In your answers and follow-ups, ALWAYS use the e-commerce payment method names and NEVER say POS, ATM, or Bank Transfer.',
             '',
             'SPECIFIC ENTITY & MASKED ID LOOKUP RULES (CRITICAL):',
             "- When the user mentions a specific transaction ID (e.g. TXN-004490), ALWAYS query {$masterTxnTable} with WHERE UPPER(transaction_id) = 'TXN-004490' and select all relevant columns (amount, expected/actual fee, channel, country, state, customer_id, kyc_tier, kyc_status, status, settlement_status, settlement_partner, days_unreconciled, is_fraud_flagged, fraud_reason).",
@@ -356,7 +362,7 @@ class GeminiAuditService
             return [
                 'needs_sql' => $needsSql,
                 'sql' => trim((string) ($decoded['sql'] ?? '')),
-                'rationale' => trim((string) ($decoded['rationale'] ?? 'Read-only analysis of Moniepoint continuous audit records.')),
+                'rationale' => trim((string) ($decoded['rationale'] ?? 'Read-only analysis of RedHotDealz continuous audit records.')),
                 'response_style' => $style,
                 'direct_answer' => trim((string) ($decoded['direct_answer'] ?? '')),
                 'follow_ups' => is_array($decoded['follow_ups'] ?? null) ? array_values($decoded['follow_ups']) : [],
@@ -413,12 +419,12 @@ class GeminiAuditService
         };
 
         $systemInstruction = implode("\n", [
-            'You are Moniepoint Audit AI, presenting live audit findings to an executive internal auditor.',
+            'You are RedHotDealz Audit AI, presenting live audit findings to an executive internal auditor.',
             'Output ONLY valid JSON with keys: "summary" (string in clean Markdown) and "follow_ups" (array of 3 concise follow-up questions the auditor might ask next).',
             'STYLE RULES FOR "summary":',
             ...$styleGuidance,
             '4. Use **bold** sparingly for key amounts, counts, IDs, or entity names.',
-            '5. Do NOT use em dashes, en dashes, raw SQL terms, or snake_case column/table names.',
+            '5. Do NOT use em dashes, en dashes, raw SQL terms, snake_case column/table names, or legacy banking terms (never say POS, ATM, or Bank Transfer; use Online Card, Digital Wallet, Buy Now Pay Later, Express Checkout, Recurring Billing, Web Checkout, Mobile App).',
             '6. If 0 rows were returned, state clearly that no matching audit record was found and suggest checking the ID format (e.g. TXN-004490, CUST-3388, FND-2026-001) or broadening the filter.',
             sprintf('7. Monetary columns ending in _usd are in USD. Active display currency is %s (%s, 1 USD = %s %s). Mention figures cleanly.', $currencyMeta['code'], $currencyMeta['symbol'], $currencyMeta['rate'], $currencyMeta['code']),
         ]);
