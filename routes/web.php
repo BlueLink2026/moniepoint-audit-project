@@ -17,6 +17,7 @@ use App\Http\Controllers\RecordInspectionController;
 use App\Http\Controllers\RevenueAssuranceController;
 use App\Http\Controllers\ScheduledReportController;
 use App\Http\Controllers\UserManagementController;
+use App\Http\Controllers\StorefrontActivityController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function (): void {
@@ -29,6 +30,7 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware(['auth', 'role:admin,auditor,viewer'])->group(function (): void {
     Route::redirect('/', '/overview')->name('home');
+    Route::get('/storefront/activity', StorefrontActivityController::class)->name('storefront.activity');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('/preferences/currency', [PreferenceController::class, 'updateCurrency'])->name('preferences.currency');
