@@ -9,12 +9,12 @@
 
 <header class="bg-white text-[#221D1B] border-b border-[#E9E3DE] relative z-40">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {{-- Left: Official RedHotDealz Wordmark & Brand Title --}}
+        {{-- Left: Official RedHotDealz Logo & Brand Title --}}
         <div class="flex items-center gap-3 min-w-0 shrink-0">
             <a href="{{ route('overview.exposure') }}" class="flex items-center gap-2.5 group focus:outline-none">
-                <span class="rhd-wordmark text-[22px] sm:text-[25px] text-[#221D1B] select-none shrink-0">
-                    Red<span class="text-[#B92622]">Hot</span>Dealz
-                </span>
+                <img src="{{ asset('images/redhotdealz-logo.svg') }}"
+                     alt="RedHotDealz"
+                     class="h-8 sm:h-9 w-auto object-contain select-none shrink-0">
                 <span class="hidden 2xl:inline text-[#D6CCC5] font-light text-lg leading-none">/</span>
                 <span class="hidden 2xl:inline text-sm font-medium text-stone-500 tracking-tight truncate">Continuous audit</span>
             </a>

@@ -22,9 +22,11 @@
         {{-- Left Brand Panel --}}
         <div class="lg:col-span-5 rhd-hero-surface text-white p-8 sm:p-12 flex flex-col justify-between">
             <div>
-                <div class="flex items-center gap-3">
-                    <span class="rhd-wordmark text-[28px] text-white select-none shrink-0">
-                        Red<span class="text-[#FF5A52]">Hot</span>Dealz
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span class="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs shrink-0">
+                        <img src="{{ asset('images/redhotdealz-logo.svg') }}"
+                             alt="RedHotDealz"
+                             class="h-7 sm:h-8 w-auto object-contain select-none">
                     </span>
                     <span class="text-white/25 font-light text-xl leading-none">/</span>
                     <span class="text-sm font-medium text-[#F4DFD9]">Continuous audit</span>
