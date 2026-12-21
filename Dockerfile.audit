@@ -1,0 +1,26 @@
+FROM node:24-bookworm-slim AS ui
+WORKDIR /build
+COPY package*.json .npmrc ./
+RUN npm ci
+COPY resources resources
+COPY public public
+COPY app app
+COPY vite.config.js ./
+RUN npm run build
+
+FROM php:8.5-apache-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libicu-dev unzip && docker-php-ext-install pdo_pgsql intl bcmath && rm -rf /var/lib/apt/lists/* && a2enmod rewrite && sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+WORKDIR /var/www/html
+COPY composer.json composer.lock artisan ./
+COPY app app
+COPY config config
+COPY database/migrations database/migrations
+COPY bootstrap/app.php bootstrap/providers.php bootstrap/
+COPY resources resources
+COPY routes routes
+COPY public public
+COPY --from=ui /build/public/build public/build
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && chown -R www-data:www-data storage bootstrap/cache && printf '%s\n' '<Directory /var/www/html/public>' 'Options -Indexes +FollowSymLinks' 'AllowOverride All' 'SetEnv HTTPS on' '</Directory>' > /etc/apache2/conf-enabled/audit.conf && apache2ctl configtest
+COPY audit-start.sh /usr/local/bin/audit-start
+CMD ["sh","/usr/local/bin/audit-start"]
