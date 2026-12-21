@@ -162,11 +162,12 @@ return [
             'label' => 'Compliance & KYC',
             'route_prefix' => 'compliance.',
             'items' => [
-                [
-                    'label' => 'Expired Documents',
-                    'route' => 'compliance.expired-documents',
-                    'milestone' => 'C',
-                ],
+                // Hidden for demo:
+                // [
+                //     'label' => 'Expired Documents',
+                //     'route' => 'compliance.expired-documents',
+                //     'milestone' => 'C',
+                // ],
                 [
                     'label' => 'Incomplete Verification',
                     'route' => 'compliance.incomplete-verification',
@@ -219,11 +220,12 @@ return [
                     'route' => 'operations.ratios',
                     'milestone' => 'D',
                 ],
-                [
-                    'label' => 'Data Freshness',
-                    'route' => 'operations.data-freshness',
-                    'milestone' => 'D',
-                ],
+                // Hidden for demo:
+                // [
+                //     'label' => 'Data Freshness',
+                //     'route' => 'operations.data-freshness',
+                //     'milestone' => 'D',
+                // ],
             ],
         ],
         [

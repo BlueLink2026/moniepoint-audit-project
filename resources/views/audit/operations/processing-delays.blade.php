@@ -24,7 +24,7 @@
                     <a href="{{ route('operations.processing-delays') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Delays</a>
                     <a href="{{ route('operations.cost-to-serve') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Cost to Serve</a>
                     <a href="{{ route('operations.ratios') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Ratios</a>
-                    <a href="{{ route('operations.data-freshness') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Data Freshness</a>
+                    {{-- Hidden for demo: <a href="{{ route('operations.data-freshness') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Data Freshness</a> --}}
                 </div>
             </div>
                 <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Monitors end-to-end payment latency against SLA targets across clearing rails, highlighting delayed batches, affected volumes, and root operational causes.</p>

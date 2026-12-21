@@ -31,7 +31,7 @@
                     <a href="{{ route('operations.processing-delays') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Delays</a>
                     <a href="{{ route('operations.cost-to-serve') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Cost to Serve</a>
                     <a href="{{ route('operations.ratios') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Ratios</a>
-                    <a href="{{ route('operations.data-freshness') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Data Freshness</a>
+                    {{-- Hidden for demo: <a href="{{ route('operations.data-freshness') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Data Freshness</a> --}}
                 </div>
             </div>
                 <p class="text-sm text-stone-500 max-w-3xl leading-relaxed">Tracks 24-month Capital Adequacy (CAR), Liquidity, Non-Performing Loan (NPL), and Cost-to-Income ratios against regulatory thresholds to flag early compliance breaches.</p>

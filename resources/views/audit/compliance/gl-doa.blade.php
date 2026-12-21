@@ -20,7 +20,7 @@
                     GL &amp; Delegation of Authority (DOA)
                 </h1>
                 <div class="inline-flex flex-wrap items-center rounded-xl bg-white border border-slate-200 p-0.5 text-xs font-semibold">
-                    <a href="{{ route('compliance.expired-documents') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Expired Docs</a>
+                    {{-- Hidden for demo: <a href="{{ route('compliance.expired-documents') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Expired Docs</a> --}}
                     <a href="{{ route('compliance.incomplete-verification') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Incomplete KYC</a>
                     <a href="{{ route('compliance.gl-doa') }}" class="px-3 py-1.5 rounded-lg bg-[#B92622] text-white">Policy Violations</a>
                     <a href="{{ route('compliance.card-expiration') }}" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-[#221D1B]">Card Expiration</a>
