@@ -2,7 +2,7 @@
     'use strict';
     const byId = id => document.getElementById('store-' + id);
     const root = byId('alerts');
-    if (!root || !byId('metrics')) return;
+    if (!root) return;
 
     const toggle = byId('toggle');
     const panel = byId('inbox');
@@ -165,6 +165,7 @@
 
     function renderMetrics(m) {
         const bar = byId('metrics');
+        if (!bar) return;
         const fields = {
             checkouts: 'Checkouts', paid: 'Successful payments', live_usd: 'Live matched USD',
             test_usd: 'Test matched USD', failed: 'Failed payments', matched_orders: 'Matched payments',
@@ -216,7 +217,10 @@
             status = 'BigQuery unavailable · ' + (previous ? 'Showing last results' : 'Retrying automatically');
         } finally {
             busy = false;
-            byId('state').textContent = byId('health').textContent = status;
+            const stateEl = byId('state');
+            const healthEl = byId('health');
+            if (stateEl) stateEl.textContent = status;
+            if (healthEl) healthEl.textContent = status;
         }
     }
     document.addEventListener('visibilitychange', refresh);
