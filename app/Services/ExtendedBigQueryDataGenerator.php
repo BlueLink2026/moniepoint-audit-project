@@ -92,7 +92,7 @@ class ExtendedBigQueryDataGenerator
      */
     private function revenueRecoveries(): array
     {
-        $owners = ['Daniel Okafor', 'Amina Adeyemi', 'Kemi Balogun', 'Samuel Mensah', 'Priya Subramanian'];
+        $owners = ['Adebisi Covenant', 'John Offiong', 'Nnamdi Richards', 'Samuel Kubiangha', 'Monika'];
         $statuses = ['Identified', 'Invoiced', 'Disputed', 'Partially Recovered', 'Recovered'];
         $rows = [];
 
@@ -334,8 +334,8 @@ class ExtendedBigQueryDataGenerator
             ['Reconciliation', 'FX rounding settlement differences on SWIFT batches', 'Medium'],
             ['Customer & Geography', 'Elevated Web Checkout failure rates in emerging rails', 'Medium'],
         ];
-        $owners = ['Daniel Okafor', 'Amina Adeyemi', 'Kemi Balogun', 'Samuel Mensah', 'Priya Subramanian'];
-        $verifiers = ['Amina Adeyemi', 'Chief Audit Officer', 'VP Internal Audit'];
+        $owners = ['Adebisi Covenant', 'John Offiong', 'Nnamdi Richards', 'Samuel Kubiangha', 'Monika'];
+        $verifiers = ['Adebisi Covenant', 'Chief Audit Officer', 'VP Internal Audit'];
         $rows = [];
 
         for ($i = 1; $i <= 60; $i++) {
@@ -407,20 +407,20 @@ class ExtendedBigQueryDataGenerator
     {
         $nowTs = $this->anchor->format('Y-m-d').' 08:00:00';
         $scripts = [
-            ['CTL-001', 'Unauthorized Fee Undercharging', 'Revenue Assurance', 'Hourly', 'High', "SELECT transaction_id, country, channel, fee_shortfall_usd FROM `{$dataset}.fee_leakage_exceptions` ORDER BY fee_shortfall_usd DESC LIMIT 50", 'Flag any fee shortfall > $0 without valid concession', 'Fail', 313, 'Daniel Okafor'],
-            ['CTL-002', 'Fee Overcharging Tariff Check', 'Revenue Assurance', 'Daily', 'Medium', "SELECT overcharge_id, country, channel, overcharge_usd, refund_status FROM `{$dataset}.fee_overcharge_exceptions` ORDER BY overcharge_usd DESC LIMIT 50", 'Flag any charged fee exceeding contracted tariff', 'Fail', 85, 'Daniel Okafor'],
-            ['CTL-003', 'Aged Unreconciled 14+ Days', 'Reconciliation', 'Daily', 'Critical', "SELECT transaction_id, settlement_partner, country, amount_usd, days_unreconciled FROM `{$dataset}.reconciliation_aging` WHERE days_unreconciled >= 14 ORDER BY amount_usd DESC LIMIT 50", 'Escalate unmatched settlements aged 14+ days', 'Fail', 112, 'Amina Adeyemi'],
-            ['CTL-004', 'Partner Settlement Short-Pay Check', 'Reconciliation', 'Daily', 'High', "SELECT diff_id, settlement_partner, ledger_amount_usd, partner_settled_amount_usd, difference_usd FROM `{$dataset}.partner_settlement_differences` WHERE difference_usd < 0 ORDER BY difference_usd ASC LIMIT 50", 'Detect partner clearing short-pays > $50', 'Fail', 94, 'Samuel Mensah'],
-            ['CTL-005', 'Sub-$10k Structuring Detection', 'Fraud & AML', 'Hourly', 'Critical', "SELECT transaction_id, customer_id, country, amount_usd, detected_fraud_type FROM `{$dataset}.fraud_alerts` WHERE LOWER(detected_fraud_type) LIKE '%structur%' ORDER BY amount_usd DESC LIMIT 50", 'Detect transactions clustered between $9,000 and $9,999', 'Fail', 40, 'Amina Adeyemi'],
-            ['CTL-006', 'Late-Night High-Value Monitor', 'Fraud & AML', 'Hourly', 'High', "SELECT transaction_id, customer_id, country, amount_usd, detected_fraud_type FROM `{$dataset}.fraud_alerts` WHERE LOWER(detected_fraud_type) LIKE '%late%' ORDER BY amount_usd DESC LIMIT 50", 'Flag retail/SME transfers > $10,000 between 00:00 and 04:59 UTC', 'Fail', 56, 'Daniel Okafor'],
-            ['CTL-007', 'Tier 1 KYC > $1,000 Limit Breach', 'Compliance & KYC', 'Hourly', 'Critical', "SELECT transaction_id, customer_id, country, kyc_tier, amount_usd, compliance_flag FROM `{$dataset}.kyc_limit_breaches` WHERE kyc_tier = 'Tier 1' AND amount_usd > 1000 ORDER BY amount_usd DESC LIMIT 50", 'Block or review Tier 1 transactions exceeding $1,000', 'Fail', 96, 'Kemi Balogun'],
-            ['CTL-008', 'Missing ID & Expired KYC Documents', 'Compliance & KYC', 'Daily', 'High', "SELECT kyc_status, country, COUNT(*) AS breach_count, ROUND(SUM(amount_usd), 2) AS total_usd FROM `{$dataset}.public_transactions` WHERE kyc_status != 'Complete' GROUP BY 1, 2 ORDER BY breach_count DESC LIMIT 50", 'Zero active transactions allowed with Missing_ID or Expired_Doc', 'Fail', 680, 'Kemi Balogun'],
-            ['CTL-009', 'GL Self-Approval SoD Control', 'Compliance & KYC', 'Daily', 'Critical', "SELECT exception_id, journal_ref, gl_account, preparer_name, approver_name, amount_usd FROM `{$dataset}.gl_doa_exceptions` WHERE is_self_approved = TRUE ORDER BY amount_usd DESC LIMIT 50", 'Zero maker-checker self-approved GL journals permitted', 'Fail', 41, 'Amina Adeyemi'],
-            ['CTL-010', 'Expired Card Authorization Guard', 'Compliance & KYC', 'Daily', 'High', "SELECT card_token, masked_pan, country, expiry_date, txns_after_expiry FROM `{$dataset}.card_lifecycle_audit` WHERE txns_after_expiry > 0 ORDER BY txns_after_expiry DESC LIMIT 50", 'Zero transactions allowed on expired cards', 'Fail', 14, 'Samuel Mensah'],
-            ['CTL-011', 'Channel Uptime 99.90% SLA Monitor', 'Operational Performance', 'Hourly', 'High', "SELECT channel, country, uptime_pct, mttr_minutes, revenue_impact_usd FROM `{$dataset}.channel_uptime_incidents` WHERE sla_breached = TRUE ORDER BY uptime_pct ASC LIMIT 50", 'Channel availability must remain >= 99.90%', 'Warning', 38, 'Priya Subramanian'],
-            ['CTL-012', 'Regulatory CAR & Liquidity Floor', 'Operational Performance', 'Monthly', 'Critical', "SELECT period_month, entity_region, car_pct, liquidity_ratio_pct, npl_ratio_pct, cost_to_income_pct FROM `{$dataset}.financial_regulatory_ratios` WHERE any_breach = TRUE ORDER BY period_month DESC LIMIT 50", 'CAR >= 15%, Liquidity >= 30%, NPL <= 5%, CTI <= 60%', 'Warning', 11, 'Amina Adeyemi'],
-            ['CTL-013', 'Payroll Ghost Worker & Spike Check', 'Audit & Remediation', 'Monthly', 'Critical', "SELECT review_id, employee_id, country, department, exception_category, base_salary_usd, salary_variance_pct FROM `{$dataset}.hr_payroll_review` WHERE ghost_worker_flag = TRUE OR unauthorized_spike_flag = TRUE ORDER BY base_salary_usd DESC LIMIT 50", 'Verify zero ghost workers or unapproved > 20% salary spikes', 'Fail', 52, 'Kemi Balogun'],
-            ['CTL-014', 'Loss-Making Corridor Economics', 'Operational Performance', 'Monthly', 'Medium', "SELECT country, channel, currency, ROUND(SUM(net_margin_usd), 2) AS net_margin_usd FROM `{$dataset}.cost_to_serve_analysis` GROUP BY 1, 2, 3 HAVING SUM(net_margin_usd) < 0 ORDER BY net_margin_usd ASC LIMIT 50", 'Alert when channel net margin turns negative', 'Warning', 3, 'Daniel Okafor'],
+            ['CTL-001', 'Unauthorized Fee Undercharging', 'Revenue Assurance', 'Hourly', 'High', "SELECT transaction_id, country, channel, fee_shortfall_usd FROM `{$dataset}.fee_leakage_exceptions` ORDER BY fee_shortfall_usd DESC LIMIT 50", 'Flag any fee shortfall > $0 without valid concession', 'Fail', 313, 'John Offiong'],
+            ['CTL-002', 'Fee Overcharging Tariff Check', 'Revenue Assurance', 'Daily', 'Medium', "SELECT overcharge_id, country, channel, overcharge_usd, refund_status FROM `{$dataset}.fee_overcharge_exceptions` ORDER BY overcharge_usd DESC LIMIT 50", 'Flag any charged fee exceeding contracted tariff', 'Fail', 85, 'John Offiong'],
+            ['CTL-003', 'Aged Unreconciled 14+ Days', 'Reconciliation', 'Daily', 'Critical', "SELECT transaction_id, settlement_partner, country, amount_usd, days_unreconciled FROM `{$dataset}.reconciliation_aging` WHERE days_unreconciled >= 14 ORDER BY amount_usd DESC LIMIT 50", 'Escalate unmatched settlements aged 14+ days', 'Fail', 112, 'Adebisi Covenant'],
+            ['CTL-004', 'Partner Settlement Short-Pay Check', 'Reconciliation', 'Daily', 'High', "SELECT diff_id, settlement_partner, ledger_amount_usd, partner_settled_amount_usd, difference_usd FROM `{$dataset}.partner_settlement_differences` WHERE difference_usd < 0 ORDER BY difference_usd ASC LIMIT 50", 'Detect partner clearing short-pays > $50', 'Fail', 94, 'Samuel Kubiangha'],
+            ['CTL-005', 'Sub-$10k Structuring Detection', 'Fraud & AML', 'Hourly', 'Critical', "SELECT transaction_id, customer_id, country, amount_usd, detected_fraud_type FROM `{$dataset}.fraud_alerts` WHERE LOWER(detected_fraud_type) LIKE '%structur%' ORDER BY amount_usd DESC LIMIT 50", 'Detect transactions clustered between $9,000 and $9,999', 'Fail', 40, 'Adebisi Covenant'],
+            ['CTL-006', 'Late-Night High-Value Monitor', 'Fraud & AML', 'Hourly', 'High', "SELECT transaction_id, customer_id, country, amount_usd, detected_fraud_type FROM `{$dataset}.fraud_alerts` WHERE LOWER(detected_fraud_type) LIKE '%late%' ORDER BY amount_usd DESC LIMIT 50", 'Flag retail/SME transfers > $10,000 between 00:00 and 04:59 UTC', 'Fail', 56, 'John Offiong'],
+            ['CTL-007', 'Tier 1 KYC > $1,000 Limit Breach', 'Compliance & KYC', 'Hourly', 'Critical', "SELECT transaction_id, customer_id, country, kyc_tier, amount_usd, compliance_flag FROM `{$dataset}.kyc_limit_breaches` WHERE kyc_tier = 'Tier 1' AND amount_usd > 1000 ORDER BY amount_usd DESC LIMIT 50", 'Block or review Tier 1 transactions exceeding $1,000', 'Fail', 96, 'Nnamdi Richards'],
+            ['CTL-008', 'Missing ID & Expired KYC Documents', 'Compliance & KYC', 'Daily', 'High', "SELECT kyc_status, country, COUNT(*) AS breach_count, ROUND(SUM(amount_usd), 2) AS total_usd FROM `{$dataset}.public_transactions` WHERE kyc_status != 'Complete' GROUP BY 1, 2 ORDER BY breach_count DESC LIMIT 50", 'Zero active transactions allowed with Missing_ID or Expired_Doc', 'Fail', 680, 'Nnamdi Richards'],
+            ['CTL-009', 'GL Self-Approval SoD Control', 'Compliance & KYC', 'Daily', 'Critical', "SELECT exception_id, journal_ref, gl_account, preparer_name, approver_name, amount_usd FROM `{$dataset}.gl_doa_exceptions` WHERE is_self_approved = TRUE ORDER BY amount_usd DESC LIMIT 50", 'Zero maker-checker self-approved GL journals permitted', 'Fail', 41, 'Adebisi Covenant'],
+            ['CTL-010', 'Expired Card Authorization Guard', 'Compliance & KYC', 'Daily', 'High', "SELECT card_token, masked_pan, country, expiry_date, txns_after_expiry FROM `{$dataset}.card_lifecycle_audit` WHERE txns_after_expiry > 0 ORDER BY txns_after_expiry DESC LIMIT 50", 'Zero transactions allowed on expired cards', 'Fail', 14, 'Samuel Kubiangha'],
+            ['CTL-011', 'Channel Uptime 99.90% SLA Monitor', 'Operational Performance', 'Hourly', 'High', "SELECT channel, country, uptime_pct, mttr_minutes, revenue_impact_usd FROM `{$dataset}.channel_uptime_incidents` WHERE sla_breached = TRUE ORDER BY uptime_pct ASC LIMIT 50", 'Channel availability must remain >= 99.90%', 'Warning', 38, 'Monika'],
+            ['CTL-012', 'Regulatory CAR & Liquidity Floor', 'Operational Performance', 'Monthly', 'Critical', "SELECT period_month, entity_region, car_pct, liquidity_ratio_pct, npl_ratio_pct, cost_to_income_pct FROM `{$dataset}.financial_regulatory_ratios` WHERE any_breach = TRUE ORDER BY period_month DESC LIMIT 50", 'CAR >= 15%, Liquidity >= 30%, NPL <= 5%, CTI <= 60%', 'Warning', 11, 'Adebisi Covenant'],
+            ['CTL-013', 'Payroll Ghost Worker & Spike Check', 'Audit & Remediation', 'Monthly', 'Critical', "SELECT review_id, employee_id, country, department, exception_category, base_salary_usd, salary_variance_pct FROM `{$dataset}.hr_payroll_review` WHERE ghost_worker_flag = TRUE OR unauthorized_spike_flag = TRUE ORDER BY base_salary_usd DESC LIMIT 50", 'Verify zero ghost workers or unapproved > 20% salary spikes', 'Fail', 52, 'Nnamdi Richards'],
+            ['CTL-014', 'Loss-Making Corridor Economics', 'Operational Performance', 'Monthly', 'Medium', "SELECT country, channel, currency, ROUND(SUM(net_margin_usd), 2) AS net_margin_usd FROM `{$dataset}.cost_to_serve_analysis` GROUP BY 1, 2, 3 HAVING SUM(net_margin_usd) < 0 ORDER BY net_margin_usd ASC LIMIT 50", 'Alert when channel net margin turns negative', 'Warning', 3, 'John Offiong'],
         ];
 
         return array_map(fn (array $s): array => [
@@ -444,7 +444,7 @@ class ExtendedBigQueryDataGenerator
      */
     private function accessReviews(): array
     {
-        $names = ['Tunde Bakare', 'Sarah Jenkins', 'Priya Nair', 'Chinedu Eze', 'Marcus Weber', 'Kwame Mensah', 'Claire Moreau', 'Ngozi Nwosu', 'Ethan Campbell', 'Zainab Bello', 'Lukas Schneider', 'Rohan Patel'];
+        $names = ['Adebisi Covenant', 'John Offiong', 'Nnamdi Richards', 'Samuel Kubiangha', 'Monika'];
         $depts = ['Treasury & FX', 'Core Banking Ops', 'Payment Engineering', 'Risk & Compliance', 'Internal Audit', 'Finance Control'];
         $systems = ['Core Banking Ledger', 'BigQuery Audit Warehouse', 'Card Switch Portal', 'Settlement Gateway', 'HR & Payroll Console'];
         $roles = ['Super Admin', 'GL Approver L3', 'BigQuery Data Viewer', 'Settlement Operator', 'Card Ops Manager', 'Read-Only Analyst'];
@@ -453,6 +453,7 @@ class ExtendedBigQueryDataGenerator
 
         for ($i = 1; $i <= 45; $i++) {
             $name = $names[($i - 1) % count($names)];
+            $reviewer = $names[$i % count($names)];
             $slug = strtolower(str_replace(' ', '.', $name));
             $decision = $decisions[mt_rand(0, count($decisions) - 1)];
             $role = $roles[mt_rand(0, count($roles) - 1)];
@@ -463,12 +464,12 @@ class ExtendedBigQueryDataGenerator
                 'review_id' => sprintf('ACR-2026-%03d', $i),
                 'campaign_quarter' => $i <= 30 ? '2026-Q4' : '2026-Q3',
                 'user_name' => $name,
-                'user_email' => "{$slug}@moniepoint.com",
+                'user_email' => "{$slug}@redhotdealz.com",
                 'department' => $depts[mt_rand(0, count($depts) - 1)],
                 'system_name' => $systems[mt_rand(0, count($systems) - 1)],
                 'system_role' => $role,
                 'privileged_access' => $privileged,
-                'reviewer_name' => $i % 2 === 0 ? 'Amina Adeyemi' : 'Daniel Okafor',
+                'reviewer_name' => $reviewer,
                 'decision' => $decision,
                 'due_date' => $due->format('Y-m-d'),
                 'reviewed_at' => $decision === 'Pending' ? '' : $this->anchor->subDays(mt_rand(1, 14))->format('Y-m-d'),

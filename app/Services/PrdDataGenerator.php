@@ -205,13 +205,11 @@ class PrdDataGenerator
             '402900 - Manual Commission Accrual',
         ];
         $staff = [
-            ['id' => 'EMP-2014', 'name' => 'Tunde Bakare', 'level' => 'L1 Analyst', 'limit' => 25000.00],
-            ['id' => 'EMP-2048', 'name' => 'Sarah Jenkins', 'level' => 'L2 Manager', 'limit' => 75000.00],
-            ['id' => 'EMP-2091', 'name' => 'Priya Nair', 'level' => 'L2 Manager', 'limit' => 75000.00],
-            ['id' => 'EMP-2117', 'name' => 'Chinedu Eze', 'level' => 'L3 Senior Manager', 'limit' => 200000.00],
-            ['id' => 'EMP-2150', 'name' => 'Marcus Weber', 'level' => 'L3 Senior Manager', 'limit' => 200000.00],
-            ['id' => 'EMP-2193', 'name' => 'Kwame Mensah', 'level' => 'L4 VP Finance', 'limit' => 500000.00],
-            ['id' => 'EMP-2210', 'name' => 'Claire Moreau', 'level' => 'L2 Manager', 'limit' => 75000.00],
+            ['id' => 'EMP-2014', 'name' => 'Adebisi Covenant', 'level' => 'L1 Analyst', 'limit' => 25000.00],
+            ['id' => 'EMP-2048', 'name' => 'John Offiong', 'level' => 'L2 Manager', 'limit' => 75000.00],
+            ['id' => 'EMP-2091', 'name' => 'Nnamdi Richards', 'level' => 'L2 Manager', 'limit' => 75000.00],
+            ['id' => 'EMP-2117', 'name' => 'Samuel Kubiangha', 'level' => 'L3 Senior Manager', 'limit' => 200000.00],
+            ['id' => 'EMP-2150', 'name' => 'Monika', 'level' => 'L3 Senior Manager', 'limit' => 200000.00],
         ];
         $statuses = ['Open', 'Under Review', 'Escalated', 'Remediated'];
         $rows = [];
@@ -351,30 +349,30 @@ class PrdDataGenerator
     private function riskAuditPlans(): array
     {
         $units = [
-            ['POS Acquiring & Agency Network', 'Nigeria', 92, 64, 'Daniel Okafor', 'In Fieldwork', 7, 'Review merchant terminal fee leakage, NIBSS settlement aging, and agent float controls.'],
-            ['Cross-Border Treasury & FX', 'United Kingdom', 88, 68, 'Amina Adeyemi', 'Remediation', 5, 'Validate Nostro reconciliations, SWIFT settlement breaks, and FX spread postings.'],
-            ['Core Banking & GL Operations', 'Global Consolidated', 86, 62, 'Daniel Okafor', 'In Fieldwork', 6, 'Test Delegation of Authority overrides, manual suspense journals, and maker-checker logs.'],
-            ['KYC Onboarding & Sanctions Screening', 'United States', 84, 71, 'Kemi Balogun', 'Draft Report', 4, 'Evaluate Tier 1 transaction limits above $1,000, expired IDs, and OFAC screening latency.'],
-            ['Card Issuing & Scheme Settlement', 'United Kingdom', 81, 74, 'Samuel Mensah', 'In Fieldwork', 3, 'Audit Visa/Mastercard interchange billing, chargeback reserves, and settlement reconciliation.'],
-            ['Merchant Lending & Credit Underwriting', 'Nigeria', 90, 60, 'Amina Adeyemi', 'Remediation', 8, 'Assess NPL classification accuracy, collateral triggers, and automated scoring overrides.'],
-            ['Open Banking API Gateway', 'Germany', 76, 78, 'Daniel Okafor', 'Completed', 1, 'Verify PSD2 SCA tokens, API uptime SLAs, and partner webhook authentication.'],
-            ['Payroll & People Operations', 'Nigeria', 79, 65, 'Kemi Balogun', 'In Fieldwork', 5, 'Execute ghost worker verification, off-cycle salary spike testing, and training compliance.'],
-            ['ACH & US Clearing Operations', 'United States', 83, 73, 'Samuel Mensah', 'Planned', 2, 'Inspect ACH return rate thresholds, NACHA compliance, and T+1 settlement reconciliation.'],
-            ['UPI & Instant Payments Rail', 'India', 78, 72, 'Priya Subramanian', 'Draft Report', 3, 'Audit NPCI reconciliation timers, transaction timeout reversals, and fee schedule integrity.'],
-            ['SEPA & European Treasury', 'France', 72, 81, 'Samuel Mensah', 'Completed', 1, 'Test SEPA Instant cut-off reconciliation and liquidity buffer reporting.'],
-            ['Mobile Banking & Fraud Engine', 'Ghana', 85, 66, 'Daniel Okafor', 'In Fieldwork', 6, 'Review late-night high-value alerting thresholds and rapid velocity blocking rules.'],
-            ['Cloud Infrastructure & IAM', 'Global Consolidated', 80, 77, 'Amina Adeyemi', 'Planned', 2, 'Validate production BigQuery read-only boundaries, key rotation, and privileged access logs.'],
-            ['Chargebacks & Dispute Resolution', 'Canada', 69, 79, 'Kemi Balogun', 'Completed', 1, 'Examine representment win rates, provisional credit reversals, and SLA timelines.'],
-            ['AML Transaction Monitoring', 'United States', 91, 67, 'Amina Adeyemi', 'Remediation', 6, 'Test sub-$10k structuring rule calibration and SAR filing timeliness.'],
-            ['Enterprise Fee Billing Engine', 'Global Consolidated', 87, 63, 'Daniel Okafor', 'In Fieldwork', 7, 'Recompute contracted fee schedules against actual ledger postings across 8 markets.'],
-            ['Third-Party Processor Governance', 'United Kingdom', 74, 76, 'Samuel Mensah', 'Planned', 2, 'Review Stripe, NIBSS, and clearing partner SLA adherence and failover readiness.'],
-            ['Regulatory Capital & Liquidity Reporting', 'Nigeria', 82, 70, 'Amina Adeyemi', 'Draft Report', 4, 'Reconcile CBN CAR and liquidity returns to audited general ledger balances.'],
-            ['Customer Data Privacy & PII Controls', 'Germany', 77, 82, 'Kemi Balogun', 'Completed', 0, 'Verify GDPR masking enforcement, export logging, and Viewer role restrictions.'],
-            ['Enterprise Payroll & Bonus Governance', 'United Kingdom', 64, 84, 'Priya Subramanian', 'Completed', 1, 'Audit executive reward approvals against Remuneration Committee mandates.'],
-            ['Agent Float & Liquidity Risk', 'Ghana', 84, 68, 'Daniel Okafor', 'Remediation', 4, 'Test super-agent overdraft caps and intraday prefunding reconciliation.'],
-            ['API Partner Onboarding & KYB', 'India', 75, 74, 'Priya Subramanian', 'Planned', 2, 'Sample newly onboarded enterprise merchants for beneficial ownership verification.'],
-            ['Disaster Recovery & Channel Resilience', 'Global Consolidated', 79, 75, 'Samuel Mensah', 'In Fieldwork', 3, 'Review MTTR trends and post-incident remediation closure across POS and Transfer rails.'],
-            ['Tax Withholding & Statutory Remittance', 'Canada', 61, 86, 'Kemi Balogun', 'Completed', 0, 'Verify automated withholding tax accruals and timely statutory filings.'],
+            ['POS Acquiring & Agency Network', 'Nigeria', 92, 64, 'John Offiong', 'In Fieldwork', 7, 'Review merchant terminal fee leakage, NIBSS settlement aging, and agent float controls.'],
+            ['Cross-Border Treasury & FX', 'United Kingdom', 88, 68, 'Adebisi Covenant', 'Remediation', 5, 'Validate Nostro reconciliations, SWIFT settlement breaks, and FX spread postings.'],
+            ['Core Banking & GL Operations', 'Global Consolidated', 86, 62, 'John Offiong', 'In Fieldwork', 6, 'Test Delegation of Authority overrides, manual suspense journals, and maker-checker logs.'],
+            ['KYC Onboarding & Sanctions Screening', 'United States', 84, 71, 'Nnamdi Richards', 'Draft Report', 4, 'Evaluate Tier 1 transaction limits above $1,000, expired IDs, and OFAC screening latency.'],
+            ['Card Issuing & Scheme Settlement', 'United Kingdom', 81, 74, 'Samuel Kubiangha', 'In Fieldwork', 3, 'Audit Visa/Mastercard interchange billing, chargeback reserves, and settlement reconciliation.'],
+            ['Merchant Lending & Credit Underwriting', 'Nigeria', 90, 60, 'Adebisi Covenant', 'Remediation', 8, 'Assess NPL classification accuracy, collateral triggers, and automated scoring overrides.'],
+            ['Open Banking API Gateway', 'Germany', 76, 78, 'John Offiong', 'Completed', 1, 'Verify PSD2 SCA tokens, API uptime SLAs, and partner webhook authentication.'],
+            ['Payroll & People Operations', 'Nigeria', 79, 65, 'Nnamdi Richards', 'In Fieldwork', 5, 'Execute ghost worker verification, off-cycle salary spike testing, and training compliance.'],
+            ['ACH & US Clearing Operations', 'United States', 83, 73, 'Samuel Kubiangha', 'Planned', 2, 'Inspect ACH return rate thresholds, NACHA compliance, and T+1 settlement reconciliation.'],
+            ['UPI & Instant Payments Rail', 'India', 78, 72, 'Monika', 'Draft Report', 3, 'Audit NPCI reconciliation timers, transaction timeout reversals, and fee schedule integrity.'],
+            ['SEPA & European Treasury', 'France', 72, 81, 'Samuel Kubiangha', 'Completed', 1, 'Test SEPA Instant cut-off reconciliation and liquidity buffer reporting.'],
+            ['Mobile Banking & Fraud Engine', 'Ghana', 85, 66, 'John Offiong', 'In Fieldwork', 6, 'Review late-night high-value alerting thresholds and rapid velocity blocking rules.'],
+            ['Cloud Infrastructure & IAM', 'Global Consolidated', 80, 77, 'Adebisi Covenant', 'Planned', 2, 'Validate production BigQuery read-only boundaries, key rotation, and privileged access logs.'],
+            ['Chargebacks & Dispute Resolution', 'Canada', 69, 79, 'Nnamdi Richards', 'Completed', 1, 'Examine representment win rates, provisional credit reversals, and SLA timelines.'],
+            ['AML Transaction Monitoring', 'United States', 91, 67, 'Adebisi Covenant', 'Remediation', 6, 'Test sub-$10k structuring rule calibration and SAR filing timeliness.'],
+            ['Enterprise Fee Billing Engine', 'Global Consolidated', 87, 63, 'John Offiong', 'In Fieldwork', 7, 'Recompute contracted fee schedules against actual ledger postings across 8 markets.'],
+            ['Third-Party Processor Governance', 'United Kingdom', 74, 76, 'Samuel Kubiangha', 'Planned', 2, 'Review Stripe, NIBSS, and clearing partner SLA adherence and failover readiness.'],
+            ['Regulatory Capital & Liquidity Reporting', 'Nigeria', 82, 70, 'Adebisi Covenant', 'Draft Report', 4, 'Reconcile CBN CAR and liquidity returns to audited general ledger balances.'],
+            ['Customer Data Privacy & PII Controls', 'Germany', 77, 82, 'Nnamdi Richards', 'Completed', 0, 'Verify GDPR masking enforcement, export logging, and Viewer role restrictions.'],
+            ['Enterprise Payroll & Bonus Governance', 'United Kingdom', 64, 84, 'Monika', 'Completed', 1, 'Audit executive reward approvals against Remuneration Committee mandates.'],
+            ['Agent Float & Liquidity Risk', 'Ghana', 84, 68, 'John Offiong', 'Remediation', 4, 'Test super-agent overdraft caps and intraday prefunding reconciliation.'],
+            ['API Partner Onboarding & KYB', 'India', 75, 74, 'Monika', 'Planned', 2, 'Sample newly onboarded enterprise merchants for beneficial ownership verification.'],
+            ['Disaster Recovery & Channel Resilience', 'Global Consolidated', 79, 75, 'Samuel Kubiangha', 'In Fieldwork', 3, 'Review MTTR trends and post-incident remediation closure across POS and Transfer rails.'],
+            ['Tax Withholding & Statutory Remittance', 'Canada', 61, 86, 'Nnamdi Richards', 'Completed', 0, 'Verify automated withholding tax accruals and timely statutory filings.'],
         ];
 
         $cycles = ['2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2', '2026-Q3', '2026-Q4'];
@@ -423,8 +421,13 @@ class PrdDataGenerator
      */
     private function hrPayrollReview(): array
     {
-        $firstNames = ['Olumide', 'Grace', 'Rohan', 'Hannah', 'Kojo', 'Lukas', 'Camille', 'Liam', 'Zainab', 'Ethan', 'Ananya', 'Ngozi', 'Sophie', 'David', 'Yusuf', 'Chloe'];
-        $lastNames = ['Adebayo', 'Osei', 'Patel', 'Thompson', 'Schneider', 'Laurent', 'Nwosu', 'Williams', 'Sharma', 'Mensah', 'Bello', 'Martin', 'Campbell', 'Okafor', 'Davies', 'Kowalski'];
+        $roster = [
+            ['name' => 'Adebisi Covenant', 'email' => 'adebisi.covenant@redhotdealz.com'],
+            ['name' => 'John Offiong', 'email' => 'john.offiong@redhotdealz.com'],
+            ['name' => 'Nnamdi Richards', 'email' => 'nnamdi.richards@redhotdealz.com'],
+            ['name' => 'Samuel Kubiangha', 'email' => 'samuel.kubiangha@redhotdealz.com'],
+            ['name' => 'Monika', 'email' => 'monika@redhotdealz.com'],
+        ];
         $departments = ['Engineering', 'Payment Operations', 'Finance & Treasury', 'Risk & Compliance', 'Sales & Agency', 'Customer Experience', 'People & Culture', 'Legal'];
         $grades = ['G4 Associate', 'G5 Senior', 'G6 Lead', 'G7 Manager', 'G8 Director'];
         $statuses = ['Open', 'Investigating', 'Escalated to HR', 'Cleared'];
@@ -434,10 +437,9 @@ class PrdDataGenerator
             $market = self::MARKETS[mt_rand(0, count(self::MARKETS) - 1)];
             $monthsBack = mt_rand(0, 23);
             $reviewMonth = $this->anchorDate->subMonths($monthsBack)->format('Y-m');
-            $first = $firstNames[mt_rand(0, count($firstNames) - 1)];
-            $last = $lastNames[mt_rand(0, count($lastNames) - 1)];
-            $name = $first.' '.$last;
-            $email = strtolower($first.'.'.$last.'.'.$i.'@moniepoint.com');
+            $person = $roster[($i - 1) % count($roster)];
+            $name = $person['name'];
+            $email = $person['email'];
             $department = $departments[mt_rand(0, count($departments) - 1)];
             $grade = $grades[mt_rand(0, count($grades) - 1)];
 

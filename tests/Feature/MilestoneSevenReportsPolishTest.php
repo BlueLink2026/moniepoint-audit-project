@@ -40,7 +40,7 @@ class MilestoneSevenReportsPolishTest extends TestCase
                 'target_view' => 'fee_leakage_exceptions',
                 'frequency' => 'daily',
                 'schedule_time' => '08:00',
-                'recipients_raw' => 'test@moniepoint.audit',
+                'recipients_raw' => 'test@redhotdealz.com',
                 'currency' => 'USD',
             ])
             ->assertForbidden();
@@ -53,7 +53,7 @@ class MilestoneSevenReportsPolishTest extends TestCase
                 'frequency' => 'weekly',
                 'day_of_week' => 'Wednesday',
                 'schedule_time' => '08:30',
-                'recipients_raw' => "compliance@moniepoint.audit, chief.audit@moniepoint.audit\nboard@moniepoint.audit",
+                'recipients_raw' => "compliance@redhotdealz.com, chief.audit@redhotdealz.com\nboard@redhotdealz.com",
                 'currency' => 'NGN',
                 'mask_pii' => '1',
             ])
@@ -70,9 +70,9 @@ class MilestoneSevenReportsPolishTest extends TestCase
 
         Mail::assertSent(ScheduledAuditReportMail::class, function (ScheduledAuditReportMail $mail) use ($report): bool {
             return $mail->report->is($report)
-                && $mail->hasTo('compliance@moniepoint.audit')
-                && $mail->hasTo('chief.audit@moniepoint.audit')
-                && $mail->hasTo('board@moniepoint.audit')
+                && $mail->hasTo('compliance@redhotdealz.com')
+                && $mail->hasTo('chief.audit@redhotdealz.com')
+                && $mail->hasTo('board@redhotdealz.com')
                 && $mail->rowCount > 0
                 && str_contains($mail->csvContent, 'CUS-****');
         });

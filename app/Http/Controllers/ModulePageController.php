@@ -175,7 +175,7 @@ class ModulePageController extends Controller
                 'prd' => 'PRD 6',
                 'capabilities' => [
                     'Channel availability scorecards, downtime minutes, and MTTR metrics',
-                    'SLA breach incident log across Online Card, BNPL, Digital Wallet, and Checkout rails',
+                    'SLA breach incident log across Online Card, Coupons, Digital Wallet, and Checkout rails',
                 ],
             ],
             'operations.people' => [

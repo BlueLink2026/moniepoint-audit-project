@@ -65,8 +65,8 @@ class MilestoneOneShellTest extends TestCase
 
         $socialiteUser = Mockery::mock(SocialiteUser::class);
         $socialiteUser->shouldReceive('getId')->andReturn('google-uid-12345');
-        $socialiteUser->shouldReceive('getEmail')->andReturn('sso.auditor@moniepoint.com');
-        $socialiteUser->shouldReceive('getName')->andReturn('Sso Auditor');
+        $socialiteUser->shouldReceive('getEmail')->andReturn('john.offiong@redhotdealz.com');
+        $socialiteUser->shouldReceive('getName')->andReturn('John Offiong');
         $socialiteUser->shouldReceive('getAvatar')->andReturn('https://example.com/avatar.png');
 
         $driver = Mockery::mock();
@@ -79,7 +79,7 @@ class MilestoneOneShellTest extends TestCase
 
         $response->assertRedirect(route('overview.exposure'));
         $this->assertAuthenticated();
-        $this->assertSame('sso.auditor@moniepoint.com', auth()->user()->email);
+        $this->assertSame('john.offiong@redhotdealz.com', auth()->user()->email);
         $this->assertDatabaseHas('audit_trail_events', [
             'category' => 'LOGIN',
             'action' => 'Google SSO Login',
@@ -179,15 +179,15 @@ class MilestoneOneShellTest extends TestCase
 
         $this->actingAs($admin)
             ->post(route('audit.users.store'), [
-                'name' => 'Kemi Balogun',
-                'email' => 'kemi@moniepoint.audit',
+                'name' => 'Nnamdi Richards',
+                'email' => 'nnamdi.richards@redhotdealz.com',
                 'department' => 'Compliance Assurance',
                 'role' => UserRole::Auditor->value,
                 'password' => 'SecurePass!2026',
             ])
             ->assertRedirect(route('audit.users'));
 
-        $created = User::where('email', 'kemi@moniepoint.audit')->firstOrFail();
+        $created = User::where('email', 'nnamdi.richards@redhotdealz.com')->firstOrFail();
         $this->assertSame(UserRole::Auditor, $created->role);
 
         $this->actingAs($admin)

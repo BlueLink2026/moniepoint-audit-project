@@ -205,7 +205,7 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Recipient Emails (comma or newline separated)</label>
-                            <textarea name="recipients_raw" rows="2" required placeholder="audit.committee@RedHotDealz.audit, treasury@RedHotDealz.audit" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#B92622] focus:outline-none"></textarea>
+                            <textarea name="recipients_raw" rows="2" required placeholder="audit.committee@redhotdealz.com, treasury@redhotdealz.com" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-[#B92622] focus:outline-none"></textarea>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 items-center">

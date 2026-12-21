@@ -78,8 +78,8 @@ class MilestoneTwoDataFoundationTest extends TestCase
 
         $this->assertSame('CUS-****8941', $masker->maskIdentifier('CUS-NG-8941', true));
         $this->assertSame('CUS-NG-8941', $masker->maskIdentifier('CUS-NG-8941', false));
-        $this->assertSame('am***@moniepoint.audit', $masker->maskEmail('amina@moniepoint.audit', true));
-        $this->assertSame('A***a A*****i', $masker->maskName('Amina Adeyemi', true));
+        $this->assertSame('nn***@redhotdealz.com', $masker->maskEmail('nnamdi.richards@redhotdealz.com', true));
+        $this->assertSame('N****i R******s', $masker->maskName('Nnamdi Richards', true));
     }
 
     public function test_seed_prd_data_command_generates_csvs_and_populates_all_12_tables(): void

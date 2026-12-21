@@ -34,7 +34,7 @@ class GlobalAuditSearchService
 
     public const PAYMENT_METHODS = [
         'Online Card',
-        'Buy Now Pay Later',
+        'Coupons',
         'Digital Wallet',
         'Web Checkout',
         'Mobile App',
@@ -54,7 +54,7 @@ class GlobalAuditSearchService
     public const CURRENCIES = ['USD', 'NGN', 'GBP', 'INR', 'EUR', 'GHS', 'CAD'];
 
     /**
-     * Partial keyword -> raw BigQuery channel values so typing "wallet", "bnpl", "card", "recurring" matches live data.
+     * Partial keyword -> raw BigQuery channel values so typing "wallet", "coupons", "card", "recurring" matches live data.
      *
      * @var array<string, array<int, string>>
      */
@@ -63,9 +63,8 @@ class GlobalAuditSearchService
         'card' => ['Card/POS', 'Card Acquiring', 'Online Card'],
         'wallet' => ['ATM', 'Digital Wallet'],
         'digital' => ['ATM', 'Digital Wallet'],
-        'bnpl' => ['Bank Transfer', 'Buy Now Pay Later'],
-        'later' => ['Bank Transfer', 'Buy Now Pay Later'],
-        'buy' => ['Bank Transfer', 'Buy Now Pay Later'],
+        'coupon' => ['Bank Transfer', 'Coupons', 'Buy Now Pay Later'],
+        'coupons' => ['Bank Transfer', 'Coupons', 'Buy Now Pay Later'],
         'recurring' => ['API/Direct Debit', 'Recurring Billing'],
         'billing' => ['API/Direct Debit', 'Recurring Billing'],
         'express' => ['POS Terminal', 'Express Checkout'],
@@ -893,7 +892,7 @@ class GlobalAuditSearchService
 
     /**
      * Multi-token AND search across ALL transaction attributes (including status, settlement_status, currency,
-     * KYC tier/status, date, and partial e-commerce payment method keywords like "wallet", "bnpl", "card").
+     * KYC tier/status, date, and partial e-commerce payment method keywords like "wallet", "coupons", "card").
      *
      * @param  array<string, mixed>  $filters
      * @return array{0: string, 1: array<string, mixed>}
