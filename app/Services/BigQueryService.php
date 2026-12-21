@@ -342,6 +342,7 @@ class BigQueryService
                 fn (array $row): array => $this->normalizeTableRow($bqTable, $row),
                 $result['rows'],
             );
+            $normalizedRows = $this->overlayRowOverrides($bqTable, $normalizedRows);
 
             return [
                 'rows' => $normalizedRows,
@@ -529,8 +530,213 @@ class BigQueryService
     }
 
     /**
-     * Execute a strictly allowlisted, parameterized BigQuery UPDATE statement against a cataloged table
-     * (used by Admin/Auditor workflow actions such as recovery or finding status updates).
+     * Safely drop a confirmed unused legacy BigQuery table (strictly allowlisted).
+     */
+    public function dropLegacyTableIfExists(string $tableName): bool
+    {
+        $allowed = ['transactions', 'bluelink_audit_exceptions_v1'];
+        if (! in_array($tableName, $allowed, true)) {
+            throw new InvalidArgumentException("Table [{$tableName}] is not eligible for legacy sanitization.");
+        }
+
+        $client = $this->client();
+        $ddl = sprintf('DROP TABLE IF EXISTS `%s.%s.%s`', $this->projectId, $this->dataset, $tableName);
+        $client->runQuery($client->query($ddl)->useLegacySql(false));
+
+        Cache::forget(sprintf('bq:table_exists:%s:%s:%s', $this->projectId, $this->dataset, $tableName));
+
+        return true;
+    }
+
+    /**
+     * Safely replace a standalone BigQuery base table with a live compatibility VIEW
+     * reading from its Supabase-replicated continuous__audit_* CDC view.
+     *
+     * @return array{table: string, cdc_source: string, rows: int, dropped_base_table: bool}
+     */
+    public function replaceBaseTableWithCdcView(string $tableName, string $cdcSourceName): array
+    {
+        $this->assertKnownTable($tableName);
+
+        if (preg_match('/^continuous__audit_[a-z0-9_]+$/', $cdcSourceName) !== 1) {
+            throw new InvalidArgumentException("Invalid CDC source view name [{$cdcSourceName}].");
+        }
+
+        $client = $this->client();
+        $fqCdc = sprintf('`%s.%s.%s`', $this->projectId, $this->dataset, $cdcSourceName);
+        $fqTarget = $this->qualifiedTable($tableName);
+
+        // Verify the CDC source exists and is queryable BEFORE touching the target table
+        $cdcCheck = $this->query("SELECT COUNT(*) AS cnt FROM {$fqCdc}", [], 0, true);
+        $cdcRows = (int) ($cdcCheck['rows'][0]['cnt'] ?? 0);
+
+        $metaRes = $this->query(
+            sprintf(
+                'SELECT table_type FROM `%s.%s.INFORMATION_SCHEMA.TABLES` WHERE table_name = @tbl LIMIT 1',
+                $this->projectId,
+                $this->dataset,
+            ),
+            ['tbl' => $tableName],
+            0,
+            true,
+        );
+        $currentType = strtoupper((string) ($metaRes['rows'][0]['table_type'] ?? ''));
+        $droppedBaseTable = false;
+
+        if ($currentType === 'BASE TABLE') {
+            $client->runQuery($client->query("DROP TABLE IF EXISTS {$fqTarget}")->useLegacySql(false));
+            $droppedBaseTable = true;
+        }
+
+        $client->runQuery(
+            $client->query("CREATE OR REPLACE VIEW {$fqTarget} AS SELECT * FROM {$fqCdc}")->useLegacySql(false)
+        );
+
+        Cache::forget(sprintf('bq:table_exists:%s:%s:%s', $this->projectId, $this->dataset, $tableName));
+        Cache::forget(sprintf('bq:table_type:%s:%s:%s', $this->projectId, $this->dataset, $tableName));
+
+        $verifyRes = $this->query("SELECT COUNT(*) AS cnt FROM {$fqTarget}", [], 0, true);
+        $verifiedRows = (int) ($verifyRes['rows'][0]['cnt'] ?? 0);
+
+        return [
+            'table' => $tableName,
+            'cdc_source' => $cdcSourceName,
+            'rows' => $verifiedRows,
+            'dropped_base_table' => $droppedBaseTable,
+        ];
+    }
+
+    /**
+     * Check whether a cataloged BigQuery object is currently a SQL VIEW (cached).
+     */
+    public function isBigQueryView(string $bqTable): bool
+    {
+        if (! $this->isLiveBigQueryConfigured()) {
+            return false;
+        }
+
+        $cacheKey = sprintf('bq:table_type:%s:%s:%s', $this->projectId, $this->dataset, $bqTable);
+
+        $type = Cache::remember($cacheKey, 600, function () use ($bqTable): string {
+            try {
+                $res = $this->query(
+                    sprintf(
+                        'SELECT table_type FROM `%s.%s.INFORMATION_SCHEMA.TABLES` WHERE table_name = @tbl LIMIT 1',
+                        $this->projectId,
+                        $this->dataset,
+                    ),
+                    ['tbl' => $bqTable],
+                    0,
+                    true,
+                );
+
+                return strtoupper((string) ($res['rows'][0]['table_type'] ?? ''));
+            } catch (Throwable) {
+                return '';
+            }
+        });
+
+        return $type === 'VIEW';
+    }
+
+    /**
+     * Overlay auditor workflow updates saved in `audit_table_row_overrides` onto BigQuery rows.
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return array<int, array<string, mixed>>
+     */
+    public function overlayRowOverrides(string $bqTable, array $rows): array
+    {
+        if ($rows === [] || ! Schema::hasTable('audit_table_row_overrides')) {
+            return $rows;
+        }
+
+        $overrideRecords = DB::table('audit_table_row_overrides')
+            ->where('table_name', $bqTable)
+            ->get(['id_column', 'id_value', 'overrides']);
+
+        if ($overrideRecords->isEmpty()) {
+            return $rows;
+        }
+
+        $byColumnAndId = [];
+        foreach ($overrideRecords as $record) {
+            $decoded = json_decode((string) $record->overrides, true);
+            if (! is_array($decoded) || $decoded === []) {
+                continue;
+            }
+
+            $byColumnAndId[(string) $record->id_column][(string) $record->id_value] = $decoded;
+        }
+
+        if ($byColumnAndId === []) {
+            return $rows;
+        }
+
+        foreach ($rows as &$row) {
+            foreach ($byColumnAndId as $idColumn => $idMap) {
+                $rowKey = isset($row[$idColumn]) ? (string) $row[$idColumn] : '';
+                if ($rowKey !== '' && isset($idMap[$rowKey])) {
+                    foreach ($idMap[$rowKey] as $col => $val) {
+                        $row[$col] = $val;
+                    }
+                }
+            }
+        }
+        unset($row);
+
+        return $rows;
+    }
+
+    /**
+     * Persist auditor workflow status/field updates in the local workflow override table
+     * so actions continue working seamlessly even when BigQuery objects are live CDC views.
+     *
+     * @param  array<string, mixed>  $updates
+     */
+    private function persistRowOverride(string $bqTable, string $idColumn, string $idValue, array $updates): void
+    {
+        if (! Schema::hasTable('audit_table_row_overrides')) {
+            return;
+        }
+
+        $existing = DB::table('audit_table_row_overrides')
+            ->where('table_name', $bqTable)
+            ->where('id_column', $idColumn)
+            ->where('id_value', $idValue)
+            ->first();
+
+        $merged = [];
+        if ($existing !== null) {
+            $decoded = json_decode((string) $existing->overrides, true);
+            if (is_array($decoded)) {
+                $merged = $decoded;
+            }
+        }
+
+        foreach ($updates as $col => $val) {
+            $merged[$col] = $val;
+        }
+
+        $now = now();
+        DB::table('audit_table_row_overrides')->updateOrInsert(
+            [
+                'table_name' => $bqTable,
+                'id_column' => $idColumn,
+                'id_value' => $idValue,
+            ],
+            [
+                'overrides' => json_encode($merged, JSON_UNESCAPED_SLASHES),
+                'updated_at' => $now,
+                'created_at' => $existing->created_at ?? $now,
+            ],
+        );
+    }
+
+    /**
+     * Execute a strictly allowlisted, parameterized update against a cataloged audit table.
+     * Persists auditor workflow overrides locally (supporting read-only BigQuery CDC views)
+     * and applies direct BigQuery DML when the target is a writable base table.
      *
      * @param  array<string, mixed>  $updates
      */
@@ -555,55 +761,67 @@ class BigQueryService
             return;
         }
 
+        $this->persistRowOverride($bqTable, $idColumn, $idValue, $cleanUpdates);
+
         if ($this->isLiveBigQueryConfigured()) {
-            $columnTypes = [];
-            foreach ($this->schemaCatalog()[$bqTable]['columns'] ?? [] as $colMeta) {
-                $columnTypes[$colMeta['name']] = strtoupper((string) ($colMeta['type'] ?? 'STRING'));
-            }
-
-            $setParts = [];
-            $params = ['id_val' => $idValue];
-
-            foreach ($cleanUpdates as $col => $val) {
-                $colType = $columnTypes[$col] ?? 'STRING';
-                if ($val === null || $val === '') {
-                    $setParts[] = sprintf('`%s` = NULL', $col);
-
-                    continue;
+            if (! $this->isBigQueryView($bqTable)) {
+                $columnTypes = [];
+                foreach ($this->schemaCatalog()[$bqTable]['columns'] ?? [] as $colMeta) {
+                    $columnTypes[$colMeta['name']] = strtoupper((string) ($colMeta['type'] ?? 'STRING'));
                 }
 
-                $paramKey = 'u_'.$col;
-                if ($colType === 'DATE') {
-                    $setParts[] = sprintf('`%s` = CAST(@%s AS DATE)', $col, $paramKey);
-                    $params[$paramKey] = (string) $val;
-                } elseif ($colType === 'TIMESTAMP') {
-                    $setParts[] = sprintf('`%s` = CAST(@%s AS TIMESTAMP)', $col, $paramKey);
-                    $params[$paramKey] = (string) $val;
-                } elseif ($colType === 'BOOL') {
-                    $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
-                    $params[$paramKey] = (bool) $val;
-                } elseif ($colType === 'INT64') {
-                    $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
-                    $params[$paramKey] = (int) $val;
-                } elseif ($colType === 'FLOAT64') {
-                    $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
-                    $params[$paramKey] = (float) $val;
-                } else {
-                    $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
-                    $params[$paramKey] = (string) $val;
+                $setParts = [];
+                $params = ['id_val' => $idValue];
+
+                foreach ($cleanUpdates as $col => $val) {
+                    $colType = $columnTypes[$col] ?? 'STRING';
+                    if ($val === null || $val === '') {
+                        $setParts[] = sprintf('`%s` = NULL', $col);
+
+                        continue;
+                    }
+
+                    $paramKey = 'u_'.$col;
+                    if ($colType === 'DATE') {
+                        $setParts[] = sprintf('`%s` = CAST(@%s AS DATE)', $col, $paramKey);
+                        $params[$paramKey] = (string) $val;
+                    } elseif ($colType === 'TIMESTAMP') {
+                        $setParts[] = sprintf('`%s` = CAST(@%s AS TIMESTAMP)', $col, $paramKey);
+                        $params[$paramKey] = (string) $val;
+                    } elseif ($colType === 'BOOL') {
+                        $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
+                        $params[$paramKey] = (bool) $val;
+                    } elseif ($colType === 'INT64') {
+                        $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
+                        $params[$paramKey] = (int) $val;
+                    } elseif ($colType === 'FLOAT64') {
+                        $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
+                        $params[$paramKey] = (float) $val;
+                    } else {
+                        $setParts[] = sprintf('`%s` = @%s', $col, $paramKey);
+                        $params[$paramKey] = (string) $val;
+                    }
+                }
+
+                $sql = sprintf(
+                    'UPDATE %s SET %s WHERE `%s` = @id_val',
+                    $this->qualifiedTable($bqTable),
+                    implode(', ', $setParts),
+                    $idColumn,
+                );
+
+                try {
+                    $client = $this->client();
+                    $queryConfig = $client->query($sql)->useLegacySql(false)->parameters($params);
+                    $client->runQuery($queryConfig);
+                } catch (Throwable $e) {
+                    $msg = strtolower($e->getMessage());
+                    if (! str_contains($msg, 'view') && ! str_contains($msg, 'dml')) {
+                        throw $e;
+                    }
                 }
             }
 
-            $sql = sprintf(
-                'UPDATE %s SET %s WHERE `%s` = @id_val',
-                $this->qualifiedTable($bqTable),
-                implode(', ', $setParts),
-                $idColumn,
-            );
-
-            $client = $this->client();
-            $queryConfig = $client->query($sql)->useLegacySql(false)->parameters($params);
-            $client->runQuery($queryConfig);
             Cache::flush();
 
             return;
@@ -615,6 +833,12 @@ class BigQueryService
                 DB::table($localTable)->where($idColumn, $idValue)->update($cleanUpdates);
                 Cache::flush();
             }
+
+            return;
+        }
+
+        if (Schema::hasTable('audit_table_row_overrides')) {
+            Cache::flush();
 
             return;
         }
@@ -954,6 +1178,39 @@ class BigQueryService
                     ['name' => 'days_overdue', 'type' => 'INT64'],
                     ['name' => 'severity', 'type' => 'STRING'],
                     ['name' => 'status', 'type' => 'STRING'],
+                ],
+            ],
+            'unified_transactions' => [
+                'local_table' => 'bq_transactions',
+                'prd' => 'Unified Master View',
+                'group' => 'v2_view',
+                'description' => 'Canonical unified transaction ledger combining live RedHotDealz continuous_audit.transactions with historical public.transactions.',
+                'columns' => [
+                    ['name' => 'transaction_id', 'type' => 'STRING'],
+                    ['name' => 'transaction_date', 'type' => 'STRING'],
+                    ['name' => 'transaction_timestamp', 'type' => 'TIMESTAMP'],
+                    ['name' => 'customer_id', 'type' => 'STRING'],
+                    ['name' => 'customer_segment', 'type' => 'STRING'],
+                    ['name' => 'kyc_tier', 'type' => 'STRING'],
+                    ['name' => 'kyc_status', 'type' => 'STRING'],
+                    ['name' => 'country', 'type' => 'STRING'],
+                    ['name' => 'state', 'type' => 'STRING'],
+                    ['name' => 'channel', 'type' => 'STRING'],
+                    ['name' => 'product', 'type' => 'STRING'],
+                    ['name' => 'currency', 'type' => 'STRING'],
+                    ['name' => 'amount_original', 'type' => 'FLOAT64'],
+                    ['name' => 'fx_rate_to_usd', 'type' => 'FLOAT64'],
+                    ['name' => 'amount_usd', 'type' => 'FLOAT64'],
+                    ['name' => 'expected_fee_usd', 'type' => 'FLOAT64'],
+                    ['name' => 'actual_fee_usd', 'type' => 'FLOAT64'],
+                    ['name' => 'has_valid_concession', 'type' => 'BOOL'],
+                    ['name' => 'status', 'type' => 'STRING'],
+                    ['name' => 'settlement_status', 'type' => 'STRING'],
+                    ['name' => 'settlement_partner', 'type' => 'STRING'],
+                    ['name' => 'days_unreconciled', 'type' => 'INT64'],
+                    ['name' => 'is_fraud_flagged', 'type' => 'BOOL'],
+                    ['name' => 'fraud_reason', 'type' => 'STRING'],
+                    ['name' => 'data_source', 'type' => 'STRING'],
                 ],
             ],
             'public_transactions' => [
@@ -1378,6 +1635,7 @@ class BigQueryService
             ->get()
             ->map(fn (object $row): array => $this->normalizeRow((array) $row))
             ->all();
+        $rows = $this->overlayRowOverrides($bqTable, $rows);
 
         if ($ttl > 0) {
             Cache::put($cacheKey, $rows, $ttl);

@@ -250,7 +250,7 @@ class GeminiAuditService
 
         $schemaLines = $this->buildSchemaContext($dataset);
         $isLiveBq = $this->bigQuery->isLiveBigQueryConfigured();
-        $masterTxnTable = $isLiveBq ? "`{$dataset}.public_transactions`" : "`{$dataset}.transactions`";
+        $masterTxnTable = $isLiveBq ? "`{$dataset}.unified_transactions`" : "`{$dataset}.transactions`";
         $dialectNote = $isLiveBq
             ? '3. Use valid Google BigQuery Standard SQL matching the EXACT table and column names listed below.'
             : '3. Use ANSI-compatible SQL functions (SUM, COUNT, AVG, MIN, MAX, ROUND, GROUP BY, ORDER BY, LIMIT) that run cleanly in SQLite and BigQuery.';
@@ -563,7 +563,7 @@ class GeminiAuditService
     private function buildSchemaContext(string $dataset): array
     {
         if ($this->bigQuery->isLiveBigQueryConfigured()) {
-            $cacheKey = 'audit:gemini:live_schema:v2:'.$dataset;
+            $cacheKey = 'audit:gemini:live_schema:v3:'.$dataset;
             $cached = Cache::get($cacheKey);
             if (is_array($cached) && $cached !== []) {
                 return $cached;
@@ -574,13 +574,15 @@ class GeminiAuditService
                     "SELECT table_name, STRING_AGG(CONCAT(column_name, ' (', data_type, ')'), ', ' ORDER BY ordinal_position) AS cols ".
                     "FROM `{$dataset}.INFORMATION_SCHEMA.COLUMNS` ".
                     "WHERE table_name NOT LIKE 'public_transactions_%' ".
+                    "AND table_name NOT LIKE 'continuous__audit_%' ".
+                    "AND table_name NOT LIKE 'public_rhd__demo__%' ".
                     'GROUP BY table_name ORDER BY table_name',
                     [],
                     1800
                 );
 
                 $rows = $result['rows'] ?? [];
-                $hasPublicTransactions = collect($rows)->contains(fn (array $r): bool => ($r['table_name'] ?? '') === 'public_transactions');
+                $hasUnified = collect($rows)->contains(fn (array $r): bool => ($r['table_name'] ?? '') === 'unified_transactions');
 
                 $lines = [];
                 foreach ($rows as $row) {
@@ -589,8 +591,8 @@ class GeminiAuditService
                     if ($t === '' || $c === '') {
                         continue;
                     }
-                    // Hide the legacy seeded `transactions` table when live `public_transactions` exists
-                    if ($hasPublicTransactions && $t === 'transactions') {
+                    // Expose unified_transactions as the single master transaction view when present
+                    if ($hasUnified && in_array($t, ['transactions', 'public_transactions'], true)) {
                         continue;
                     }
                     $lines[] = "- `{$dataset}.{$t}`: {$c}";
@@ -627,7 +629,7 @@ class GeminiAuditService
     {
         $q = strtolower($prompt);
         $isLiveBq = $this->bigQuery->isLiveBigQueryConfigured();
-        $txnTable = $isLiveBq ? "`{$dataset}.public_transactions`" : "`{$dataset}.transactions`";
+        $txnTable = $isLiveBq ? "`{$dataset}.unified_transactions`" : "`{$dataset}.transactions`";
 
         // 1. Specific Transaction ID lookup (e.g. TXN-004490 or TXN-2026-100016)
         if (preg_match('/\b(TXN-[A-Z0-9-]+)\b/i', $prompt, $m) === 1) {

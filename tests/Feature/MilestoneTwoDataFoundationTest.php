@@ -90,7 +90,7 @@ class MilestoneTwoDataFoundationTest extends TestCase
         $service = app(BigQueryService::class);
         $inventory = $service->datasetInventory();
 
-        $this->assertCount(29, $inventory);
+        $this->assertCount(30, $inventory);
 
         // Verify the 5 remaining PRD modules specifically
         $prd5 = [
@@ -145,5 +145,32 @@ class MilestoneTwoDataFoundationTest extends TestCase
             ->assertStatus(503)
             ->assertJsonPath('ok', false)
             ->assertJsonPath('error', 'bigquery_unavailable');
+    }
+
+    public function test_workflow_overrides_persist_and_overlay_for_read_only_cdc_views(): void
+    {
+        $service = app(BigQueryService::class);
+
+        $service->updateTableRow('audit_findings_register', 'finding_id', 'FND-2026-001', [
+            'status' => 'Closed',
+            'verified_by' => 'Audit QA Reviewer',
+        ]);
+
+        $this->assertDatabaseHas('audit_table_row_overrides', [
+            'table_name' => 'audit_findings_register',
+            'id_column' => 'finding_id',
+            'id_value' => 'FND-2026-001',
+        ]);
+
+        $overlaid = $service->overlayRowOverrides('audit_findings_register', [
+            ['finding_id' => 'FND-2026-001', 'status' => 'Open', 'verified_by' => null],
+            ['finding_id' => 'FND-2026-002', 'status' => 'Open', 'verified_by' => null],
+        ]);
+
+        $this->assertSame('Closed', $overlaid[0]['status']);
+        $this->assertSame('Audit QA Reviewer', $overlaid[0]['verified_by']);
+        $this->assertSame('Open', $overlaid[1]['status']);
+
+        $this->assertArrayHasKey('audit:switch-cdc-views', \Illuminate\Support\Facades\Artisan::all());
     }
 }

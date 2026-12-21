@@ -22,6 +22,7 @@ class AuditDateFilter
      * @var array<string, array{0: string, 1: string}>
      */
     private const LIVE_TABLE_DATE_COLUMNS = [
+        'unified_transactions' => ['transaction_date', 'day'],
         'public_transactions' => ['transaction_date', 'day'],
         'transactions' => ['transaction_date', 'day'],
         'fee_leakage_exceptions' => ['transaction_date', 'day'],

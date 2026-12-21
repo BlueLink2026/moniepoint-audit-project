@@ -242,7 +242,7 @@ class GlobalAuditSearchService
 
         $params = array_merge($txnParams, $custParams, $findParams);
 
-        $txnTable = $this->bigQuery->qualifiedTable('public_transactions');
+        $txnTable = $this->bigQuery->qualifiedTable('unified_transactions');
         $custTable = $this->bigQuery->qualifiedTable('customer_behaviour_concentration');
         $findTable = $this->bigQuery->qualifiedTable('audit_findings_register');
 
@@ -444,7 +444,7 @@ class GlobalAuditSearchService
 
         if ($isLive) {
             [$whereSql, $params] = $this->buildLiveTransactionWhere($filters);
-            $table = $this->bigQuery->qualifiedTable('public_transactions');
+            $table = $this->bigQuery->qualifiedTable('unified_transactions');
 
             $statsRes = $this->bigQuery->query(
                 "SELECT COUNT(*) AS total_count, COALESCE(ROUND(SUM(amount_usd), 2), 0) AS total_volume_usd, COUNTIF(status = 'Failed') AS failed_count, COUNTIF(is_fraud_flagged = TRUE) AS fraud_count, COUNTIF(settlement_status = 'Unreconciled') AS unreconciled_count FROM {$table}{$whereSql}",

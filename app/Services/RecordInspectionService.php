@@ -71,7 +71,7 @@ class RecordInspectionService
         }
 
         $txns = $this->runParameterized(
-            'SELECT transaction_id, transaction_date, transaction_timestamp, customer_segment, kyc_tier, kyc_status, country, state, channel, product, currency, amount_original, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession, status, settlement_status, settlement_partner, days_unreconciled, is_fraud_flagged, fraud_reason FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE customer_id = @cid ORDER BY transaction_timestamp DESC LIMIT 30',
+            'SELECT transaction_id, transaction_date, transaction_timestamp, customer_segment, kyc_tier, kyc_status, country, state, channel, product, currency, amount_original, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession, status, settlement_status, settlement_partner, days_unreconciled, is_fraud_flagged, fraud_reason FROM '.$this->bigQuery->qualifiedTable('unified_transactions').' WHERE customer_id = @cid ORDER BY transaction_timestamp DESC LIMIT 30',
             ['cid' => $customerId],
         );
 
@@ -170,7 +170,7 @@ class RecordInspectionService
         }
 
         $rows = $this->runParameterized(
-            'SELECT * FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE transaction_id = @tid LIMIT 1',
+            'SELECT * FROM '.$this->bigQuery->qualifiedTable('unified_transactions').' WHERE transaction_id = @tid LIMIT 1',
             ['tid' => $txnId],
         );
 
@@ -190,7 +190,7 @@ class RecordInspectionService
 
         $siblingTxns = $customerId !== ''
             ? $this->runSafeParameterized(
-                'SELECT transaction_id, transaction_date, channel, product, amount_usd, actual_fee_usd, status, settlement_status FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE customer_id = @cid AND transaction_id != @tid ORDER BY transaction_timestamp DESC LIMIT 8',
+                'SELECT transaction_id, transaction_date, channel, product, amount_usd, actual_fee_usd, status, settlement_status FROM '.$this->bigQuery->qualifiedTable('unified_transactions').' WHERE customer_id = @cid AND transaction_id != @tid ORDER BY transaction_timestamp DESC LIMIT 8',
                 ['cid' => $customerId, 'tid' => $txnId],
             )
             : [];
@@ -275,9 +275,12 @@ class RecordInspectionService
         }
 
         $siblings = $this->bigQuery->isLiveBigQueryConfigured()
-            ? $this->runSafeParameterized(
-                'SELECT finding_id, title, severity, owner, due_date, status, financial_impact_usd FROM '.$this->bigQuery->qualifiedTable('audit_findings_register').' WHERE domain = @dom AND finding_id != @fid ORDER BY financial_impact_usd DESC LIMIT 8',
-                ['dom' => (string) ($row['domain'] ?? ''), 'fid' => $findingId],
+            ? $this->bigQuery->overlayRowOverrides(
+                'audit_findings_register',
+                $this->runSafeParameterized(
+                    'SELECT finding_id, title, severity, owner, due_date, status, financial_impact_usd FROM '.$this->bigQuery->qualifiedTable('audit_findings_register').' WHERE domain = @dom AND finding_id != @fid ORDER BY financial_impact_usd DESC LIMIT 8',
+                    ['dom' => (string) ($row['domain'] ?? ''), 'fid' => $findingId],
+                ),
             )
             : [];
 
@@ -519,9 +522,12 @@ class RecordInspectionService
         $cid = (string) ($row['customer_id'] ?? '');
         $maskedCid = $this->pii->maskIdentifier($cid);
         $exceptions = $this->bigQuery->isLiveBigQueryConfigured()
-            ? $this->runSafeParameterized(
-                'SELECT exception_id, event_date, exception_type, amount_usd, attempt_count, severity, status FROM '.$this->bigQuery->qualifiedTable('card_usage_exceptions').' WHERE card_token = @ct ORDER BY event_date DESC LIMIT 10',
-                ['ct' => $cardToken],
+            ? $this->bigQuery->overlayRowOverrides(
+                'card_usage_exceptions',
+                $this->runSafeParameterized(
+                    'SELECT exception_id, event_date, exception_type, amount_usd, attempt_count, severity, status FROM '.$this->bigQuery->qualifiedTable('card_usage_exceptions').' WHERE card_token = @ct ORDER BY event_date DESC LIMIT 10',
+                    ['ct' => $cardToken],
+                ),
             )
             : [];
 
@@ -897,7 +903,7 @@ class RecordInspectionService
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                "SELECT transaction_id, transaction_date, customer_id, product, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status = 'Success' AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel IN UNNEST(@channels) ORDER BY (expected_fee_usd - actual_fee_usd) DESC, amount_usd DESC LIMIT 15",
+                "SELECT transaction_id, transaction_date, customer_id, product, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('unified_transactions')." WHERE status = 'Success' AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel IN UNNEST(@channels) ORDER BY (expected_fee_usd - actual_fee_usd) DESC, amount_usd DESC LIMIT 15",
                 ['pm' => $period, 'co' => $country, 'channels' => $rawChannels],
             )
             : [];
@@ -957,7 +963,7 @@ class RecordInspectionService
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                "SELECT transaction_id, transaction_date, customer_id, customer_segment, amount_usd, status, settlement_partner FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status IN ('Failed', 'Pending') AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel IN UNNEST(@channels) ORDER BY amount_usd DESC LIMIT 15",
+                "SELECT transaction_id, transaction_date, customer_id, customer_segment, amount_usd, status, settlement_partner FROM ".$this->bigQuery->qualifiedTable('unified_transactions')." WHERE status IN ('Failed', 'Pending') AND SUBSTR(CAST(transaction_date AS STRING), 1, 7) = @pm AND country = @co AND channel IN UNNEST(@channels) ORDER BY amount_usd DESC LIMIT 15",
                 ['pm' => $period, 'co' => $country, 'channels' => $rawChannels],
             )
             : [];
@@ -1014,7 +1020,7 @@ class RecordInspectionService
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                "SELECT transaction_id, transaction_date, customer_id, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('public_transactions')." WHERE status = 'Success' AND settlement_partner = @p AND channel IN UNNEST(@channels) AND country = @co AND ABS(expected_fee_usd - actual_fee_usd) > 0.01 ORDER BY ABS(expected_fee_usd - actual_fee_usd) DESC LIMIT 15",
+                "SELECT transaction_id, transaction_date, customer_id, amount_usd, expected_fee_usd, actual_fee_usd, has_valid_concession FROM ".$this->bigQuery->qualifiedTable('unified_transactions')." WHERE status = 'Success' AND settlement_partner = @p AND channel IN UNNEST(@channels) AND country = @co AND ABS(expected_fee_usd - actual_fee_usd) > 0.01 ORDER BY ABS(expected_fee_usd - actual_fee_usd) DESC LIMIT 15",
                 ['p' => $partner, 'channels' => $rawChannels, 'co' => $country],
             )
             : [];
@@ -1070,7 +1076,7 @@ class RecordInspectionService
 
         $txns = $this->bigQuery->isLiveBigQueryConfigured()
             ? $this->runSafeParameterized(
-                'SELECT transaction_id, transaction_date, customer_id, product, amount_original, currency, amount_usd, status FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE country = @co AND channel IN UNNEST(@channels) ORDER BY amount_usd DESC LIMIT 15',
+                'SELECT transaction_id, transaction_date, customer_id, product, amount_original, currency, amount_usd, status FROM '.$this->bigQuery->qualifiedTable('unified_transactions').' WHERE country = @co AND channel IN UNNEST(@channels) ORDER BY amount_usd DESC LIMIT 15',
                 ['co' => $country, 'channels' => $rawChannels],
             )
             : [];
@@ -1135,7 +1141,7 @@ class RecordInspectionService
         }
 
         $summaryRows = $this->runSafeParameterized(
-            "SELECT COUNT(*) AS total_txns, ROUND(SUM(amount_usd), 2) AS total_volume_usd, ROUND(AVG(amount_usd), 2) AS avg_ticket_usd, ROUND(SUM(expected_fee_usd), 2) AS expected_fees_usd, ROUND(SUM(actual_fee_usd), 2) AS actual_fees_usd, COUNTIF(status = 'Failed') AS failed_count, COUNTIF(settlement_status = 'Unreconciled') AS unreconciled_count, COUNTIF(is_fraud_flagged = TRUE) AS fraud_count, COUNT(DISTINCT customer_id) AS unique_customers, ANY_VALUE(currency) AS currency FROM ".$this->bigQuery->qualifiedTable('public_transactions').' WHERE country = @co AND state = @st',
+            "SELECT COUNT(*) AS total_txns, ROUND(SUM(amount_usd), 2) AS total_volume_usd, ROUND(AVG(amount_usd), 2) AS avg_ticket_usd, ROUND(SUM(expected_fee_usd), 2) AS expected_fees_usd, ROUND(SUM(actual_fee_usd), 2) AS actual_fees_usd, COUNTIF(status = 'Failed') AS failed_count, COUNTIF(settlement_status = 'Unreconciled') AS unreconciled_count, COUNTIF(is_fraud_flagged = TRUE) AS fraud_count, COUNT(DISTINCT customer_id) AS unique_customers, ANY_VALUE(currency) AS currency FROM ".$this->bigQuery->qualifiedTable('unified_transactions').' WHERE country = @co AND state = @st',
             ['co' => $country, 'st' => $state],
         );
 
@@ -1148,7 +1154,7 @@ class RecordInspectionService
         }
 
         $txns = $this->runSafeParameterized(
-            'SELECT transaction_id, transaction_date, customer_id, customer_segment, channel, product, amount_usd, actual_fee_usd, status, settlement_status, is_fraud_flagged FROM '.$this->bigQuery->qualifiedTable('public_transactions').' WHERE country = @co AND state = @st ORDER BY transaction_timestamp DESC LIMIT '.$perPage.' OFFSET '.$offset,
+            'SELECT transaction_id, transaction_date, customer_id, customer_segment, channel, product, amount_usd, actual_fee_usd, status, settlement_status, is_fraud_flagged FROM '.$this->bigQuery->qualifiedTable('unified_transactions').' WHERE country = @co AND state = @st ORDER BY transaction_timestamp DESC LIMIT '.$perPage.' OFFSET '.$offset,
             ['co' => $country, 'st' => $state],
         );
 
